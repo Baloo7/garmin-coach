@@ -1,0 +1,4 @@
+garminconnect
+google-genai
+requests
+python-dotenv
