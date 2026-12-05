@@ -239,10 +239,15 @@ def analyze_with_gemini(current_activity, biometrics, context_7d, studies):
     """Skickar komplett träningskontext och forskning till Gemini."""
     ai_client = genai.Client(api_key=GEMINI_API_KEY)
 
-    available_models = [
-        m.name for m in ai_client.models.list()
-        if "flash" in m.name.lower() and "generateContent" in (m.supported_actions or [])
-    ]
+   available_models = [
+    m.name for m in ai_client.models.list()
+    if "flash" in m.name.lower()
+    and "2.5" not in m.name
+    and "2.0" not in m.name
+    and "generateContent" in (m.supported_actions or [])
+]
+chosen_model = available_models[0] if available_models else "models/gemini-3.5-flash-lite"
+print(f"Använder Gemini-modell: {chosen_model}")
     chosen_model = available_models[0] if available_models else "gemini-2.0-flash"
     print(f"Använder Gemini-modell: {chosen_model}")
 
