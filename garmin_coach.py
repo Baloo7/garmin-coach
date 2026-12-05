@@ -556,6 +556,9 @@ def fetch_daily_biometrics(client):
         speed_mps = lt_data.get("speed_and_heart_rate", {}).get("speed")
         biometrics["laktattroskel_puls"] = lt_data.get("speed_and_heart_rate", {}).get("heartRate")
         if speed_mps and speed_mps > 0:
+            # Garmins API returnerar ibland hastighet i m/s * 0.1 (t.ex. 0.361 i stället för 3.61 m/s)
+            if speed_mps < 1.0:
+                speed_mps *= 10
             pace_sec_km = 1000 / speed_mps
             mins = int(pace_sec_km // 60)
             secs = int(pace_sec_km % 60)
