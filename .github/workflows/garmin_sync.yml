@@ -25,9 +25,12 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Restore Garmin session tokens
-        if: ${{ secrets.GARMIN_TOKENS_B64 != '' }}
+        env:
+          GARMIN_TOKENS_B64: ${{ secrets.GARMIN_TOKENS_B64 }}
         run: |
-          echo "${{ secrets.GARMIN_TOKENS_B64 }}" | base64 -d | tar -xzf -
+          if [ -n "$GARMIN_TOKENS_B64" ]; then
+            echo "$GARMIN_TOKENS_B64" | base64 -d | tar -xzf -
+          fi
 
       - name: Run Garmin Coach script
         env:
