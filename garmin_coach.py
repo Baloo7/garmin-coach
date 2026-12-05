@@ -239,23 +239,13 @@ def analyze_with_gemini(current_activity, biometrics, context_7d, studies):
     """Skickar komplett träningskontext och forskning till Gemini."""
     ai_client = genai.Client(api_key=GEMINI_API_KEY)
 
-# Hämta automatiskt första tillgängliga Flash-modell som stöder textgenerering
-available_models = [
-    m.name for m in ai_client.models.list()
-    if "flash" in m.name.lower() and "generateContent" in (m.supported_actions or [])
-]
-chosen_model = available_models[0] if available_models else "gemini-2.0-flash"
-print(f"Använder Gemini-modell: {chosen_model}")
+    available_models = [
+        m.name for m in ai_client.models.list()
+        if "flash" in m.name.lower() and "generateContent" in (m.supported_actions or [])
+    ]
+    chosen_model = available_models[0] if available_models else "gemini-2.0-flash"
+    print(f"Använder Gemini-modell: {chosen_model}")
 
-response = ai_client.models.generate_content(
-    model=chosen_model,
-    contents=prompt,
-    config=types.GenerateContentConfig(
-        system_instruction=system_instruction,
-        tools=[{"google_search": {}}],
-        temperature=0.3,
-    ),
-)
     system_instruction = """
     Du är en evidensbaserad elittränare och idrottsnutritionist för uthållighetsidrott.
     Atletens profil:
@@ -287,8 +277,8 @@ response = ai_client.models.generate_content(
     prompt = f"Analysera detta träningspass:\n{json.dumps(payload, indent=2, ensure_ascii=False)}"
 
     response = ai_client.models.generate_content(
-    model="gemini-flash-latest",
-    contents=prompt,
+        model=chosen_model,
+        contents=prompt,
         config=types.GenerateContentConfig(
             system_instruction=system_instruction,
             tools=[{"google_search": {}}],
@@ -328,7 +318,6 @@ def main():
     print(f"[{now_local().strftime('%Y-%m-%d %H:%M')}] Ansluter till Garmin Connect...")
     garmin = get_garmin_client()
 
-    # Hämta 20 senaste passen för att både fånga nya dubbelpass och bygga 7-dagarskontext
     activities = garmin.get_activities(0, 20)
     if not activities:
         print("Inga aktiviteter hittades.")
@@ -336,7 +325,6 @@ def main():
 
     processed_ids = load_state()
 
-    # Filtrera ut alla oanalyserade pass bland de 5 senaste och sortera äldst först (kronologiskt)
     new_activities = [
         act for act in activities[:5] if str(act.get("activityId")) not in processed_ids
     ]
@@ -360,7 +348,6 @@ def main():
 
         send_telegram_message(header + advice)
 
-        # Spara direkt efter varje skickat meddelande så inget dubbelskickas vid avbrott
         processed_ids.add(act_id)
         save_state(processed_ids)
         print(f"Analys skickad och sparad för pass {act_id}.")
