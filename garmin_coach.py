@@ -239,14 +239,7 @@ def analyze_with_gemini(current_activity, biometrics, context_7d, studies):
     """Skickar komplett träningskontext och forskning till Gemini."""
     ai_client = genai.Client(api_key=GEMINI_API_KEY)
 
-    available_models = [
-        m.name for m in ai_client.models.list()
-        if "flash" in m.name.lower()
-        and "2.5" not in m.name
-        and "2.0" not in m.name
-        and "generateContent" in (m.supported_actions or [])
-    ]
-    chosen_model = available_models[0] if available_models else "models/gemini-3.5-flash-lite"
+    chosen_model = "models/gemini-3.5-flash-lite"
     print(f"Använder Gemini-modell: {chosen_model}")
 
     system_instruction = """
@@ -261,7 +254,7 @@ def analyze_with_gemini(current_activity, biometrics, context_7d, studies):
        - Om det är ett dubbelpass/brick-pass (kolla starttiderna i 7-dagarshistoriken!).
        - Den ackumulerade 7-dagarsbelastningen och dagens sömn/HRV/Body Battery.
     2. Ge konkreta kost- och vätskeråd med ungefärliga gram kolhydrater, protein och natrium utifrån passets energiförbrukning och duration.
-    3. Granska bifogade PubMed-studier (RCT/Meta-analyser). Använd en studie om den är relevant för dagens pass eller återhämtning; annars använd Google Search för att hitta aktuell idrottsforskning som stöder råden.
+    3. Granska bifogade PubMed-studier (RCT/Meta-analyser). Använd en studie om den är relevant för dagens pass eller återhämtning; annars luta dig mot etablerad idrottsfysiologi.
     4. Formatera svaret strikt med enkel HTML som Telegram stöder: använd ENDAST <b>fetstil</b>, <i>kursiv</i> och <a href="URL">länktext</a>. Använd INTE Markdown (inga ** eller # eller _).
     5. Håll svaret koncist (max 280 ord) uppdelat i:
        <b>📊 Pass & Belastning</b>
@@ -284,7 +277,6 @@ def analyze_with_gemini(current_activity, biometrics, context_7d, studies):
         contents=prompt,
         config=types.GenerateContentConfig(
             system_instruction=system_instruction,
-            tools=[{"google_search": {}}],
             temperature=0.3,
         ),
     )
