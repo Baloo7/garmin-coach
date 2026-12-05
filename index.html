@@ -18,6 +18,7 @@
       --accent-dark: #0284c7;
       --success: #22c55e;
       --warn: #f59e0b;
+      --orange: #f97316;
       --danger: #ef4444;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -56,6 +57,23 @@
     .formatted-body b { color: #ffffff; font-weight: 700; }
     .formatted-body i { color: var(--muted); }
     .formatted-body a { color: var(--accent); text-decoration: underline; }
+
+    .health-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .health-btn {
+      background: #0f172a; border: 1px solid var(--card-border); color: var(--text);
+      padding: 10px 8px; border-radius: 10px; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; text-align: center; transition: all 0.15s;
+    }
+    .health-btn:active { transform: scale(0.97); }
+    .health-btn.selected-green { border-color: var(--success); background: rgba(34, 197, 94, 0.15); }
+    .health-btn.selected-yellow { border-color: var(--warn); background: rgba(245, 158, 11, 0.15); }
+    .health-btn.selected-orange { border-color: var(--orange); background: rgba(249, 115, 22, 0.15); }
+    .health-btn.selected-red { border-color: var(--danger); background: rgba(239, 68, 68, 0.15); }
+
+    .active-health-banner {
+      background: #0f172a; border-left: 4px solid var(--success);
+      padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; font-size: 0.88rem;
+    }
 
     .quick-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .pill {
@@ -119,21 +137,39 @@
   <main>
     <!-- FLIK 1: IDAG -->
     <section id="tab-today" class="tab-content active">
+      <!-- AKTIVT HÄLSOTILLSTÅND -->
+      <div class="card">
+        <div class="card-title"><span>🩺 Aktivt Hälsotillstånd</span></div>
+        <div id="health-banner" class="active-health-banner">
+          <div id="health-label" style="font-weight:700;">🟢 Frisk & Körklar</div>
+          <div id="health-note" style="font-size:0.82rem; color:var(--muted);">Normal träningsdrift</div>
+        </div>
+        <div class="health-grid">
+          <button class="health-btn" id="hbtn-green" onclick="setHealthStatus('GREEN')">🟢 Frisk & Körklar</button>
+          <button class="health-btn" id="hbtn-yellow" onclick="setHealthStatus('YELLOW')">🟡 Sliten / Stressad</button>
+          <button class="health-btn" id="hbtn-orange" onclick="setHealthStatus('ORANGE')">🟠 Skadekänning</button>
+          <button class="health-btn" id="hbtn-red" onclick="setHealthStatus('RED')">🔴 Sjuk / Förkyld</button>
+        </div>
+        <input type="text" id="health-note-input" placeholder="Valfri notering (t.ex. stel i höger vad, ont i halsen)..." />
+        <div id="health-status-msg" class="status-msg" style="margin-top:0;"></div>
+      </div>
+
+      <!-- DAGENS BESKED -->
       <div class="card">
         <div class="card-title"><span>☀️ Dagens Besked & Fokus</span></div>
         <div id="readiness-content" class="formatted-body">Hämtar morgonens plan...</div>
       </div>
 
+      <!-- LOGGA KÄNSLA, RPE & KOST -->
       <div class="card">
-        <div class="card-title"><span>💬 Logga Känsla, RPE & Kost</span></div>
+        <div class="card-title"><span>💬 Logga Passkänsla, RPE & Kost</span></div>
         <div class="quick-pills">
           <button class="pill" onclick="sendFeedback('RPE 4-5 (Lätt), kroppen svarade bra')">🟢 RPE 4–5 Lätt</button>
           <button class="pill" onclick="sendFeedback('RPE 6-7 (Medel), kontrollerat')">🟡 RPE 6–7 Medel</button>
           <button class="pill" onclick="sendFeedback('RPE 8-9 (Hårt), hög belastning')">🔴 RPE 8–9 Hårt</button>
-          <button class="pill" onclick="sendFeedback('Känning i vader/baksida lår – behov av extra prehab')">⚠️ Känning vad/baksida</button>
           <button class="pill" onclick="sendFeedback('Träffade dagens kostplan och ca 160g protein')">🥩 160g protein OK</button>
         </div>
-        <textarea id="custom-feedback" rows="2" placeholder="Skriv egen kommentar (t.ex. sömn, stelhet, exakt energiintag)..."></textarea>
+        <textarea id="custom-feedback" rows="2" placeholder="Skriv egen kommentar (t.ex. passkänsla, exakt kolhydrat-/proteinintag)..."></textarea>
         <button class="primary" onclick="sendCustomFeedback()">Skicka till Coach-teamet</button>
         <div id="feedback-status" class="status-msg"></div>
       </div>
@@ -177,7 +213,7 @@
       <div class="card">
         <div class="card-title"><span>⚙️ Koppla Direktkommentarer</span></div>
         <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">
-          Fyll i dina uppgifter en gång för att kunna skicka kommentarer direkt från appen till ditt coach-team. Uppgifterna sparas enbart lokalt i din telefon.
+          Fyll i dina uppgifter en gång för att kunna uppdatera hälsostatus och skicka kommentarer direkt från appen till ditt coach-team. Uppgifterna sparas enbart lokalt i din telefon.
         </p>
         <label style="font-size:0.8rem; color:var(--muted);">Telegram Bot Token</label>
         <input type="password" id="cfg-token" placeholder="123456789:ABCdef..." />
@@ -211,25 +247,25 @@
 
     function saveSettings() {
       localStorage.setItem('tg_bot_token', document.getElementById('cfg-token').value.trim());
-      localStorage.setItem('tg_chat_id', document.getElementById('cfg-chatid').value.trim());
+      localStorage.setItem('tg_chatid', document.getElementById('cfg-chatid').value.trim());
       const st = document.getElementById('settings-status');
       st.style.color = 'var(--success)';
       st.textContent = 'Sparat lokalt i telefonen!';
     }
 
-    async function sendFeedback(text) {
+    async function sendTelegramPayload(text, statusElementId) {
       const token = localStorage.getItem('tg_bot_token');
       const chatId = localStorage.getItem('tg_chat_id');
-      const st = document.getElementById('feedback-status');
+      const st = document.getElementById(statusElementId);
 
       if (!token || !chatId) {
         st.style.color = 'var(--warn)';
         st.textContent = 'Fyll i Bot Token & Chat ID under fliken Koppling först.';
-        return;
+        return false;
       }
 
       st.style.color = 'var(--accent)';
-      st.textContent = 'Skickar till coach-teamet...';
+      st.textContent = 'Skickar...';
 
       try {
         const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
@@ -239,12 +275,35 @@
         });
         if (!res.ok) throw new Error('Telegram API fel');
         st.style.color = 'var(--success)';
-        st.textContent = 'Mottaget! Väger in detta i nästa analys.';
-        document.getElementById('custom-feedback').value = '';
+        st.textContent = 'Uppdaterat! Expertrådet anpassar planen vid nästa körning.';
+        return true;
       } catch (err) {
         st.style.color = 'var(--danger)';
         st.textContent = 'Kunde inte skicka. Kontrollera token/nätverk.';
+        return false;
       }
+    }
+
+    async function setHealthStatus(level) {
+      const note = document.getElementById('health-note-input').value.trim();
+      const payload = `[HÄLSA:${level}] ${note}`.trim();
+      const ok = await sendTelegramPayload(payload, 'health-status-msg');
+      if (ok) {
+        const labels = {
+          GREEN: '🟢 Frisk & Körklar',
+          YELLOW: '🟡 Sliten / Hög mental stress',
+          ORANGE: '🟠 Skadekänning / Rehabfokus',
+          RED: '🔴 Sjuk / Infektion'
+        };
+        document.getElementById('health-label').textContent = labels[level];
+        document.getElementById('health-note').textContent = note || 'Uppdaterat nu';
+        document.getElementById('health-note-input').value = '';
+      }
+    }
+
+    async function sendFeedback(text) {
+      const ok = await sendTelegramPayload(text, 'feedback-status');
+      if (ok) document.getElementById('custom-feedback').value = '';
     }
 
     function sendCustomFeedback() {
@@ -266,6 +325,18 @@
 
         if (data.goal_context && data.goal_context.veckor_kvar_till_start !== undefined) {
           document.getElementById('weeks-badge').textContent = `${data.goal_context.veckor_kvar_till_start} v kvar`;
+        }
+
+        if (data.health_status) {
+          const hs = data.health_status;
+          document.getElementById('health-label').textContent = hs.label || '🟢 Frisk & Körklar';
+          document.getElementById('health-note').textContent = hs.note ? `${hs.note} (${hs.updated_at || ''})` : `Uppdaterad ${hs.updated_at || ''}`;
+          const banner = document.getElementById('health-banner');
+          const colors = { green: 'var(--success)', yellow: 'var(--warn)', orange: 'var(--orange)', red: 'var(--danger)' };
+          banner.style.borderLeftColor = colors[hs.level] || 'var(--success)';
+          document.querySelectorAll('.health-btn').forEach(b => b.className = 'health-btn');
+          const activeBtn = document.getElementById('hbtn-' + (hs.level || 'green'));
+          if (activeBtn) activeBtn.classList.add('selected-' + (hs.level || 'green'));
         }
 
         if (data.latest_readiness && data.latest_readiness.html) {
