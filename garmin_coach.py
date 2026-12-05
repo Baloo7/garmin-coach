@@ -270,8 +270,8 @@ def analyze_with_gemini(current_activity, biometrics, context_7d, studies):
     prompt = f"Analysera detta träningspass:\n{json.dumps(payload, indent=2, ensure_ascii=False)}"
 
     response = ai_client.models.generate_content(
-        model="gemini-2.5-flash",
-        contents=prompt,
+    model="gemini-flash-latest",
+    contents=prompt,
         config=types.GenerateContentConfig(
             system_instruction=system_instruction,
             tools=[{"google_search": {}}],
