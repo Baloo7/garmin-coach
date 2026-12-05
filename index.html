@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Garmin OS – Ironman Sub-12</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --success: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 84px; line-height: 1.5; }
+    
+    header {
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      position: sticky; top: 0; z-index: 20;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--card-border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    header h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; }
+    .badge {
+      background: rgba(56, 189, 248, 0.15); color: var(--accent);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+    }
+
+    main { max-width: 680px; margin: 0 auto; padding: 16px; }
+    .tab-content { display: none; animation: fadeIn 0.2s ease; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--card); border: 1px solid var(--card-border);
+      border-radius: 16px; padding: 18px; margin-bottom: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .card-title {
+      font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--accent); font-weight: 700; margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .formatted-body { font-size: 0.96rem; color: #e2e8f0; white-space: pre-line; }
+    .formatted-body b { color: #ffffff; font-weight: 700; }
+    .formatted-body i { color: var(--muted); }
+    .formatted-body a { color: var(--accent); text-decoration: underline; }
+
+    .quick-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .pill {
+      background: #0f172a; border: 1px solid var(--card-border); color: var(--text);
+      padding: 8px 12px; border-radius: 10px; font-size: 0.82rem; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill:active { transform: scale(0.96); background: var(--accent-dark); border-color: var(--accent); }
+
+    textarea, input {
+      width: 100%; background: #0f172a; border: 1px solid var(--card-border);
+      color: var(--text); border-radius: 12px; padding: 12px; font-size: 0.95rem;
+      margin-bottom: 10px; outline: none;
+    }
+    textarea:focus, input:focus { border-color: var(--accent); }
+
+    button.primary {
+      width: 100%; background: var(--accent); color: #0f172a; font-weight: 700;
+      border: none; border-radius: 12px; padding: 13px; font-size: 0.95rem; cursor: pointer;
+    }
+    button.primary:active { opacity: 0.88; }
+
+    .status-msg { font-size: 0.84rem; margin-top: 8px; text-align: center; min-height: 20px; }
+    .feedback-item {
+      border-left: 3px solid var(--accent); padding-left: 10px; margin-bottom: 10px;
+      font-size: 0.88rem;
+    }
+    .feedback-time { font-size: 0.75rem; color: var(--muted); }
+
+    details {
+      background: #0f172a; border: 1px solid var(--card-border);
+      border-radius: 12px; padding: 12px; margin-top: 10px;
+    }
+    summary { font-weight: 600; font-size: 0.9rem; cursor: pointer; color: var(--accent); }
+
+    nav.bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--card-border);
+      display: flex; justify-content: space-around; padding: 10px 0 18px; z-index: 30;
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      font-size: 0.72rem; font-weight: 600; cursor: pointer;
+    }
+    .nav-btn span.icon { font-size: 1.25rem; }
+    .nav-btn.active { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Garmin OS</h1>
+      <div id="last-updated" style="font-size: 0.75rem; color: var(--muted);">Laddar data...</div>
+    </div>
+    <div id="weeks-badge" class="badge">IM Sub-12</div>
+  </header>
+
+  <main>
+    <!-- FLIK 1: IDAG -->
+    <section id="tab-today" class="tab-content active">
+      <div class="card">
+        <div class="card-title"><span>☀️ Dagens Besked & Fokus</span></div>
+        <div id="readiness-content" class="formatted-body">Hämtar morgonens plan...</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>💬 Logga Känsla, RPE & Kost</span></div>
+        <div class="quick-pills">
+          <button class="pill" onclick="sendFeedback('RPE 4-5 (Lätt), kroppen svarade bra')">🟢 RPE 4–5 Lätt</button>
+          <button class="pill" onclick="sendFeedback('RPE 6-7 (Medel), kontrollerat')">🟡 RPE 6–7 Medel</button>
+          <button class="pill" onclick="sendFeedback('RPE 8-9 (Hårt), hög belastning')">🔴 RPE 8–9 Hårt</button>
+          <button class="pill" onclick="sendFeedback('Känning i vader/baksida lår – behov av extra prehab')">⚠️ Känning vad/baksida</button>
+          <button class="pill" onclick="sendFeedback('Träffade dagens kostplan och ca 160g protein')">🥩 160g protein OK</button>
+        </div>
+        <textarea id="custom-feedback" rows="2" placeholder="Skriv egen kommentar (t.ex. sömn, stelhet, exakt energiintag)..."></textarea>
+        <button class="primary" onclick="sendCustomFeedback()">Skicka till Coach-teamet</button>
+        <div id="feedback-status" class="status-msg"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>📝 Din senaste loggade feedback</span></div>
+        <div id="feedback-history"></div>
+      </div>
+    </section>
+
+    <!-- FLIK 2: EXPERTRÅDETS VECKOPLAN & MATSEDEL -->
+    <section id="tab-plan" class="tab-content">
+      <div class="card">
+        <div class="card-title"><span>🏛️ Expertrådets Veckoplan & Matsedel</span></div>
+        <div id="council-summary" class="formatted-body">Laddar veckoplan...</div>
+
+        <details>
+          <summary>🔍 Visa Fysioterapeutens & Coachens underlag</summary>
+          <div id="raw-training" class="formatted-body" style="margin-top:10px; font-size:0.88rem;"></div>
+        </details>
+        <details>
+          <summary>🥗 Visa Nutritionistens & Sömnexpertens underlag</summary>
+          <div id="raw-nutrition" class="formatted-body" style="margin-top:10px; font-size:0.88rem;"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- FLIK 3: SENASTE PASSANALYS -->
+    <section id="tab-workout" class="tab-content">
+      <div class="card">
+        <div class="card-title">
+          <span id="workout-title">🏅 Senaste Passanalys</span>
+          <span id="workout-time" style="font-size:0.75rem; color:var(--muted);"></span>
+        </div>
+        <div id="workout-content" class="formatted-body">Ingen passanalys sparad ännu.</div>
+      </div>
+    </section>
+
+    <!-- FLIK 4: INSTÄLLNINGAR -->
+    <section id="tab-settings" class="tab-content">
+      <div class="card">
+        <div class="card-title"><span>⚙️ Koppla Direktkommentarer</span></div>
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">
+          Fyll i dina uppgifter en gång för att kunna skicka kommentarer direkt från appen till ditt coach-team. Uppgifterna sparas enbart lokalt i din telefon.
+        </p>
+        <label style="font-size:0.8rem; color:var(--muted);">Telegram Bot Token</label>
+        <input type="password" id="cfg-token" placeholder="123456789:ABCdef..." />
+        <label style="font-size:0.8rem; color:var(--muted);">Telegram Chat ID</label>
+        <input type="text" id="cfg-chatid" placeholder="t.ex. 987654321" />
+        <button class="primary" onclick="saveSettings()">Spara inställningar i telefonen</button>
+        <div id="settings-status" class="status-msg"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('today', this)"><span class="icon">☀️</span>Idag</button>
+    <button class="nav-btn" onclick="switchTab('plan', this)"><span class="icon">🏛️</span>Veckoplan</button>
+    <button class="nav-btn" onclick="switchTab('workout', this)"><span class="icon">🏅</span>Passanalys</button>
+    <button class="nav-btn" onclick="switchTab('settings', this)"><span class="icon">⚙️</span>Koppling</button>
+  </nav>
+
+  <script>
+    function switchTab(tabName, btn) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tabName).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function loadSettings() {
+      document.getElementById('cfg-token').value = localStorage.getItem('tg_bot_token') || '';
+      document.getElementById('cfg-chatid').value = localStorage.getItem('tg_chat_id') || '';
+    }
+
+    function saveSettings() {
+      localStorage.setItem('tg_bot_token', document.getElementById('cfg-token').value.trim());
+      localStorage.setItem('tg_chat_id', document.getElementById('cfg-chatid').value.trim());
+      const st = document.getElementById('settings-status');
+      st.style.color = 'var(--success)';
+      st.textContent = 'Sparat lokalt i telefonen!';
+    }
+
+    async function sendFeedback(text) {
+      const token = localStorage.getItem('tg_bot_token');
+      const chatId = localStorage.getItem('tg_chat_id');
+      const st = document.getElementById('feedback-status');
+
+      if (!token || !chatId) {
+        st.style.color = 'var(--warn)';
+        st.textContent = 'Fyll i Bot Token & Chat ID under fliken Koppling först.';
+        return;
+      }
+
+      st.style.color = 'var(--accent)';
+      st.textContent = 'Skickar till coach-teamet...';
+
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: chatId, text: text })
+        });
+        if (!res.ok) throw new Error('Telegram API fel');
+        st.style.color = 'var(--success)';
+        st.textContent = 'Mottaget! Väger in detta i nästa analys.';
+        document.getElementById('custom-feedback').value = '';
+      } catch (err) {
+        st.style.color = 'var(--danger)';
+        st.textContent = 'Kunde inte skicka. Kontrollera token/nätverk.';
+      }
+    }
+
+    function sendCustomFeedback() {
+      const val = document.getElementById('custom-feedback').value.trim();
+      if (val) sendFeedback(val);
+    }
+
+    async function loadDashboardData() {
+      try {
+        const res = await fetch('./dashboard_data.json?t=' + Date.now());
+        if (!res.ok) throw new Error('Filen saknas ännu');
+        const data = await res.json();
+
+        if (data.updated_at) {
+          const dt = new Date(data.updated_at);
+          document.getElementById('last-updated').textContent =
+            'Uppdaterad: ' + dt.toLocaleDateString('sv-SE') + ' ' + dt.toLocaleTimeString('sv-SE', {hour: '2-digit', minute:'2-digit'});
+        }
+
+        if (data.goal_context && data.goal_context.veckor_kvar_till_start !== undefined) {
+          document.getElementById('weeks-badge').textContent = `${data.goal_context.veckor_kvar_till_start} v kvar`;
+        }
+
+        if (data.latest_readiness && data.latest_readiness.html) {
+          document.getElementById('readiness-content').innerHTML = data.latest_readiness.html;
+        } else if (data.weekly_council_plan && data.weekly_council_plan.summary_html) {
+          document.getElementById('readiness-content').innerHTML =
+            '<i>Morgonbriefing genereras kl 06:00. Här är veckans aktuella huvudplan:</i><br><br>' + data.weekly_council_plan.summary_html;
+        }
+
+        if (data.weekly_council_plan) {
+          document.getElementById('council-summary').innerHTML = data.weekly_council_plan.summary_html || '';
+          document.getElementById('raw-training').textContent = data.weekly_council_plan.raw_training_physio || '';
+          document.getElementById('raw-nutrition').textContent = data.weekly_council_plan.raw_nutrition_sleep || '';
+        }
+
+        if (data.latest_post_workout) {
+          document.getElementById('workout-title').textContent = '🏅 ' + (data.latest_post_workout.name || 'Senaste pass');
+          document.getElementById('workout-time').textContent = data.latest_post_workout.time || '';
+          document.getElementById('workout-content').innerHTML = data.latest_post_workout.html || '';
+        }
+
+        const fbList = document.getElementById('feedback-history');
+        if (data.athlete_feedback && data.athlete_feedback.length > 0) {
+          fbList.innerHTML = data.athlete_feedback.slice().reverse().map(item => `
+            <div class="feedback-item">
+              <div class="feedback-time">${item.tidpunkt}</div>
+              <div>${item.kommentar}</div>
+            </div>
+          `).join('');
+        } else {
+          fbList.innerHTML = '<div style="color:var(--muted); font-size:0.88rem;">Ingen loggad feedback ännu.</div>';
+        }
+      } catch (e) {
+        document.getElementById('readiness-content').textContent =
+          'Väntar på första synkroniseringen från GitHub Actions (dashboard_data.json skapas automatiskt vid nästa körning).';
+      }
+    }
+
+    loadSettings();
+    loadDashboardData();
+  </script>
+</body>
+</html>
