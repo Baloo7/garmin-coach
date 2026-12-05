@@ -53,6 +53,7 @@ def load_state():
         "last_telegram_update_id": 0,
         "athlete_feedback": [],
         "macro_log": [],
+        "thresholds": None,
         "health_status": {
             "level": "green",
             "label": "🟢 Frisk & Körklar",
@@ -88,6 +89,7 @@ def save_state(state):
         "updated_at": state["updated_at"],
         "goal_context": get_long_term_goal_context(),
         "health_status": state.get("health_status"),
+        "thresholds": state.get("thresholds"),
         "latest_readiness": state.get("latest_readiness"),
         "latest_post_workout": state.get("latest_post_workout"),
         "weekly_council_plan": state.get("weekly_council_plan"),
@@ -911,6 +913,18 @@ def main():
     biometrics = fetch_daily_biometrics(garmin)
     context_7d = build_training_load_context(activities or [])
     studies = get_recent_pubmed_studies(days_back=90, max_results=6)
+
+    # Uppdatera tröskelvärden i state så att de alltid visas i mobilappen
+    new_thresholds = {
+        "ftp_watt": biometrics.get("cykel_ftp_watt"),
+        "lt_pace": biometrics.get("laktattroskel_tempo"),
+        "lt_hr": biometrics.get("laktattroskel_puls"),
+        "vo2_run": biometrics.get("vo2max_lopning"),
+        "vo2_bike": biometrics.get("vo2max_cykel"),
+    }
+    if state.get("thresholds") != new_thresholds:
+        state["thresholds"] = new_thresholds
+        state_changed = True
 
     health_shifted = prev_health_level != new_health_level
 
