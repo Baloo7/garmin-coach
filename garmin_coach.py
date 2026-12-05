@@ -119,7 +119,6 @@ def parse_health_status_update(state, text, ts):
             print(f"Uppdaterade aktivt hälsotillstånd till: {lbl} ({note})")
             return True
 
-    # Fånga även upp tydliga nyckelord i vanlig fritext
     lower_txt = text.lower()
     if any(w in lower_txt for w in ["helt frisk", "frisk igen", "känner mig 100%", "kroppen känns 100%"]):
         state["health_status"] = {
@@ -559,7 +558,13 @@ def fetch_daily_biometrics(client):
             mins = int(pace_sec_km // 60)
             secs = int(pace_sec_km % 60)
             biometrics["laktattroskel_tempo"] = f"{mins}:{secs:02d} min/km"
-        biometrics["cykel_ftp_watt"] = lt_data.get("power", {}).get("functionalThresholdPower")
+
+        # Rimlighetsspärr för cykel-FTP så att löpeffekt (380–450W) inte misstas för cykel-FTP
+        raw_ftp = lt_data.get("power", {}).get("functionalThresholdPower")
+        if raw_ftp and 150 <= raw_ftp <= 360:
+            biometrics["cykel_ftp_watt"] = raw_ftp
+        else:
+            biometrics["cykel_ftp_watt"] = 225  # Reserv-FTP tills cykel-FTP är satt i Garmin Connect
     except Exception:
         pass
 
@@ -658,7 +663,7 @@ def run_expert_council(biometrics, context_7d, studies, state):
     """
     MULTI-AGENT EXPERTRÅD (Deliberation Loop):
     1. Triathloncoach + Fysioterapeut lägger träningsplanen utifrån kapacitet, tröskelvärden & aktivt hälsotillstånd.
-    2. Sömnexpert + Nutritionist lägger återhämtning + färdig veckomatsedel (~160 g protein/dag).
+    2. Sömnexpert + Nutritionist lägger återhämtning + periodiserad veckomatsedel (exakta gram kolhydrater + ~160 g protein/dag).
     3. Ordföranden (VD-rådet) väger samman allt till en 10/10-veckoplan.
     """
     print("Startar Expertrådets veckomöte (Multi-Agent Deliberation)...")
@@ -693,11 +698,17 @@ def run_expert_council(biometrics, context_7d, studies, state):
         system_prompt="""
         Ni är en dubbelpanel bestående av:
         1) En Sömn- & Återhämtningsexpert (som även väger in `dagstress_snitt` och `dagstress_fordelning_min`).
-        2) En Idrottsnutritionist.
-        Atletens kostprofil: 82–83 kg, dagligt mål ca 160 g protein (2 g/kg). Föredrar enkel, ren, näringsrik mat: morgonshot på varmt vatten/citron/honung/gurkmeja/ingefära/svartpeppar, havregryn, ägg, keso, kvarg, tonfisk, flankstek, kyckling, potatis/ris, vassleprotein, samt frukt på kvällen (kiwi, banan, apelsin).
-        Utifrån det föreslagna träningsschemat och aktivt hälsotillstånd:
-        - Bygg en FÄRDIG VECKOMATSEDEL (Måndag–Söndag: Frukost, Lunch, Mellanmål/Återhämtning, Middag) som automatiskt periodiserar kolhydraterna (högre runt långpass/intervaller, lägre vid vila/sjukdom) och träffar ~160g protein varje dag.
-        - Lägg till 2 konkreta sömn- och stresshanteringsrutiner för veckan.
+        2) En Idrottsnutritionist för uthållighetsidrott.
+        Atletens profil: 82–83 kg, tränar 10–13 h/vecka inför Ironman sub-12h.
+        Makroregler (KRITISKT – styr kolhydraterna lika exakt som proteinet):
+        - Protein: Jämnt basmål på ~160 g/dag (ca 2 g/kg) varje dag.
+        - Kolhydrater (periodiseras strikt efter dagens pass i schemat och aktivt hälsotillstånd):
+          * Vilodag / sjukdom / lätt pass: 3–4 g/kg (~250–330 g kolhydrater).
+          * Normal träningsdag (60–90 min): 5–6 g/kg (~410–500 g kolhydrater).
+          * Långpassdag (90–180 min) eller hårda intervaller: 7–8+ g/kg (~580–660 g kolhydrater, inkl. 60–80 g/h sportdryck/gel under passet).
+        - Matpreferenser: morgonshot (varmt vatten/citron/honung/gurkmeja/ingefära/svartpeppar), havregryn, ägg, keso, kvarg, tonfisk, flankstek, kyckling, potatis/ris/pasta, vassleprotein och kvällsfrukt (kiwi, banan, apelsin).
+
+        Bygg en FÄRDIG VECKOMATSEDEL (Måndag–Söndag) där varje dag inleds med dagens exakta målmakros (t.ex. "Mål: ~580g kolh / ~160g prot") följt av Frukost, Lunch, Pre/During-pass-energi, Mellanmål och Middag med ungefärliga gram kolhydrater per måltid. Lägg även till 2 konkreta sömn- och stresshanteringsrutiner för veckan.
         """,
         user_prompt=f"Underlag:\n{base_data}\n\nFöreslaget träningsschema:\n{coach_physio_draft}",
     )
@@ -709,14 +720,15 @@ def run_expert_council(biometrics, context_7d, studies, state):
         Din uppgift är att granska specialistteamets förslag och leverera en vattentät, glasklar 10/10-plan för kommande vecka.
         Regler:
         - Om hälsotillståndet är grönt: behåll fulla passlängder (90–180 min långpass cykel, 75–120 min långpass löp, 4x4/4x8-intervaller) och exakta watt-/tempomål utifrån FTP och laktattröskel. Om gult/orange/rött: spegla anpassningen tydligt.
-        - INGET sifferflum eller tekniskt babbel – översätt allt till tydliga, handlingsinriktade besked.
+        - I kostplanen: redovisa ALLTID dagens totala gram kolhydrater (250–660 g beroende på pass) + ~160 g protein samt kolhydratintag under långpass (g/h) för varje dag Mån–Sön.
+        - INGET tekniskt babbel – översätt allt till tydliga, handlingsinriktade besked.
         - Strukturera svaret i ren Telegram-HTML (ENDAST <b>fetstil</b> och <i>kursiv</i>, inga # eller **):
           <b>🏛️ Expertrådets Veckoplan (Veckor kvar till IM: X)</b>
           <b>🎯 Veckans Fokus & Status</b> (3 korta punkter om varför veckan ser ut så här)
           <b>📅 Träningsschema (Mån–Sön)</b> (Kortfattat pass för pass med tydlig duration och intensitet/watt/tempo)
-          <b>🍽️ Veckans Färdiga Kostplan (~160g protein/dag)</b> (Konkreta måltider per dag, anpassade efter passens belastning)
+          <b>🍽️ Veckans Periodiserade Kostplan (Kolhydrater & ~160g Protein)</b> (Dag för dag med exakta gram kolhydrater + måltider)
           <b>🔬 Veckans Forskningsinsikt</b> (1 konkret tillämpning från PubMed)
-        - Max 600 ord. Rakt på sak.
+        - Max 650 ord. Rakt på sak.
         """,
         user_prompt=f"Tränings- & Fysioförslag:\n{coach_physio_draft}\n\nKost- & Sömnförslag:\n{nutrition_sleep_draft}",
     )
@@ -740,13 +752,13 @@ def generate_daily_action_brief(slot_name, biometrics, context_7d, state):
         Skapa en MORGONBRIEFING (kl 06:00).
         Regler:
         - Väg samman aktivt hälsotillstånd (`aktivt_halsotillstand`), sömn/HRV och gårdagens stress till dagens tydliga beredskapsstatus (Grön / Gul / Orange / Röd) UTAN att rada upp råa HRV- eller sömnpoängsiffror.
-        - Ge dagens exakta träningsbesked (inkl. watt-/tempomål eller anpassning vid sjukdom/skada/slitenhet) och plocka ut dagens måltider från veckans kostplan.
+        - Ge dagens exakta träningsbesked (inkl. watt-/tempomål eller anpassning vid sjukdom/skada/slitenhet) och plocka ut dagens måltider + dagens totala gram kolhydrater & protein från veckans kostplan.
         - Om hälsotillståndet har varit gult/orange/rött i mer än 1 dag: ställ en kort kontrollfråga om hur kroppen känns idag.
         """,
         "lunch": """
         Skapa en LUNCH- & ENERGICHECK (kl 11:00).
         Regler:
-        - Påminn om dagens lunch utifrån veckans kostplan och ge en snabb vätske-/kolhydratjustering inför eftermiddagens eller kvällens pass (och väg in förmiddagens stressnivå om den är hög). Max 110 ord.
+        - Påminn om dagens lunch och dagens kolhydratmål (g) utifrån veckans kostplan samt ge en snabb vätske-/kolhydratjustering inför eftermiddagens eller kvällens pass (och väg in förmiddagens stressnivå om den är hög). Max 110 ord.
         """,
         "after_work": """
         Skapa en EFTER-JOBBET-OMSTÄLLNING (kl 16:00).
@@ -796,7 +808,7 @@ def analyze_post_workout(current_activity, biometrics, context_7d, studies, stat
     - Ge ALDRIG tomt beröm. Granska passets biomekanik (kadens, steglängd, markkontakttid, pulsdrift/aerobic decoupling, effektbalans) kritiskt.
     - Jämför passets effekt (watt/NP) och tempo direkt mot atletens FTP (`cykel_ftp_watt`) och laktattröskel (`laktattroskel_tempo` & `laktattroskel_puls`) för att bedöma Intensity Factor (IF) och zon-disciplin.
     - Väg in aktivt hälsotillstånd (`aktivt_halsotillstand`), dagens Garmin-stress (`dagstress_snitt`), 7-dagarsbelastning (ACWR) samt styrka/fotboll senaste 48h.
-    - Ge ett konkret återhämtningsbesked för resten av dagen (mat från veckomenyn + vätska/natrium + ev. prehab).
+    - Ge ett konkret återhämtningsbesked för resten av dagen med exakta gram kolhydrater, protein och natrium utifrån dagens förbrukning och veckomenyn.
     - Strikt Telegram-HTML (ENDAST <b>fetstil</b>, <i>kursiv</i>, <a href="URL">länk</a>). Max 280 ord uppdelat i:
       <b>🔍 Kritisk Pass- & Teknikanalys</b>
       <b>⚠️ Belastning, Stress & Skaderisk</b>
@@ -900,7 +912,6 @@ def main():
     context_7d = build_training_load_context(activities or [])
     studies = get_recent_pubmed_studies(days_back=90, max_results=6)
 
-    # Om hälsotillståndet ändrades (t.ex. från Frisk till Sjuk/Skadekänning eller tvärtom) -> uppdatera veckoplanen direkt
     health_shifted = prev_health_level != new_health_level
 
     # Söndag kl 19:00 eller vid ändrat hälsotillstånd -> Expertrådets möte + Ny veckoplan
