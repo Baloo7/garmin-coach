@@ -1,0 +1,47 @@
+name: Garmin Coach Sync
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-coach:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Restore Garmin session tokens
+        if: ${{ secrets.GARMIN_TOKENS_B64 != '' }}
+        run: |
+          echo "${{ secrets.GARMIN_TOKENS_B64 }}" | base64 -d | tar -xzf -
+
+      - name: Run Garmin Coach script
+        env:
+          GARMIN_EMAIL: ${{ secrets.GARMIN_EMAIL }}
+          GARMIN_PASSWORD: ${{ secrets.GARMIN_PASSWORD }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python garmin_coach.py
+
+      - name: Save updated state and PubMed cache
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add -f state.json pubmed_cache.json 2>/dev/null || true
+          git diff --staged --quiet || git commit -m "Uppdatera träningsstatus och forskningscache"
+          git push
