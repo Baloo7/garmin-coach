@@ -11,7 +11,7 @@
   "macro_log": [],
   "thresholds": {
     "ftp_watt": 225,
-    "lt_pace": "46:09 min/km",
+    "lt_pace": "4:36 min/km",
     "lt_hr": 169,
     "vo2_run": null,
     "vo2_bike": null
@@ -31,5 +31,5 @@
   },
   "latest_readiness": null,
   "latest_post_workout": null,
-  "updated_at": "2026-12-05T23:02:17.692113+01:00"
+  "updated_at": "2026-12-05T23:13:30.223445+01:00"
 }
