@@ -39,7 +39,7 @@ def get_garmin_client():
             print(f"Sparad Garmin-token ogiltig ({e}), loggar in på nytt...")
 
     client.login()
-    client.garth.dump(TOKEN_DIR)
+    client.client.dump(TOKEN_DIR)
     return client
 
 
