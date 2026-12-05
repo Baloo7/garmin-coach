@@ -43,6 +43,22 @@
     .tab-content.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
+    .metrics-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-bottom: 16px;
+    }
+    .metric-box {
+      background: var(--card); border: 1px solid var(--card-border);
+      border-radius: 12px; padding: 10px 8px; text-align: center;
+    }
+    .metric-label {
+      font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--muted); font-weight: 600;
+    }
+    .metric-val {
+      font-size: 0.95rem; font-weight: 700; color: var(--text); margin-top: 2px;
+    }
+
     .card {
       background: var(--card); border: 1px solid var(--card-border);
       border-radius: 16px; padding: 18px; margin-bottom: 16px;
@@ -137,6 +153,22 @@
   <main>
     <!-- FLIK 1: IDAG -->
     <section id="tab-today" class="tab-content active">
+      <!-- DISKRET TRÖSKELRAD -->
+      <div class="metrics-strip">
+        <div class="metric-box">
+          <div class="metric-label">Cykel FTP</div>
+          <div id="val-ftp" class="metric-val">–</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Tröskelfart</div>
+          <div id="val-lt" class="metric-val">–</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">VO2max</div>
+          <div id="val-vo2" class="metric-val">–</div>
+        </div>
+      </div>
+
       <!-- AKTIVT HÄLSOTILLSTÅND -->
       <div class="card">
         <div class="card-title"><span>🩺 Aktivt Hälsotillstånd</span></div>
@@ -325,6 +357,14 @@
 
         if (data.goal_context && data.goal_context.veckor_kvar_till_start !== undefined) {
           document.getElementById('weeks-badge').textContent = `${data.goal_context.veckor_kvar_till_start} v kvar`;
+        }
+
+        if (data.thresholds) {
+          const t = data.thresholds;
+          document.getElementById('val-ftp').textContent = t.ftp_watt ? `${t.ftp_watt} W` : '–';
+          document.getElementById('val-lt').textContent = t.lt_pace ? t.lt_pace.replace(' min/km', '/km') : '–';
+          const vo2 = t.vo2_run || t.vo2_bike;
+          document.getElementById('val-vo2').textContent = vo2 ? Math.round(vo2) : '–';
         }
 
         if (data.health_status) {
