@@ -45,6 +45,6 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add -f state.json pubmed_cache.json 2>/dev/null || true
-          git diff --staged --quiet || git commit -m "Uppdatera träningsstatus och forskningscache"
+          git add -f state.json pubmed_cache.json dashboard_data.json 2>/dev/null || true
+          git diff --staged --quiet || git commit -m "Uppdatera träningsstatus, dashboard och forskningscache"
           git push
