@@ -239,6 +239,23 @@ def analyze_with_gemini(current_activity, biometrics, context_7d, studies):
     """Skickar komplett träningskontext och forskning till Gemini."""
     ai_client = genai.Client(api_key=GEMINI_API_KEY)
 
+# Hämta automatiskt första tillgängliga Flash-modell som stöder textgenerering
+available_models = [
+    m.name for m in ai_client.models.list()
+    if "flash" in m.name.lower() and "generateContent" in (m.supported_actions or [])
+]
+chosen_model = available_models[0] if available_models else "gemini-2.0-flash"
+print(f"Använder Gemini-modell: {chosen_model}")
+
+response = ai_client.models.generate_content(
+    model=chosen_model,
+    contents=prompt,
+    config=types.GenerateContentConfig(
+        system_instruction=system_instruction,
+        tools=[{"google_search": {}}],
+        temperature=0.3,
+    ),
+)
     system_instruction = """
     Du är en evidensbaserad elittränare och idrottsnutritionist för uthållighetsidrott.
     Atletens profil:
