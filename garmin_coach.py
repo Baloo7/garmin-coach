@@ -47,12 +47,18 @@ def get_garmin_client():
 
 
 def load_state():
-    """Läser in tillstånd, historik, makrologg och aktuell veckoplan."""
+    """Läser in tillstånd, historik, makrologg, hälsotillstånd och aktuell veckoplan."""
     default_state = {
         "processed_ids": [],
         "last_telegram_update_id": 0,
         "athlete_feedback": [],
         "macro_log": [],
+        "health_status": {
+            "level": "green",
+            "label": "🟢 Frisk & Körklar",
+            "note": "",
+            "updated_at": now_local().strftime("%Y-%m-%d %H:%M"),
+        },
         "last_scheduled_runs": {},
         "weekly_council_plan": None,
         "latest_readiness": None,
@@ -81,6 +87,7 @@ def save_state(state):
     dashboard_payload = {
         "updated_at": state["updated_at"],
         "goal_context": get_long_term_goal_context(),
+        "health_status": state.get("health_status"),
         "latest_readiness": state.get("latest_readiness"),
         "latest_post_workout": state.get("latest_post_workout"),
         "weekly_council_plan": state.get("weekly_council_plan"),
@@ -89,6 +96,57 @@ def save_state(state):
     }
     with open(DASHBOARD_FILE, "w", encoding="utf-8") as f:
         json.dump(dashboard_payload, f, indent=2, ensure_ascii=False)
+
+
+def parse_health_status_update(state, text, ts):
+    """Kontrollerar om ett inkommande meddelande uppdaterar det aktiva hälsotillståndet."""
+    status_map = {
+        "[HÄLSA:GREEN]": ("green", "🟢 Frisk & Körklar"),
+        "[HÄLSA:YELLOW]": ("yellow", "🟡 Sliten / Hög mental stress"),
+        "[HÄLSA:ORANGE]": ("orange", "🟠 Skadekänning / Rehabfokus"),
+        "[HÄLSA:RED]": ("red", "🔴 Sjuk / Infektion"),
+    }
+
+    for tag, (lvl, lbl) in status_map.items():
+        if text.startswith(tag):
+            note = text[len(tag):].strip()
+            state["health_status"] = {
+                "level": lvl,
+                "label": lbl,
+                "note": note,
+                "updated_at": ts,
+            }
+            print(f"Uppdaterade aktivt hälsotillstånd till: {lbl} ({note})")
+            return True
+
+    # Fånga även upp tydliga nyckelord i vanlig fritext
+    lower_txt = text.lower()
+    if any(w in lower_txt for w in ["helt frisk", "frisk igen", "känner mig 100%", "kroppen känns 100%"]):
+        state["health_status"] = {
+            "level": "green",
+            "label": "🟢 Frisk & Körklar",
+            "note": text,
+            "updated_at": ts,
+        }
+        return True
+    if any(w in lower_txt for w in ["förkyld", "feber", "ont i halsen", "sjuk", "infektion"]):
+        state["health_status"] = {
+            "level": "red",
+            "label": "🔴 Sjuk / Infektion",
+            "note": text,
+            "updated_at": ts,
+        }
+        return True
+    if any(w in lower_txt for w in ["skadekänning", "smärta i", "ont i vaden", "ont i baksida", "ont i höft"]):
+        state["health_status"] = {
+            "level": "orange",
+            "label": "🟠 Skadekänning / Rehabfokus",
+            "note": text,
+            "updated_at": ts,
+        }
+        return True
+
+    return False
 
 
 def parse_and_store_feedback_entry(state, text, timestamp_str):
@@ -131,7 +189,7 @@ def parse_and_store_feedback_entry(state, text, timestamp_str):
 
 
 def fetch_telegram_feedback(state):
-    """Hämtar både fritext och knapptryckningar (callback_query) från Telegram."""
+    """Hämtar både fritext, hälsostatus och knapptryckningar från Telegram."""
     url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/getUpdates"
     offset = state.get("last_telegram_update_id", 0) + 1
     params = {"offset": offset, "timeout": 5}
@@ -163,6 +221,7 @@ def fetch_telegram_feedback(state):
 
                 if chat_id == str(TELEGRAM_CHAT_ID) and data_val:
                     ts = now_local().strftime("%Y-%m-%d %H:%M")
+                    parse_health_status_update(state, data_val, ts)
                     new_entries.append({"tidpunkt": ts, "kommentar": f"[Snabbval] {data_val}"})
 
             elif "message" in upd:
@@ -173,7 +232,8 @@ def fetch_telegram_feedback(state):
                 if chat_id == str(TELEGRAM_CHAT_ID) and text and not text.startswith("/"):
                     msg_time = datetime.fromtimestamp(msg.get("date", 0), tz=LOCAL_TZ)
                     ts = msg_time.strftime("%Y-%m-%d %H:%M")
-                    structured = parse_and_store_feedback_entry(state, text, ts)
+                    is_health = parse_health_status_update(state, text, ts)
+                    structured = None if is_health else parse_and_store_feedback_entry(state, text, ts)
                     new_entries.append({
                         "tidpunkt": ts,
                         "kommentar": text,
@@ -184,7 +244,7 @@ def fetch_telegram_feedback(state):
             state["last_telegram_update_id"] = max_update_id
 
         if new_entries:
-            print(f"Hämtade {len(new_entries)} nya feedback-svar från Telegram.")
+            print(f"Hämtade {len(new_entries)} nya uppdateringar från Telegram.")
             state.setdefault("athlete_feedback", []).extend(new_entries)
 
         return len(new_entries) > 0
@@ -234,10 +294,10 @@ def get_long_term_goal_context():
                 "simpass": "45–60 minuter (ca 2000–3000 m).",
             },
             "instruktion_till_radet": (
-                "Underdosera INTE passen. Atleten är redan van vid 2-timmars löppass, 2–3 timmars cykelpass "
-                "och 4x4/4x8-intervaller. Dimensionera volymen enligt onskad_veckovolym_och_passlangder ovan, "
-                "använd atletens faktiska FTP och laktattröskeltempo från biometri/tröskeldata för exakta zonmål, "
-                "och justera endast nedåt om HRV/sömn eller utövarens direkta feedback visar tydlig överbelastning."
+                "Underdosera INTE passen när hälsostatus är grön. Atleten är redan van vid 2-timmars löppass, "
+                "2–3 timmars cykelpass och 4x4/4x8-intervaller. Dimensionera volymen enligt onskad_veckovolym_och_passlangder, "
+                "använd atletens faktiska FTP och laktattröskeltempo för exakta zonmål, men anpassa omedelbart "
+                "om aktivt hälsotillstånd (health_status) är gult/orange/rött eller om HRV/dagstress indikerar överbelastning."
             ),
         },
     }
@@ -445,7 +505,7 @@ def fetch_detailed_activity(client, summary_act):
 
 
 def fetch_daily_biometrics(client):
-    """Hämtar dagens sömn, HRV, vilopuls, Body Battery, FTP, laktattröskel och VO2max."""
+    """Hämtar dagens sömn, HRV, vilopuls, Body Battery, dagstress, FTP, laktattröskel och VO2max."""
     today_str = now_local().date().isoformat()
     biometrics = {"datum": today_str}
 
@@ -471,6 +531,22 @@ def fetch_daily_biometrics(client):
         stats = client.get_user_summary(today_str)
         biometrics["body_battery_nu"] = stats.get("bodyBatteryMostRecentValue")
         biometrics["body_battery_hogst"] = stats.get("bodyBatteryHighestValue")
+        biometrics["dagstress_snitt"] = stats.get("averageStressLevel")
+        biometrics["dagstress_max"] = stats.get("maxStressLevel")
+        biometrics["dagstress_fordelning_min"] = {
+            "vila": round((stats.get("restStressDuration") or 0) / 60),
+            "lag_stress": round((stats.get("lowStressDuration") or 0) / 60),
+            "medel_stress": round((stats.get("mediumStressDuration") or 0) / 60),
+            "hog_stress": round((stats.get("highStressDuration") or 0) / 60),
+        }
+    except Exception:
+        pass
+
+    try:
+        stress_data = client.get_all_day_stress(today_str)
+        if stress_data and "avgStressLevel" in stress_data:
+            biometrics["dagstress_snitt"] = stress_data.get("avgStressLevel")
+            biometrics["dagstress_max"] = stress_data.get("maxStressLevel")
     except Exception:
         pass
 
@@ -581,13 +657,14 @@ def call_gemini_agent(system_prompt, user_prompt, temp=0.3):
 def run_expert_council(biometrics, context_7d, studies, state):
     """
     MULTI-AGENT EXPERTRÅD (Deliberation Loop):
-    1. Triathloncoach + Fysioterapeut lägger träningsplanen utifrån atletens verkliga kapacitet & tröskelvärden.
+    1. Triathloncoach + Fysioterapeut lägger träningsplanen utifrån kapacitet, tröskelvärden & aktivt hälsotillstånd.
     2. Sömnexpert + Nutritionist lägger återhämtning + färdig veckomatsedel (~160 g protein/dag).
     3. Ordföranden (VD-rådet) väger samman allt till en 10/10-veckoplan.
     """
     print("Startar Expertrådets veckomöte (Multi-Agent Deliberation)...")
     base_data = json.dumps({
         "mal_och_kapacitetsprofil": get_long_term_goal_context(),
+        "aktivt_halsotillstand": state.get("health_status"),
         "biometri_och_troskelvärden": biometrics,
         "belastning_7d": context_7d,
         "utovarfeedback": state.get("athlete_feedback", [])[-6:],
@@ -601,24 +678,26 @@ def run_expert_council(biometrics, context_7d, studies, state):
         1) En världsledande Triathloncoach (specialiserad på sub-12h Ironman och polariserad träning).
         2) En Idrottsfysioterapeut (specialiserad på löp- och cykelbiomekanik samt skadeprevention för vader, baksida lår, höftböjare och handleder).
 
-        VIKTIGT OM ATLETENS KAPACITET & TRÖSKELVÄRDEN:
-        Läs noga `atletens_nuvarande_niva_och_struktur` samt `cykel_ftp_watt`, `laktattroskel_tempo` och `laktattroskel_puls` i `biometri_och_troskelvärden`!
-        Atleten tränar redan ca 10–13 timmar/vecka, kör 2-timmars zon 2-löppass, 2–3 timmars cykelpass (Zwift/landsväg), norska 4x4/4x8 VO2max-intervaller samt 4–5 gympass/vecka.
-        Underdosera INTE volymen eller passlängderna! Ange konkreta wattmål (t.ex. % av FTP / exakta watt) och tempomål utifrån hans tröskelvärden i ett seriöst 7-dagars träningsschema (Måndag–Söndag) där Fysioterapeuten placerar ut passen smart så att tung benstyrka inte krockar med hårda löpintervaller.
+        VIKTIGT OM HÄLSOTILLSTÅND & KAPACITET:
+        - Kontrollera först `aktivt_halsotillstand`:
+          * Om `level == "red"` (Sjuk/Infektion): Ordinerar total träningsvila och försiktig återgång först när atleten klarmarkerat sig.
+          * Om `level == "orange"` (Skadekänning): Ersätt belastande löpning/benstyrka med skonsam alternativträning (sim/lätt cykel) och riktad prehab.
+          * Om `level == "yellow"` (Sliten/Hög stress): Byt högintensiva intervaller mot lugn zon 2 och minska volymen ca 20–30%.
+          * Om `level == "green"` (Frisk): Underdosera INTE! Atleten tränar ca 10–13 timmar/vecka, kör 2h zon 2-löpning, 2–3h cykel (Zwift/landsväg), 4x4/4x8 VO2max-intervaller och 4–5 gympass/vecka. Använd `cykel_ftp_watt` och `laktattroskel_tempo` för exakta zonmål i ett 7-dagars schema (Måndag–Söndag).
         """,
-        user_prompt=f"Här är veckans underlag, tröskelvärden och atletens kapacitetsprofil:\n{base_data}",
+        user_prompt=f"Här är veckans underlag, hälsotillstånd, tröskelvärden och kapacitetsprofil:\n{base_data}",
     )
     time.sleep(2)
 
     nutrition_sleep_draft = call_gemini_agent(
         system_prompt="""
         Ni är en dubbelpanel bestående av:
-        1) En Sömn- & Återhämtningsexpert.
+        1) En Sömn- & Återhämtningsexpert (som även väger in `dagstress_snitt` och `dagstress_fordelning_min`).
         2) En Idrottsnutritionist.
         Atletens kostprofil: 82–83 kg, dagligt mål ca 160 g protein (2 g/kg). Föredrar enkel, ren, näringsrik mat: morgonshot på varmt vatten/citron/honung/gurkmeja/ingefära/svartpeppar, havregryn, ägg, keso, kvarg, tonfisk, flankstek, kyckling, potatis/ris, vassleprotein, samt frukt på kvällen (kiwi, banan, apelsin).
-        Utifrån det föreslagna träningsschemat nedan:
-        - Bygg en FÄRDIG VECKOMATSEDEL (Måndag–Söndag: Frukost, Lunch, Mellanmål/Återhämtning, Middag) som automatiskt periodiserar kolhydraterna (rejält med kolhydrater före/under/efter långpassen på 90–180 min, lägre på lugnare dagar) och träffar ~160g protein varje dag.
-        - Lägg till 2 konkreta sömn- och nedvarvningsrutiner för veckan.
+        Utifrån det föreslagna träningsschemat och aktivt hälsotillstånd:
+        - Bygg en FÄRDIG VECKOMATSEDEL (Måndag–Söndag: Frukost, Lunch, Mellanmål/Återhämtning, Middag) som automatiskt periodiserar kolhydraterna (högre runt långpass/intervaller, lägre vid vila/sjukdom) och träffar ~160g protein varje dag.
+        - Lägg till 2 konkreta sömn- och stresshanteringsrutiner för veckan.
         """,
         user_prompt=f"Underlag:\n{base_data}\n\nFöreslaget träningsschema:\n{coach_physio_draft}",
     )
@@ -629,11 +708,11 @@ def run_expert_council(biometrics, context_7d, studies, state):
         Du är Ordförande i atletens prestationsråd (inspirerad av Stephen Seiler och Asker Jeukendrup).
         Din uppgift är att granska specialistteamets förslag och leverera en vattentät, glasklar 10/10-plan för kommande vecka.
         Regler:
-        - Se till att passlängderna (90–180 min långpass cykel, 75–120 min långpass löp, 4x4/4x8-intervaller) och exakta watt-/tempomål utifrån FTP och laktattröskel behålls på rätt nivå för en atlet som siktar på sub-12h Ironman.
+        - Om hälsotillståndet är grönt: behåll fulla passlängder (90–180 min långpass cykel, 75–120 min långpass löp, 4x4/4x8-intervaller) och exakta watt-/tempomål utifrån FTP och laktattröskel. Om gult/orange/rött: spegla anpassningen tydligt.
         - INGET sifferflum eller tekniskt babbel – översätt allt till tydliga, handlingsinriktade besked.
         - Strukturera svaret i ren Telegram-HTML (ENDAST <b>fetstil</b> och <i>kursiv</i>, inga # eller **):
           <b>🏛️ Expertrådets Veckoplan (Veckor kvar till IM: X)</b>
-          <b>🎯 Veckans Fokus & Justeringar</b> (3 korta punkter om varför veckan ser ut så här)
+          <b>🎯 Veckans Fokus & Status</b> (3 korta punkter om varför veckan ser ut så här)
           <b>📅 Träningsschema (Mån–Sön)</b> (Kortfattat pass för pass med tydlig duration och intensitet/watt/tempo)
           <b>🍽️ Veckans Färdiga Kostplan (~160g protein/dag)</b> (Konkreta måltider per dag, anpassade efter passens belastning)
           <b>🔬 Veckans Forskningsinsikt</b> (1 konkret tillämpning från PubMed)
@@ -660,26 +739,29 @@ def generate_daily_action_brief(slot_name, biometrics, context_7d, state):
         "morning": """
         Skapa en MORGONBRIEFING (kl 06:00).
         Regler:
-        - Visa INTE råa HRV-siffror eller sömnpoäng – översätt biometrin direkt till dagens beredskapsstatus (Grön / Gul / Röd) och vad det betyder för dagens träning.
-        - Ge dagens exakta träningsfokus (inkl. mål-watt eller mål-tempo från veckoplanen) och plocka ut dagens måltider från veckans kostplan.
-        - Avsluta med 1 konkret mikro-vana för dagen.
+        - Väg samman aktivt hälsotillstånd (`aktivt_halsotillstand`), sömn/HRV och gårdagens stress till dagens tydliga beredskapsstatus (Grön / Gul / Orange / Röd) UTAN att rada upp råa HRV- eller sömnpoängsiffror.
+        - Ge dagens exakta träningsbesked (inkl. watt-/tempomål eller anpassning vid sjukdom/skada/slitenhet) och plocka ut dagens måltider från veckans kostplan.
+        - Om hälsotillståndet har varit gult/orange/rött i mer än 1 dag: ställ en kort kontrollfråga om hur kroppen känns idag.
         """,
         "lunch": """
         Skapa en LUNCH- & ENERGICHECK (kl 11:00).
         Regler:
-        - Påminn om dagens lunch utifrån veckans kostplan och ge en snabb vätske-/kolhydratjustering inför eftermiddagens eller kvällens pass. Max 110 ord.
+        - Påminn om dagens lunch utifrån veckans kostplan och ge en snabb vätske-/kolhydratjustering inför eftermiddagens eller kvällens pass (och väg in förmiddagens stressnivå om den är hög). Max 110 ord.
         """,
         "after_work": """
         Skapa en EFTER-JOBBET-OMSTÄLLNING (kl 16:00).
         Regler:
-        - Ge en konkret, praktisk rekommendation för de närmaste 15 minuterna (t.ex. skärmfri nedvarvning, mobilitet för vader/höftböjare eller uppladdning inför kvällspasset). Max 100 ord.
+        - Granska `dagstress_snitt` och `dagstress_fordelning_min` från Garmin i bakgrunden:
+          * Om dagstressen varit hög under arbetsdagen: ordinera 15 min skärmfri andningsnedvarvning innan ombyte eller sänk kvällspasset till lugn zon 2.
+          * Om dagstressen varit låg/normal: ge en konkret uppladdnings- eller mobilitetsrutin (t.ex. vader/höftböjare) inför kvällspasset. Max 100 ord.
         """,
     }
 
     prompt = f"""
     Idag är det {weekday_sv} ({now_local().strftime('%Y-%m-%d %H:%M')}).
+    Aktivt hälsotillstånd: {json.dumps(state.get('health_status'), ensure_ascii=False)}
     Atletens kapacitetsprofil: {json.dumps(get_long_term_goal_context()['atletens_nuvarande_niva_och_struktur'], ensure_ascii=False)}
-    Biometri & tröskelvärden (intern data för ditt beslut, skriv ej ut råa HRV/sömnsiffror): {json.dumps(biometrics, ensure_ascii=False)}
+    Biometri, dagstress & tröskelvärden (intern data för ditt beslut, skriv ej ut råa HRV/sömnsiffror): {json.dumps(biometrics, ensure_ascii=False)}
     7-dagars belastning: {json.dumps(context_7d, ensure_ascii=False)}
     Senaste feedback från atleten: {json.dumps(state.get('athlete_feedback', [])[-3:], ensure_ascii=False)}
     Veckans Expertrådsplan: {weekly_plan}
@@ -701,7 +783,7 @@ def generate_daily_action_brief(slot_name, biometrics, context_7d, state):
 
 
 def analyze_post_workout(current_activity, biometrics, context_7d, studies, state):
-    """Kritisk analys direkt efter avslutat pass, kalibrerad mot FTP och laktattröskel."""
+    """Kritisk analys direkt efter avslutat pass, kalibrerad mot FTP, tröskel, dagstress och hälsostatus."""
     weekly_plan = (state.get("weekly_council_plan") or {}).get("summary_html", "")
 
     system_instruction = """
@@ -712,20 +794,21 @@ def analyze_post_workout(current_activity, biometrics, context_7d, studies, stat
 
     Din uppgift:
     - Ge ALDRIG tomt beröm. Granska passets biomekanik (kadens, steglängd, markkontakttid, pulsdrift/aerobic decoupling, effektbalans) kritiskt.
-    - Jämför passets effekt (watt/NP) och tempo direkt mot atletens FTP (`cykel_ftp_watt`) och laktattröskel (`laktattroskel_tempo` & `laktattroskel_puls`) i `biometri_och_troskelvärden` för att bedöma Intensity Factor (IF) och zon-disciplin.
-    - Relatera passet till veckans plan, 7-dagarsbelastning (ACWR), eventuell styrka/fotboll senaste 48h och atletens egen feedback.
+    - Jämför passets effekt (watt/NP) och tempo direkt mot atletens FTP (`cykel_ftp_watt`) och laktattröskel (`laktattroskel_tempo` & `laktattroskel_puls`) för att bedöma Intensity Factor (IF) och zon-disciplin.
+    - Väg in aktivt hälsotillstånd (`aktivt_halsotillstand`), dagens Garmin-stress (`dagstress_snitt`), 7-dagarsbelastning (ACWR) samt styrka/fotboll senaste 48h.
     - Ge ett konkret återhämtningsbesked för resten av dagen (mat från veckomenyn + vätska/natrium + ev. prehab).
     - Strikt Telegram-HTML (ENDAST <b>fetstil</b>, <i>kursiv</i>, <a href="URL">länk</a>). Max 280 ord uppdelat i:
       <b>🔍 Kritisk Pass- & Teknikanalys</b>
-      <b>⚠️ Belastning & Skaderisk</b>
+      <b>⚠️ Belastning, Stress & Skaderisk</b>
       <b>🥗 Återhämtning & Nästa Steg</b>
     """
 
     payload = {
         "mal_och_kapacitet": get_long_term_goal_context(),
+        "aktivt_halsotillstand": state.get("health_status"),
         "pass_detaljer": current_activity,
         "atletens_feedback": state.get("athlete_feedback", [])[-3:],
-        "biometri_och_troskelvärden": biometrics,
+        "biometri_stress_och_troskelvärden": biometrics,
         "belastning_7d": context_7d,
         "veckoplan": weekly_plan,
         "forskning": studies[:2],
@@ -764,8 +847,8 @@ def send_telegram_message(html_text, with_rpe_buttons=False):
                     {"text": "🔴 RPE 8–9 (Hårt)", "callback_data": "RPE 8-9 Hårt"},
                 ],
                 [
-                    {"text": "✅ Kroppen känns 100%", "callback_data": "Kroppen känns 100%"},
-                    {"text": "⚠️ Känning vad/baksida", "callback_data": "Känning i vad/baksida lår"},
+                    {"text": "✅ Kroppen känns 100%", "callback_data": "[HÄLSA:GREEN] Kroppen känns 100%"},
+                    {"text": "⚠️ Känning vad/baksida", "callback_data": "[HÄLSA:ORANGE] Känning i vad/baksida lår"},
                 ],
             ]
         }
@@ -807,7 +890,9 @@ def main():
     print(f"[{now.strftime('%Y-%m-%d %H:%M')}] Startar Garmin OS...")
     state = load_state()
 
+    prev_health_level = (state.get("health_status") or {}).get("level")
     state_changed = fetch_telegram_feedback(state)
+    new_health_level = (state.get("health_status") or {}).get("level")
 
     garmin = get_garmin_client()
     activities = garmin.get_activities(0, 25)
@@ -815,10 +900,18 @@ def main():
     context_7d = build_training_load_context(activities or [])
     studies = get_recent_pubmed_studies(days_back=90, max_results=6)
 
-    # Söndag kl 19:00 -> Expertrådets veckomöte + Forskaren + Ny veckomatsedel
-    if should_run_scheduled_slot(state, "sunday_council", target_hour=19, weekday_filter=6) or not state.get("weekly_council_plan"):
+    # Om hälsotillståndet ändrades (t.ex. från Frisk till Sjuk/Skadekänning eller tvärtom) -> uppdatera veckoplanen direkt
+    health_shifted = prev_health_level != new_health_level
+
+    # Söndag kl 19:00 eller vid ändrat hälsotillstånd -> Expertrådets möte + Ny veckoplan
+    if (
+        should_run_scheduled_slot(state, "sunday_council", target_hour=19, weekday_filter=6)
+        or not state.get("weekly_council_plan")
+        or health_shifted
+    ):
         council_html = run_expert_council(biometrics, context_7d, studies, state)
-        send_telegram_message(council_html)
+        prefix = "🔄 <b>Uppdaterad plan efter ändrat hälsotillstånd</b>\n\n" if health_shifted else ""
+        send_telegram_message(prefix + council_html)
         state_changed = True
 
     # Morgonbriefing kl 06:00
