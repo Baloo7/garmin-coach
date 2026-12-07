@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T23:13:30.223445+01:00",
+  "updated_at": "2026-12-07T11:26:47.612080+01:00",
   "goal_context": {
     "huvudmal": "Fulldistans Ironman i augusti 2027 – måltid under 12:00:00",
     "riktvarden_sub_12": {
@@ -7,7 +7,7 @@
       "cykel_180km": "5:35–5:50 (31–32 km/h, NP ~0.68–0.72 IF)",
       "lopning_42_2km": "4:25–4:45 (6:15–6:45 min/km)"
     },
-    "veckor_kvar_till_start": 36,
+    "veckor_kvar_till_start": 35,
     "aktuell_periodiseringsfas": "Grundträning (Base): Fokus på aerob bas, mitokondriell täthet, styrka och teknik/kadens.",
     "atletens_nuvarande_niva_och_struktur": {
       "fysisk_profil": "31-årig man, ca 82–83 kg, hög träningsvana och god grundkondition.",
