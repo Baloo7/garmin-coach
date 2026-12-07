@@ -28,7 +28,7 @@
       background: rgba(15, 23, 42, 0.92);
       backdrop-filter: blur(10px);
       position: sticky; top: 0; z-index: 20;
-      padding: 16px 20px;
+      padding: 14px 20px;
       border-bottom: 1px solid var(--card-border);
       display: flex; justify-content: space-between; align-items: center;
     }
@@ -38,92 +38,102 @@
       padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
     }
 
-    main { max-width: 680px; margin: 0 auto; padding: 16px; }
+    main { max-width: 680px; margin: 0 auto; padding: 14px 16px; }
     .tab-content { display: none; animation: fadeIn 0.2s ease; }
     .tab-content.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     .metrics-strip {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
+    .metrics-strip.two-cols { grid-template-columns: repeat(2, 1fr); }
     .metric-box {
       background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 12px; padding: 10px 8px; text-align: center;
+      border-radius: 12px; padding: 8px 6px; text-align: center;
     }
     .metric-label {
-      font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em;
+      font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.05em;
       color: var(--muted); font-weight: 600;
     }
     .metric-val {
-      font-size: 0.95rem; font-weight: 700; color: var(--text); margin-top: 2px;
+      font-size: 0.92rem; font-weight: 700; color: var(--text); margin-top: 2px;
     }
+    .metric-sub { font-size: 0.65rem; color: var(--muted); }
 
     .card {
       background: var(--card); border: 1px solid var(--card-border);
-      border-radius: 16px; padding: 18px; margin-bottom: 16px;
+      border-radius: 16px; padding: 16px; margin-bottom: 14px;
       box-shadow: 0 4px 20px rgba(0,0,0,0.2);
     }
     .card-title {
-      font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em;
-      color: var(--accent); font-weight: 700; margin-bottom: 12px;
+      font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--accent); font-weight: 700; margin-bottom: 8px;
       display: flex; justify-content: space-between; align-items: center;
     }
-    .formatted-body { font-size: 0.96rem; color: #e2e8f0; white-space: pre-line; }
+    .overview-highlight {
+      font-size: 0.98rem; font-weight: 500; color: #f8fafc; line-height: 1.45;
+    }
+    .insight-card {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(30, 41, 59, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .formatted-body { font-size: 0.92rem; color: #cbd5e1; white-space: pre-line; }
     .formatted-body b { color: #ffffff; font-weight: 700; }
     .formatted-body i { color: var(--muted); }
-    .formatted-body a { color: var(--accent); text-decoration: underline; }
 
-    .health-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    table.zone-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 6px; }
+    table.zone-table th, table.zone-table td {
+      padding: 6px 8px; border-bottom: 1px solid var(--card-border); text-align: left;
+    }
+    table.zone-table th { color: var(--muted); font-weight: 600; font-size: 0.72rem; text-transform: uppercase; }
+
+    details {
+      margin-top: 10px;
+      border-top: 1px solid rgba(51, 65, 85, 0.7);
+      padding-top: 8px;
+    }
+    summary {
+      font-weight: 600; font-size: 0.83rem; cursor: pointer;
+      color: var(--accent); list-style: none; display: flex; align-items: center; gap: 6px;
+    }
+    summary::-webkit-details-marker { display: none; }
+
+    .health-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--card); border: 1px solid var(--card-border);
+      border-left: 4px solid var(--success);
+      border-radius: 12px; padding: 10px 14px; margin-bottom: 14px;
+    }
+    .health-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; margin-bottom: 10px; }
     .health-btn {
       background: #0f172a; border: 1px solid var(--card-border); color: var(--text);
-      padding: 10px 8px; border-radius: 10px; font-size: 0.82rem; font-weight: 600;
-      cursor: pointer; text-align: center; transition: all 0.15s;
+      padding: 9px 8px; border-radius: 10px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; text-align: center;
     }
-    .health-btn:active { transform: scale(0.97); }
     .health-btn.selected-green { border-color: var(--success); background: rgba(34, 197, 94, 0.15); }
     .health-btn.selected-yellow { border-color: var(--warn); background: rgba(245, 158, 11, 0.15); }
     .health-btn.selected-orange { border-color: var(--orange); background: rgba(249, 115, 22, 0.15); }
     .health-btn.selected-red { border-color: var(--danger); background: rgba(239, 68, 68, 0.15); }
 
-    .active-health-banner {
-      background: #0f172a; border-left: 4px solid var(--success);
-      padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; font-size: 0.88rem;
-    }
-
-    .quick-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .quick-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .pill {
       background: #0f172a; border: 1px solid var(--card-border); color: var(--text);
-      padding: 8px 12px; border-radius: 10px; font-size: 0.82rem; cursor: pointer;
-      transition: all 0.15s;
+      padding: 7px 11px; border-radius: 10px; font-size: 0.8rem; cursor: pointer;
     }
-    .pill:active { transform: scale(0.96); background: var(--accent-dark); border-color: var(--accent); }
 
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     textarea, input {
       width: 100%; background: #0f172a; border: 1px solid var(--card-border);
-      color: var(--text); border-radius: 12px; padding: 12px; font-size: 0.95rem;
-      margin-bottom: 10px; outline: none;
+      color: var(--text); border-radius: 10px; padding: 10px 12px; font-size: 0.9rem;
+      margin-bottom: 8px; outline: none;
     }
-    textarea:focus, input:focus { border-color: var(--accent); }
-
     button.primary {
       width: 100%; background: var(--accent); color: #0f172a; font-weight: 700;
-      border: none; border-radius: 12px; padding: 13px; font-size: 0.95rem; cursor: pointer;
+      border: none; border-radius: 10px; padding: 11px; font-size: 0.9rem; cursor: pointer;
     }
-    button.primary:active { opacity: 0.88; }
-
-    .status-msg { font-size: 0.84rem; margin-top: 8px; text-align: center; min-height: 20px; }
-    .feedback-item {
-      border-left: 3px solid var(--accent); padding-left: 10px; margin-bottom: 10px;
-      font-size: 0.88rem;
-    }
-    .feedback-time { font-size: 0.75rem; color: var(--muted); }
-
-    details {
-      background: #0f172a; border: 1px solid var(--card-border);
-      border-radius: 12px; padding: 12px; margin-top: 10px;
-    }
-    summary { font-weight: 600; font-size: 0.9rem; cursor: pointer; color: var(--accent); }
+    .status-msg { font-size: 0.8rem; margin-top: 6px; text-align: center; min-height: 18px; }
 
     nav.bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0;
@@ -145,7 +155,7 @@
   <header>
     <div>
       <h1>Garmin OS</h1>
-      <div id="last-updated" style="font-size: 0.75rem; color: var(--muted);">Laddar data...</div>
+      <div id="last-updated" style="font-size: 0.72rem; color: var(--muted);">Laddar...</div>
     </div>
     <div id="weeks-badge" class="badge">IM Sub-12</div>
   </header>
@@ -153,83 +163,105 @@
   <main>
     <!-- FLIK 1: IDAG -->
     <section id="tab-today" class="tab-content active">
-      <!-- DISKRET TRÖSKELRAD -->
-      <div class="metrics-strip">
+      <div id="metrics-strip" class="metrics-strip">
         <div class="metric-box">
           <div class="metric-label">Cykel FTP</div>
           <div id="val-ftp" class="metric-val">–</div>
+          <div id="date-ftp" class="metric-sub"></div>
         </div>
         <div class="metric-box">
           <div class="metric-label">Tröskelfart</div>
           <div id="val-lt" class="metric-val">–</div>
+          <div id="date-lt" class="metric-sub"></div>
         </div>
-        <div class="metric-box">
+        <div class="metric-box" id="box-vo2">
           <div class="metric-label">VO2max</div>
           <div id="val-vo2" class="metric-val">–</div>
+          <div class="metric-sub">Garmin</div>
         </div>
       </div>
 
-      <!-- AKTIVT HÄLSOTILLSTÅND -->
-      <div class="card">
-        <div class="card-title"><span>🩺 Aktivt Hälsotillstånd</span></div>
-        <div id="health-banner" class="active-health-banner">
-          <div id="health-label" style="font-weight:700;">🟢 Frisk & Körklar</div>
-          <div id="health-note" style="font-size:0.82rem; color:var(--muted);">Normal träningsdrift</div>
+      <div id="health-banner" class="health-bar">
+        <div>
+          <div id="health-label" style="font-size:0.88rem; font-weight:700;">🟢 Frisk & Körklar</div>
+          <div id="health-note" style="font-size:0.75rem; color:var(--muted);">Normal träningsdrift</div>
         </div>
+        <button onclick="toggleHealthDrawer()" style="background:#0f172a; border:1px solid var(--card-border); color:var(--accent); padding:6px 10px; border-radius:8px; font-size:0.75rem; font-weight:600; cursor:pointer;">Ändra</button>
+      </div>
+
+      <div id="health-drawer" class="card" style="display:none; padding:14px;">
+        <div class="card-title"><span>Uppdatera hälsotillstånd</span></div>
         <div class="health-grid">
-          <button class="health-btn" id="hbtn-green" onclick="setHealthStatus('GREEN')">🟢 Frisk & Körklar</button>
-          <button class="health-btn" id="hbtn-yellow" onclick="setHealthStatus('YELLOW')">🟡 Sliten / Stressad</button>
+          <button class="health-btn" id="hbtn-green" onclick="setHealthStatus('GREEN')">🟢 Frisk</button>
+          <button class="health-btn" id="hbtn-yellow" onclick="setHealthStatus('YELLOW')">🟡 Sliten / Stress</button>
           <button class="health-btn" id="hbtn-orange" onclick="setHealthStatus('ORANGE')">🟠 Skadekänning</button>
-          <button class="health-btn" id="hbtn-red" onclick="setHealthStatus('RED')">🔴 Sjuk / Förkyld</button>
+          <button class="health-btn" id="hbtn-red" onclick="setHealthStatus('RED')">🔴 Sjuk</button>
         </div>
-        <input type="text" id="health-note-input" placeholder="Valfri notering (t.ex. stel i höger vad, ont i halsen)..." />
-        <div id="health-status-msg" class="status-msg" style="margin-top:0;"></div>
+        <input type="text" id="health-note-input" placeholder="Valfri notering (t.ex. stel vad, ont i halsen)..." />
+        <div id="health-status-msg" class="status-msg"></div>
       </div>
 
-      <!-- DAGENS BESKED -->
       <div class="card">
-        <div class="card-title"><span>☀️ Dagens Besked & Fokus</span></div>
-        <div id="readiness-content" class="formatted-body">Hämtar morgonens plan...</div>
-      </div>
-
-      <!-- LOGGA KÄNSLA, RPE & KOST -->
-      <div class="card">
-        <div class="card-title"><span>💬 Logga Passkänsla, RPE & Kost</span></div>
-        <div class="quick-pills">
-          <button class="pill" onclick="sendFeedback('RPE 4-5 (Lätt), kroppen svarade bra')">🟢 RPE 4–5 Lätt</button>
-          <button class="pill" onclick="sendFeedback('RPE 6-7 (Medel), kontrollerat')">🟡 RPE 6–7 Medel</button>
-          <button class="pill" onclick="sendFeedback('RPE 8-9 (Hårt), hög belastning')">🔴 RPE 8–9 Hårt</button>
-          <button class="pill" onclick="sendFeedback('Träffade dagens kostplan och ca 160g protein')">🥩 160g protein OK</button>
+        <div class="card-title">
+          <span>🎯 Dagens Träning</span>
+          <span id="readiness-pill" style="font-size:0.75rem; color:var(--success);"></span>
         </div>
-        <textarea id="custom-feedback" rows="2" placeholder="Skriv egen kommentar (t.ex. passkänsla, exakt kolhydrat-/proteinintag)..."></textarea>
-        <button class="primary" onclick="sendCustomFeedback()">Skicka till Coach-teamet</button>
-        <div id="feedback-status" class="status-msg"></div>
+        <div id="ov-train-short" class="overview-highlight">Laddar dagens pass...</div>
+        <details>
+          <summary>▾ Visa passdetaljer & fokus</summary>
+          <div id="ov-train-detail" class="formatted-body" style="margin-top:8px;"></div>
+        </details>
       </div>
 
       <div class="card">
-        <div class="card-title"><span>📝 Din senaste loggade feedback</span></div>
-        <div id="feedback-history"></div>
+        <div class="card-title"><span id="ov-meal-title">🍽️ Nästa Måltid</span></div>
+        <div id="ov-meal-short" class="overview-highlight">Laddar måltid...</div>
+        <details>
+          <summary>▾ Visa hela dagens matsedel & makros</summary>
+          <div id="ov-meal-detail" class="formatted-body" style="margin-top:8px;"></div>
+        </details>
+      </div>
+
+      <div class="card insight-card">
+        <div class="card-title"><span>💡 Dagens Kloka Insikt</span></div>
+        <div id="ov-insight" class="overview-highlight" style="font-size:0.93rem;">Analyserar dagens underlag...</div>
+      </div>
+
+      <div class="card" style="padding:12px 16px;">
+        <details style="margin-top:0; border-top:none; padding-top:0;">
+          <summary>💬 Logga passkänsla (RPE) eller kommentar</summary>
+          <div style="margin-top:12px;">
+            <div class="quick-pills">
+              <button class="pill" onclick="sendFeedback('RPE 4-5 (Lätt)')">🟢 RPE 4–5</button>
+              <button class="pill" onclick="sendFeedback('RPE 6-7 (Medel)')">🟡 RPE 6–7</button>
+              <button class="pill" onclick="sendFeedback('RPE 8-9 (Hårt)')">🔴 RPE 8–9</button>
+              <button class="pill" onclick="sendFeedback('Träffade dagens kost och ca 160g protein')">🥩 160g prot OK</button>
+            </div>
+            <textarea id="custom-feedback" rows="2" placeholder="Skriv kommentar till AI-coacherna..."></textarea>
+            <button class="primary" onclick="sendCustomFeedback()">Skicka</button>
+            <div id="feedback-status" class="status-msg"></div>
+          </div>
+        </details>
       </div>
     </section>
 
-    <!-- FLIK 2: EXPERTRÅDETS VECKOPLAN & MATSEDEL -->
+    <!-- FLIK 2: VECKOPLAN -->
     <section id="tab-plan" class="tab-content">
       <div class="card">
-        <div class="card-title"><span>🏛️ Expertrådets Veckoplan & Matsedel</span></div>
+        <div class="card-title"><span>🏛️ Veckoplan & Matsedel (Mån–Sön)</span></div>
         <div id="council-summary" class="formatted-body">Laddar veckoplan...</div>
-
         <details>
-          <summary>🔍 Visa Fysioterapeutens & Coachens underlag</summary>
-          <div id="raw-training" class="formatted-body" style="margin-top:10px; font-size:0.88rem;"></div>
+          <summary>▾ Visa AI-Fysioterapeutens & AI-Coachens underlag</summary>
+          <div id="raw-training" class="formatted-body" style="margin-top:8px; font-size:0.86rem;"></div>
         </details>
         <details>
-          <summary>🥗 Visa Nutritionistens & Sömnexpertens underlag</summary>
-          <div id="raw-nutrition" class="formatted-body" style="margin-top:10px; font-size:0.88rem;"></div>
+          <summary>▾ Visa AI-Nutritionistens & AI-Sömnexpertens underlag</summary>
+          <div id="raw-nutrition" class="formatted-body" style="margin-top:8px; font-size:0.86rem;"></div>
         </details>
       </div>
     </section>
 
-    <!-- FLIK 3: SENASTE PASSANALYS -->
+    <!-- FLIK 3: PASSANALYS -->
     <section id="tab-workout" class="tab-content">
       <div class="card">
         <div class="card-title">
@@ -240,18 +272,52 @@
       </div>
     </section>
 
-    <!-- FLIK 4: INSTÄLLNINGAR -->
+    <!-- FLIK 4: PROFIL, ZONER & KOPPLING -->
     <section id="tab-settings" class="tab-content">
       <div class="card">
-        <div class="card-title"><span>⚙️ Koppla Direktkommentarer</span></div>
-        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">
-          Fyll i dina uppgifter en gång för att kunna uppdatera hälsostatus och skicka kommentarer direkt från appen till ditt coach-team. Uppgifterna sparas enbart lokalt i din telefon.
-        </p>
-        <label style="font-size:0.8rem; color:var(--muted);">Telegram Bot Token</label>
+        <div class="card-title"><span>📊 Regelmotorns Zontabell</span></div>
+        <div id="zone-meta" style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;"></div>
+        <table class="zone-table">
+          <thead>
+            <tr><th>Zon</th><th>Cykel (Watt)</th><th>Löp (Tempo)</th><th>Löp (Puls)</th></tr>
+          </thead>
+          <tbody id="zone-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>🎯 Profil & Tröskelvärden</span></div>
+        <div class="form-grid">
+          <div>
+            <label style="font-size:0.75rem; color:var(--muted);">Cykel FTP (W)</label>
+            <input type="number" id="prof-ftp" placeholder="225" />
+          </div>
+          <div>
+            <label style="font-size:0.75rem; color:var(--muted);">Tröskelfart (min/km)</label>
+            <input type="text" id="prof-lt" placeholder="4:36" />
+          </div>
+          <div>
+            <label style="font-size:0.75rem; color:var(--muted);">Tröskelpuls (LTHR)</label>
+            <input type="number" id="prof-lthr" placeholder="172" />
+          </div>
+          <div>
+            <label style="font-size:0.75rem; color:var(--muted);">Vikt (kg)</label>
+            <input type="number" step="0.1" id="prof-weight" placeholder="82.5" />
+          </div>
+        </div>
+        <label style="font-size:0.75rem; color:var(--muted);">Tävlingsdatum (ÅÅÅÅ-MM-DD)</label>
+        <input type="text" id="prof-race" placeholder="2027-08-15" />
+        <button class="primary" onclick="saveProfileValues()">Uppdatera profil & räkna om zoner</button>
+        <div id="profile-status" class="status-msg"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>⚙️ Telegram-koppling</span></div>
+        <label style="font-size:0.78rem; color:var(--muted);">Telegram Bot Token</label>
         <input type="password" id="cfg-token" placeholder="123456789:ABCdef..." />
-        <label style="font-size:0.8rem; color:var(--muted);">Telegram Chat ID</label>
+        <label style="font-size:0.78rem; color:var(--muted);">Telegram Chat ID</label>
         <input type="text" id="cfg-chatid" placeholder="t.ex. 987654321" />
-        <button class="primary" onclick="saveSettings()">Spara inställningar i telefonen</button>
+        <button class="primary" onclick="saveSettings()">Spara i telefonen</button>
         <div id="settings-status" class="status-msg"></div>
       </div>
     </section>
@@ -261,7 +327,7 @@
     <button class="nav-btn active" onclick="switchTab('today', this)"><span class="icon">☀️</span>Idag</button>
     <button class="nav-btn" onclick="switchTab('plan', this)"><span class="icon">🏛️</span>Veckoplan</button>
     <button class="nav-btn" onclick="switchTab('workout', this)"><span class="icon">🏅</span>Passanalys</button>
-    <button class="nav-btn" onclick="switchTab('settings', this)"><span class="icon">⚙️</span>Koppling</button>
+    <button class="nav-btn" onclick="switchTab('settings', this)"><span class="icon">⚙️</span>Profil & Zoner</button>
   </nav>
 
   <script>
@@ -272,6 +338,11 @@
       btn.classList.add('active');
     }
 
+    function toggleHealthDrawer() {
+      const el = document.getElementById('health-drawer');
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    }
+
     function loadSettings() {
       document.getElementById('cfg-token').value = localStorage.getItem('tg_bot_token') || '';
       document.getElementById('cfg-chatid').value = localStorage.getItem('tg_chat_id') || '';
@@ -279,7 +350,7 @@
 
     function saveSettings() {
       localStorage.setItem('tg_bot_token', document.getElementById('cfg-token').value.trim());
-      localStorage.setItem('tg_chatid', document.getElementById('cfg-chatid').value.trim());
+      localStorage.setItem('tg_chatid', document.getElementById('cfg-chat_id') || document.getElementById('cfg-chatid').value.trim());
       const st = document.getElementById('settings-status');
       st.style.color = 'var(--success)';
       st.textContent = 'Sparat lokalt i telefonen!';
@@ -292,7 +363,7 @@
 
       if (!token || !chatId) {
         st.style.color = 'var(--warn)';
-        st.textContent = 'Fyll i Bot Token & Chat ID under fliken Koppling först.';
+        st.textContent = 'Fyll i Bot Token & Chat ID först.';
         return false;
       }
 
@@ -300,19 +371,66 @@
       st.textContent = 'Skickar...';
 
       try {
-        const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        const res = await fetch(`[https://api.telegram.org/bot$](https://api.telegram.org/bot$){token}/sendMessage`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ chat_id: chatId, text: text })
         });
         if (!res.ok) throw new Error('Telegram API fel');
         st.style.color = 'var(--success)';
-        st.textContent = 'Uppdaterat! Expertrådet anpassar planen vid nästa körning.';
+        st.textContent = 'Skickat! Zoner och plan räknas om vid nästa synk.';
         return true;
       } catch (err) {
         st.style.color = 'var(--danger)';
-        st.textContent = 'Kunde inte skicka. Kontrollera token/nätverk.';
+        st.textContent = 'Kunde inte skicka.';
         return false;
+      }
+    }
+
+    function renderZoneTable(ftp, ltPaceStr, lthr, ftpDate) {
+      document.getElementById('zone-meta').textContent =
+        `Bygger på FTP ${ftp} W (${ftpDate || 'idag'}), tröskelfart ${ltPaceStr} och LTHR ${lthr} bpm`;
+
+      const parts = (ltPaceStr || '4:36').replace(' min/km', '').split(':');
+      const ltSec = (parseInt(parts[0], 10) || 4) * 60 + (parseInt(parts[1], 10) || 36);
+      const ltSpeed = 1000.0 / ltSec;
+
+      const fmtPace = (sec) => {
+        const m = Math.floor(Math.round(sec) / 60);
+        const s = Math.round(sec) % 60;
+        return `${m}:${String(s).padStart(2, '0')}`;
+      };
+
+      const rows = [
+        ['Z1', `<${Math.round(ftp * 0.55) + 1} W`, `>${fmtPace(1000 / (ltSpeed * 0.78))}/km`, `<${Math.round(lthr * 0.81)}`],
+        ['Z2', `${Math.round(ftp * 0.56)}–${Math.round(ftp * 0.75)} W`, `${fmtPace(1000 / (ltSpeed * 0.88))}–${fmtPace(1000 / (ltSpeed * 0.78))}/km`, `${Math.round(lthr * 0.81)}–${Math.round(lthr * 0.89)}`],
+        ['Z3', `${Math.round(ftp * 0.76)}–${Math.round(ftp * 0.90)} W`, `${fmtPace(1000 / (ltSpeed * 0.95))}–${fmtPace(1000 / (ltSpeed * 0.89))}/km`, `${Math.round(lthr * 0.90)}–${Math.round(lthr * 0.94)}`],
+        ['Z4', `${Math.round(ftp * 0.91)}–${Math.round(ftp * 1.05)} W`, `${fmtPace(1000 / (ltSpeed * 1.02))}–${fmtPace(1000 / (ltSpeed * 0.96))}/km`, `${Math.round(lthr * 0.95)}–${Math.round(lthr * 1.01)}`],
+        ['Z5', `${Math.round(ftp * 1.06)}–${Math.round(ftp * 1.20)} W`, `${fmtPace(1000 / (ltSpeed * 1.12))}–${fmtPace(1000 / (ltSpeed * 1.03))}/km`, `>${Math.round(lthr * 1.01)}`]
+      ];
+
+      document.getElementById('zone-tbody').innerHTML = rows.map(r =>
+        `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`
+      ).join('');
+    }
+
+    async function saveProfileValues() {
+      const ftp = document.getElementById('prof-ftp').value.trim();
+      const lt = document.getElementById('prof-lt').value.trim();
+      const lthr = document.getElementById('prof-lthr').value.trim();
+      const weight = document.getElementById('prof-weight').value.trim();
+      const race = document.getElementById('prof-race').value.trim();
+
+      let parts = ['[PROFIL]'];
+      if (ftp) parts.push(`FTP=${ftp}`);
+      if (lt) parts.push(`LT=${lt}`);
+      if (lthr) parts.push(`LTHR=${lthr}`);
+      if (weight) parts.push(`VIKT=${weight}`);
+      if (race) parts.push(`LOPP=${race}`);
+
+      const ok = await sendTelegramPayload(parts.join(' '), 'profile-status');
+      if (ok && ftp) {
+        renderZoneTable(parseInt(ftp, 10), lt || '4:36', parseInt(lthr || '172', 10), 'uppdaterad nu');
       }
     }
 
@@ -352,7 +470,7 @@
         if (data.updated_at) {
           const dt = new Date(data.updated_at);
           document.getElementById('last-updated').textContent =
-            'Uppdaterad: ' + dt.toLocaleDateString('sv-SE') + ' ' + dt.toLocaleTimeString('sv-SE', {hour: '2-digit', minute:'2-digit'});
+            'Synkad ' + dt.toLocaleDateString('sv-SE') + ' ' + dt.toLocaleTimeString('sv-SE', {hour: '2-digit', minute:'2-digit'});
         }
 
         if (data.goal_context && data.goal_context.veckor_kvar_till_start !== undefined) {
@@ -362,15 +480,31 @@
         if (data.thresholds) {
           const t = data.thresholds;
           document.getElementById('val-ftp').textContent = t.ftp_watt ? `${t.ftp_watt} W` : '–';
+          document.getElementById('date-ftp').textContent = t.ftp_date || '';
           document.getElementById('val-lt').textContent = t.lt_pace ? t.lt_pace.replace(' min/km', '/km') : '–';
+          document.getElementById('date-lt').textContent = t.lt_date || '';
+
           const vo2 = t.vo2_run || t.vo2_bike;
-          document.getElementById('val-vo2').textContent = vo2 ? Math.round(vo2) : '–';
+          if (vo2) {
+            document.getElementById('val-vo2').textContent = Math.round(vo2);
+          } else {
+            document.getElementById('box-vo2').style.display = 'none';
+            document.getElementById('metrics-strip').classList.add('two-cols');
+          }
+
+          document.getElementById('prof-ftp').value = t.ftp_watt || '';
+          document.getElementById('prof-lt').value = (t.lt_pace || '').replace(' min/km', '');
+          document.getElementById('prof-lthr').value = t.lt_hr || '';
+          document.getElementById('prof-weight').value = t.weight_kg || '';
+          document.getElementById('prof-race').value = t.race_date || '';
+
+          renderZoneTable(t.ftp_watt || 225, t.lt_pace || '4:36 min/km', t.lt_hr || 172, t.ftp_date);
         }
 
         if (data.health_status) {
           const hs = data.health_status;
           document.getElementById('health-label').textContent = hs.label || '🟢 Frisk & Körklar';
-          document.getElementById('health-note').textContent = hs.note ? `${hs.note} (${hs.updated_at || ''})` : `Uppdaterad ${hs.updated_at || ''}`;
+          document.getElementById('health-note').textContent = hs.note ? `${hs.note}` : `Uppdaterad ${hs.updated_at || ''}`;
           const banner = document.getElementById('health-banner');
           const colors = { green: 'var(--success)', yellow: 'var(--warn)', orange: 'var(--orange)', red: 'var(--danger)' };
           banner.style.borderLeftColor = colors[hs.level] || 'var(--success)';
@@ -379,11 +513,15 @@
           if (activeBtn) activeBtn.classList.add('selected-' + (hs.level || 'green'));
         }
 
-        if (data.latest_readiness && data.latest_readiness.html) {
-          document.getElementById('readiness-content').innerHTML = data.latest_readiness.html;
-        } else if (data.weekly_council_plan && data.weekly_council_plan.summary_html) {
-          document.getElementById('readiness-content').innerHTML =
-            '<i>Morgonbriefing genereras kl 06:00. Här är veckans aktuella huvudplan:</i><br><br>' + data.weekly_council_plan.summary_html;
+        if (data.daily_overview) {
+          const ov = data.daily_overview;
+          document.getElementById('readiness-pill').textContent = ov.readiness_badge || '';
+          document.getElementById('ov-train-short').textContent = ov.training_short || '';
+          document.getElementById('ov-train-detail').textContent = ov.training_detail || '';
+          document.getElementById('ov-meal-title').textContent = '🍽️ ' + (ov.next_meal_title || 'Nästa Måltid');
+          document.getElementById('ov-meal-short').textContent = ov.next_meal_short || '';
+          document.getElementById('ov-meal-detail').textContent = ov.full_day_nutrition || '';
+          document.getElementById('ov-insight').textContent = ov.wise_insight || '';
         }
 
         if (data.weekly_council_plan) {
@@ -397,21 +535,9 @@
           document.getElementById('workout-time').textContent = data.latest_post_workout.time || '';
           document.getElementById('workout-content').innerHTML = data.latest_post_workout.html || '';
         }
-
-        const fbList = document.getElementById('feedback-history');
-        if (data.athlete_feedback && data.athlete_feedback.length > 0) {
-          fbList.innerHTML = data.athlete_feedback.slice().reverse().map(item => `
-            <div class="feedback-item">
-              <div class="feedback-time">${item.tidpunkt}</div>
-              <div>${item.kommentar}</div>
-            </div>
-          `).join('');
-        } else {
-          fbList.innerHTML = '<div style="color:var(--muted); font-size:0.88rem;">Ingen loggad feedback ännu.</div>';
-        }
       } catch (e) {
-        document.getElementById('readiness-content').textContent =
-          'Väntar på första synkroniseringen från GitHub Actions (dashboard_data.json skapas automatiskt vid nästa körning).';
+        document.getElementById('ov-train-short').textContent =
+          'Väntar på nästa synkronisering från GitHub Actions...';
       }
     }
 
