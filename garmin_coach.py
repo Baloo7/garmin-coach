@@ -872,17 +872,31 @@ def build_training_load_context(activities):
 
 
 def call_gemini_agent(system_prompt, user_prompt, temp=0.3):
-    """Hjälpfunktion för att köra en enskild specialistagent."""
+    """Hjälpfunktion för att köra en specialistagent med automatisk retry och reservmodell vid 503/429."""
     ai_client = genai.Client(api_key=GEMINI_API_KEY)
-    response = ai_client.models.generate_content(
-        model=MODEL_NAME,
-        contents=user_prompt,
-        config=types.GenerateContentConfig(
-            system_instruction=system_prompt,
-            temperature=temp,
-        ),
-    )
-    return response.text.strip()
+    models_to_try = [MODEL_NAME, "models/gemini-2.5-flash"]
+
+    for model in models_to_try:
+        for attempt in range(3):
+            try:
+                response = ai_client.models.generate_content(
+                    model=model,
+                    contents=user_prompt,
+                    config=types.GenerateContentConfig(
+                        system_instruction=system_prompt,
+                        temperature=temp,
+                    ),
+                )
+                return response.text.strip()
+            except Exception as e:
+                err_str = str(e)
+                if "503" in err_str or "429" in err_str or "UNAVAILABLE" in err_str:
+                    wait_sec = 5 * (attempt + 1)
+                    print(f"Modell {model} överbelastad ({e}). Försöker igen om {wait_sec}s...")
+                    time.sleep(wait_sec)
+                else:
+                    raise e
+    raise RuntimeError("Alla Gemini-modeller är tillfälligt otillgängliga efter upprepade försök.")
 
 
 def run_expert_council(biometrics, context_7d, studies, state):
