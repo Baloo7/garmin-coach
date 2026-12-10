@@ -79,6 +79,29 @@
       border: 1px solid rgba(56, 189, 248, 0.35);
     }
 
+    .day-row {
+      background: #0f172a; border: 1px solid var(--card-border);
+      border-left: 4px solid var(--success);
+      border-radius: 12px; padding: 12px; margin-bottom: 10px;
+    }
+    .day-row.zone-Z1 { border-left-color: #64748b; }
+    .day-row.zone-Z2 { border-left-color: #22c55e; }
+    .day-row.zone-Z3 { border-left-color: #38bdf8; }
+    .day-row.zone-Z4 { border-left-color: #f97316; }
+    .day-row.zone-Z5 { border-left-color: #ef4444; }
+    .day-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .day-name { font-weight: 700; font-size: 0.92rem; }
+    .zone-pill {
+      font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .summary-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+      background: #0f172a; border: 1px solid var(--card-border);
+      border-radius: 12px; padding: 12px; margin-top: 12px; font-size: 0.84rem;
+    }
+
     .formatted-body { font-size: 0.92rem; color: #cbd5e1; white-space: pre-line; }
     .formatted-body b { color: #ffffff; font-weight: 700; }
     .formatted-body i { color: var(--muted); }
@@ -90,12 +113,12 @@
     table.zone-table th { color: var(--muted); font-weight: 600; font-size: 0.72rem; text-transform: uppercase; }
 
     details {
-      margin-top: 10px;
+      margin-top: 8px;
       border-top: 1px solid rgba(51, 65, 85, 0.7);
       padding-top: 8px;
     }
     summary {
-      font-weight: 600; font-size: 0.83rem; cursor: pointer;
+      font-weight: 600; font-size: 0.82rem; cursor: pointer;
       color: var(--accent); list-style: none; display: flex; align-items: center; gap: 6px;
     }
     summary::-webkit-details-marker { display: none; }
@@ -208,8 +231,9 @@
         </div>
         <div id="ov-train-short" class="overview-highlight">Laddar dagens pass...</div>
         <details>
-          <summary>▾ Visa passdetaljer & fokus</summary>
+          <summary>▾ Visa passdetaljer & länk till veckoplan</summary>
           <div id="ov-train-detail" class="formatted-body" style="margin-top:8px;"></div>
+          <button onclick="switchTab('plan', document.querySelectorAll('.nav-btn')[1])" style="margin-top:10px; background:#0f172a; border:1px solid var(--card-border); color:var(--accent); padding:7px 12px; border-radius:8px; font-size:0.8rem; font-weight:600; cursor:pointer;">Öppna hela veckoplanen →</button>
         </details>
       </div>
 
@@ -245,19 +269,18 @@
       </div>
     </section>
 
-    <!-- FLIK 2: VECKOPLAN -->
+    <!-- FLIK 2: VECKOPLAN (STRUKTURERAD KÄLLA) -->
     <section id="tab-plan" class="tab-content">
       <div class="card">
-        <div class="card-title"><span>🏛️ Veckoplan & Matsedel (Mån–Sön)</span></div>
-        <div id="council-summary" class="formatted-body">Laddar veckoplan...</div>
-        <details>
-          <summary>▾ Visa AI-Fysioterapeutens & AI-Coachens underlag</summary>
-          <div id="raw-training" class="formatted-body" style="margin-top:8px; font-size:0.86rem;"></div>
-        </details>
-        <details>
-          <summary>▾ Visa AI-Nutritionistens & AI-Sömnexpertens underlag</summary>
-          <div id="raw-nutrition" class="formatted-body" style="margin-top:8px; font-size:0.86rem;"></div>
-        </details>
+        <div class="card-title">
+          <span>🏛️ Veckoplan (Mån–Sön)</span>
+          <span id="plan-meta-badge" style="font-size:0.72rem; color:var(--muted);"></span>
+        </div>
+        <div id="plan-focus-list" style="font-size:0.86rem; color:#cbd5e1; margin-bottom:12px;"></div>
+        <div id="structured-days-list">Laddar veckoplan...</div>
+        <div id="plan-summary-box" class="summary-grid"></div>
+        <div id="plan-research-box" style="margin-top:12px; font-size:0.84rem; color:#cbd5e1;"></div>
+        <div id="plan-disclaimer" style="margin-top:10px; font-size:0.74rem; color:var(--muted);"></div>
       </div>
     </section>
 
@@ -335,7 +358,7 @@
       document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
       document.getElementById('tab-' + tabName).classList.add('active');
-      btn.classList.add('active');
+      if (btn) btn.classList.add('active');
     }
 
     function toggleHealthDrawer() {
@@ -350,7 +373,7 @@
 
     function saveSettings() {
       localStorage.setItem('tg_bot_token', document.getElementById('cfg-token').value.trim());
-      localStorage.setItem('tg_chatid', document.getElementById('cfg-chat_id') || document.getElementById('cfg-chatid').value.trim());
+      localStorage.setItem('tg_chatid', document.getElementById('cfg-chatid').value.trim());
       const st = document.getElementById('settings-status');
       st.style.color = 'var(--success)';
       st.textContent = 'Sparat lokalt i telefonen!';
@@ -412,6 +435,59 @@
       document.getElementById('zone-tbody').innerHTML = rows.map(r =>
         `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`
       ).join('');
+    }
+
+    function renderStructuredWeeklyPlan(plan) {
+      if (!plan) return;
+      document.getElementById('plan-meta-badge').textContent = `FTP ${plan.ftp_watt} W (${plan.ftp_date})`;
+
+      if (plan.fokus_punkter && plan.fokus_punkter.length > 0) {
+        document.getElementById('plan-focus-list').innerHTML =
+          plan.fokus_punkter.map(p => `<div>• ${p}</div>`).join('');
+      }
+
+      const sportIcons = { cykel: '🚴', lopning: '🏃', sim: '🏊', styrka: '🏋️', vila: '😴' };
+      document.getElementById('structured-days-list').innerHTML = (plan.dagar || []).map(d => `
+        <div class="day-row zone-${d.zon}">
+          <div class="day-header">
+            <span class="day-name">${sportIcons[d.gren] || '•'} ${d.dag} – ${d.titel}</span>
+            <span class="zone-pill">${d.gren === 'vila' ? 'Vila' : d.zon + ' • ' + d.minuter + ' min'}</span>
+          </div>
+          <div style="font-size:0.84rem; color:var(--accent); font-weight:600;">${d.target_label} ${d.hr_label ? '(' + d.hr_label + ')' : ''}</div>
+          <div style="font-size:0.78rem; color:var(--muted); margin-top:2px;">Makros: ${d.macros.kolhydrater_g}g kolh / ${d.macros.protein_g}g prot</div>
+          <details>
+            <summary>▾ Passupplägg & dagens måltider</summary>
+            <div style="font-size:0.84rem; color:#cbd5e1; margin-top:6px;">
+              <div><b>Syfte:</b> ${d.syfte}</div>
+              <div style="margin-bottom:6px;">${d.detaljer}</div>
+              <div><b>Frukost:</b> ${d.maltider.frukost}</div>
+              <div><b>Lunch:</b> ${d.maltider.lunch}</div>
+              <div><b>Mellanmål:</b> ${d.maltider.mellanmal}</div>
+              <div><b>Middag:</b> ${d.maltider.middag}</div>
+            </div>
+          </details>
+        </div>
+      `).join('');
+
+      const s = plan.summering;
+      if (s) {
+        document.getElementById('plan-summary-box').innerHTML = `
+          <div><b>Total volym:</b> ${s.total_timmar} h</div>
+          <div><b>Lågintensivt (Z1–Z2):</b> ${s.z1_z2_andel_pct}%</div>
+          <div><b>Cykel:</b> ${s.timmar_per_gren.cykel} h</div>
+          <div><b>Löpning:</b> ${s.timmar_per_gren.lopning} h</div>
+          <div><b>Simning:</b> ${s.timmar_per_gren.sim} h</div>
+          <div><b>Styrka:</b> ${s.timmar_per_gren.styrka} h</div>
+        `;
+      }
+
+      if (plan.forskningsinsikt && plan.forskningsinsikt.lank) {
+        document.getElementById('plan-research-box').innerHTML =
+          `<b>🔬 Forskningsinsikt:</b> ${plan.forskningsinsikt.insikt} ` +
+          `<a href="${plan.forskningsinsikt.lank}" target="_blank" style="color:var(--accent);">[PubMed ${plan.forskningsinsikt.pmid}]</a>`;
+      }
+
+      document.getElementById('plan-disclaimer').textContent = plan.ai_disclaimer || '';
     }
 
     async function saveProfileValues() {
@@ -524,10 +600,8 @@
           document.getElementById('ov-insight').textContent = ov.wise_insight || '';
         }
 
-        if (data.weekly_council_plan) {
-          document.getElementById('council-summary').innerHTML = data.weekly_council_plan.summary_html || '';
-          document.getElementById('raw-training').textContent = data.weekly_council_plan.raw_training_physio || '';
-          document.getElementById('raw-nutrition').textContent = data.weekly_council_plan.raw_nutrition_sleep || '';
+        if (data.structured_weekly_plan) {
+          renderStructuredWeeklyPlan(data.structured_weekly_plan);
         }
 
         if (data.latest_post_workout) {
