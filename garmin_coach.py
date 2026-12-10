@@ -26,6 +26,10 @@ DASHBOARD_FILE = "dashboard_data.json"
 TOKEN_DIR = ".garmin_tokens"
 MODEL_NAME = "models/gemini-3.5-flash-lite"
 
+TELEGRAM_API_BASE = "https://api.telegram.org"
+PUBMED_EUTILS_BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
+PUBMED_ARTICLE_BASE = "https://pubmed.ncbi.nlm.nih.gov"
+
 
 def now_local():
     return datetime.now(LOCAL_TZ)
@@ -61,7 +65,6 @@ def calculate_zone_tables(profile):
     lt_sec = parse_pace_to_sec(lt_pace_str) or 276
     lthr = profile.get("lt_hr") or 172
 
-    # Coggans cykelzoner i % av FTP (exakt enligt specifikation)
     cycling_zones = {
         "Z1": {
             "namn": "Återhämtning",
@@ -100,8 +103,7 @@ def calculate_zone_tables(profile):
         },
     }
 
-    # Löpzoner i % av tröskelhastighet (m/s) och LTHR
-    lt_speed = 1000.0 / lt_sec  # m/s vid tröskel
+    lt_speed = 1000.0 / lt_sec
 
     def pace_range(pct_low, pct_high):
         slow_sec = 1000.0 / (lt_speed * pct_low)
@@ -259,7 +261,7 @@ def save_state(state):
 
 
 def parse_profile_update(state, text, ts):
-    """Hanterar profiluppdateringar skickade från appen (t.ex. [PROFIL] FTP=250 LT=4:30 LTHR=174 VIKT=82)."""
+    """Hanterar profiluppdateringar skickade från appen."""
     if not text.startswith("[PROFIL]"):
         return False
 
@@ -393,7 +395,7 @@ def parse_and_store_feedback_entry(state, text, timestamp_str):
 
 def fetch_telegram_feedback(state):
     """Hämtar profiländringar, hälsostatus, fritext och knapptryckningar från Telegram."""
-    url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/getUpdates"
+    url = f"{TELEGRAM_API_BASE}/bot{TELEGRAM_BOT_TOKEN}/getUpdates"
     offset = state.get("last_telegram_update_id", 0) + 1
     params = {"offset": offset, "timeout": 5}
 
@@ -418,7 +420,7 @@ def fetch_telegram_feedback(state):
                 data_val = cb.get("data", "")
 
                 requests.post(
-                    f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/answerCallbackQuery",
+                    f"{TELEGRAM_API_BASE}/bot{TELEGRAM_BOT_TOKEN}/answerCallbackQuery",
                     json={"callback_query_id": cb_id, "text": f"Sparat: {data_val}"},
                     timeout=5,
                 )
@@ -540,7 +542,7 @@ def get_recent_pubmed_studies(days_back=90, max_results=6):
 
     try:
         search_res = requests.get(
-            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi",
+            f"{PUBMED_EUTILS_BASE}/esearch.fcgi",
             params={
                 "db": "pubmed",
                 "term": search_query,
@@ -559,7 +561,7 @@ def get_recent_pubmed_studies(days_back=90, max_results=6):
         studies = []
         if id_list:
             fetch_res = requests.get(
-                "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+                f"{PUBMED_EUTILS_BASE}/efetch.fcgi",
                 params={"db": "pubmed", "id": ",".join(id_list), "retmode": "xml"},
                 timeout=15,
             )
@@ -583,7 +585,7 @@ def get_recent_pubmed_studies(days_back=90, max_results=6):
                     "tidskrift": journal,
                     "ar": pub_year,
                     "abstract": abstract[:1200] if abstract else "Inget abstract tillgängligt.",
-                    "lank": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
+                    "lank": f"{PUBMED_ARTICLE_BASE}/{pmid}/",
                 })
 
         with open(PUBMED_CACHE_FILE, "w", encoding="utf-8") as f:
@@ -1134,7 +1136,7 @@ def analyze_post_workout(current_activity, biometrics, context_7d, studies, stat
 
 def send_telegram_message(html_text, with_rpe_buttons=False):
     """Skickar HTML-meddelande till Telegram, valfritt med klickbara RPE-knappar."""
-    url = f"[https://api.telegram.org/bot](https://api.telegram.org/bot){TELEGRAM_BOT_TOKEN}/sendMessage"
+    url = f"{TELEGRAM_API_BASE}/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
     payload = {
         "chat_id": TELEGRAM_CHAT_ID,
         "text": html_text,
@@ -1205,7 +1207,6 @@ def main():
     context_7d = build_training_load_context(activities or [])
     studies = get_recent_pubmed_studies(days_back=90, max_results=6)
 
-    # Uppdatera zontabellen efter färsk Garmin-data
     state["zone_tables"] = calculate_zone_tables(state.get("athlete_profile") or {})
     zones_changed = json.dumps(state["zone_tables"], sort_keys=True) != prev_zones
     if zones_changed:
@@ -1214,7 +1215,6 @@ def main():
     new_health_level = (state.get("health_status") or {}).get("level")
     health_shifted = prev_health_level != new_health_level
 
-    # Söndag kl 19:00, vid ändrat hälsotillstånd eller om zoner/FTP ändrats -> Expertrådets möte
     if (
         should_run_scheduled_slot(state, "sunday_council", target_hour=19, weekday_filter=6)
         or not state.get("weekly_council_plan")
@@ -1227,7 +1227,6 @@ def main():
         send_telegram_message(prefix + council_html)
         state_changed = True
 
-    # Uppdatera dagsaktuell översikt till appen
     curr_overview = state.get("daily_overview") or {}
     meal_slot_now = now.hour // 4
     if (
@@ -1243,25 +1242,21 @@ def main():
             state["daily_overview"] = ov
             state_changed = True
 
-    # Morgonbriefing kl 06:00 (med marginal till 08:59)
     if should_run_scheduled_slot(state, "morning_brief", target_hour=6):
         brief = generate_daily_action_brief("morning", biometrics, context_7d, state)
         send_telegram_message(f"☀️ <b>God morgon! Dagens översikt</b>\n\n{brief}")
         state_changed = True
 
-    # Lunch- & energicheck kl 11:00
     if should_run_scheduled_slot(state, "lunch_check", target_hour=11):
         lunch_msg = generate_daily_action_brief("lunch", biometrics, context_7d, state)
         send_telegram_message(f"🥗 <b>Lunch & Energi</b>\n\n{lunch_msg}")
         state_changed = True
 
-    # Efter-jobbet-omställning kl 16:00
     if should_run_scheduled_slot(state, "after_work", target_hour=16):
         aw_msg = generate_daily_action_brief("after_work", biometrics, context_7d, state)
         send_telegram_message(f"🧘 <b>Omställning & Förberedelse</b>\n\n{aw_msg}")
         state_changed = True
 
-    # Kontrollera om nya träningspass har synkats från Garmin
     processed_ids = set(str(x) for x in state.get("processed_ids", []))
     new_activities = [
         act for act in (activities or [])[:5] if str(act.get("activityId")) not in processed_ids
