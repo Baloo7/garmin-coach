@@ -11,6 +11,7 @@
   ],
   "last_telegram_update_id": 0,
   "athlete_feedback": [],
+  "workout_logs": [],
   "macro_log": [],
   "athlete_profile": {
     "ftp_watt": 225,
@@ -117,6 +118,311 @@
         "max_hr": 183
       }
     }
+  },
+  "pmc_metrics": {
+    "current": {
+      "date": "2026-12-10",
+      "load": 49.9,
+      "ctl": 39.7,
+      "atl": 34.9,
+      "tsb": 4.8
+    },
+    "series_42d": [
+      {
+        "date": "2026-10-30",
+        "load": 0.0,
+        "ctl": 28.4,
+        "atl": 15.6,
+        "tsb": 12.9
+      },
+      {
+        "date": "2026-10-31",
+        "load": 27.1,
+        "ctl": 28.4,
+        "atl": 17.2,
+        "tsb": 11.2
+      },
+      {
+        "date": "2026-11-01",
+        "load": 193.9,
+        "ctl": 32.3,
+        "atl": 42.5,
+        "tsb": -10.1
+      },
+      {
+        "date": "2026-11-02",
+        "load": 0.0,
+        "ctl": 31.6,
+        "atl": 36.4,
+        "tsb": -4.8
+      },
+      {
+        "date": "2026-11-03",
+        "load": 0.0,
+        "ctl": 30.8,
+        "atl": 31.2,
+        "tsb": -0.4
+      },
+      {
+        "date": "2026-11-04",
+        "load": 155.4,
+        "ctl": 33.8,
+        "atl": 48.9,
+        "tsb": -15.2
+      },
+      {
+        "date": "2026-11-05",
+        "load": 0.0,
+        "ctl": 33.0,
+        "atl": 41.9,
+        "tsb": -9.0
+      },
+      {
+        "date": "2026-11-06",
+        "load": 0.0,
+        "ctl": 32.2,
+        "atl": 36.0,
+        "tsb": -3.8
+      },
+      {
+        "date": "2026-11-07",
+        "load": 78.6,
+        "ctl": 33.3,
+        "atl": 42.0,
+        "tsb": -8.7
+      },
+      {
+        "date": "2026-11-08",
+        "load": 96.0,
+        "ctl": 34.8,
+        "atl": 49.7,
+        "tsb": -15.0
+      },
+      {
+        "date": "2026-11-09",
+        "load": 8.5,
+        "ctl": 34.2,
+        "atl": 43.9,
+        "tsb": -9.7
+      },
+      {
+        "date": "2026-11-10",
+        "load": 93.0,
+        "ctl": 35.6,
+        "atl": 50.9,
+        "tsb": -15.3
+      },
+      {
+        "date": "2026-11-11",
+        "load": 161.3,
+        "ctl": 38.6,
+        "atl": 66.7,
+        "tsb": -28.1
+      },
+      {
+        "date": "2026-11-12",
+        "load": 53.5,
+        "ctl": 38.9,
+        "atl": 64.8,
+        "tsb": -25.9
+      },
+      {
+        "date": "2026-11-13",
+        "load": 0.0,
+        "ctl": 38.0,
+        "atl": 55.5,
+        "tsb": -17.5
+      },
+      {
+        "date": "2026-11-14",
+        "load": 48.8,
+        "ctl": 38.2,
+        "atl": 54.6,
+        "tsb": -16.3
+      },
+      {
+        "date": "2026-11-15",
+        "load": 147.0,
+        "ctl": 40.8,
+        "atl": 67.8,
+        "tsb": -26.9
+      },
+      {
+        "date": "2026-11-16",
+        "load": 0.0,
+        "ctl": 39.9,
+        "atl": 58.1,
+        "tsb": -18.2
+      },
+      {
+        "date": "2026-11-17",
+        "load": 0.0,
+        "ctl": 38.9,
+        "atl": 49.8,
+        "tsb": -10.9
+      },
+      {
+        "date": "2026-11-18",
+        "load": 0.0,
+        "ctl": 38.0,
+        "atl": 42.7,
+        "tsb": -4.7
+      },
+      {
+        "date": "2026-11-19",
+        "load": 0.0,
+        "ctl": 37.1,
+        "atl": 36.6,
+        "tsb": 0.5
+      },
+      {
+        "date": "2026-11-20",
+        "load": 0.0,
+        "ctl": 36.2,
+        "atl": 31.4,
+        "tsb": 4.8
+      },
+      {
+        "date": "2026-11-21",
+        "load": 89.1,
+        "ctl": 37.5,
+        "atl": 39.6,
+        "tsb": -2.1
+      },
+      {
+        "date": "2026-11-22",
+        "load": 206.9,
+        "ctl": 41.5,
+        "atl": 63.5,
+        "tsb": -22.0
+      },
+      {
+        "date": "2026-11-23",
+        "load": 0.0,
+        "ctl": 40.5,
+        "atl": 54.4,
+        "tsb": -13.9
+      },
+      {
+        "date": "2026-11-24",
+        "load": 19.9,
+        "ctl": 40.0,
+        "atl": 49.5,
+        "tsb": -9.5
+      },
+      {
+        "date": "2026-11-25",
+        "load": 117.8,
+        "ctl": 41.9,
+        "atl": 59.2,
+        "tsb": -17.4
+      },
+      {
+        "date": "2026-11-26",
+        "load": 31.2,
+        "ctl": 41.6,
+        "atl": 55.2,
+        "tsb": -13.6
+      },
+      {
+        "date": "2026-11-27",
+        "load": 0.0,
+        "ctl": 40.6,
+        "atl": 47.3,
+        "tsb": -6.7
+      },
+      {
+        "date": "2026-11-28",
+        "load": 6.1,
+        "ctl": 39.8,
+        "atl": 41.5,
+        "tsb": -1.7
+      },
+      {
+        "date": "2026-11-29",
+        "load": 142.6,
+        "ctl": 42.2,
+        "atl": 55.9,
+        "tsb": -13.7
+      },
+      {
+        "date": "2026-11-30",
+        "load": 96.7,
+        "ctl": 43.5,
+        "atl": 61.7,
+        "tsb": -18.2
+      },
+      {
+        "date": "2026-12-01",
+        "load": 0.0,
+        "ctl": 42.5,
+        "atl": 52.9,
+        "tsb": -10.4
+      },
+      {
+        "date": "2026-12-02",
+        "load": 104.7,
+        "ctl": 44.0,
+        "atl": 60.3,
+        "tsb": -16.3
+      },
+      {
+        "date": "2026-12-03",
+        "load": 0.0,
+        "ctl": 42.9,
+        "atl": 51.7,
+        "tsb": -8.8
+      },
+      {
+        "date": "2026-12-04",
+        "load": 0.0,
+        "ctl": 41.9,
+        "atl": 44.3,
+        "tsb": -2.4
+      },
+      {
+        "date": "2026-12-05",
+        "load": 0.0,
+        "ctl": 40.9,
+        "atl": 38.0,
+        "tsb": 2.9
+      },
+      {
+        "date": "2026-12-06",
+        "load": 0.0,
+        "ctl": 39.9,
+        "atl": 32.5,
+        "tsb": 7.4
+      },
+      {
+        "date": "2026-12-07",
+        "load": 0.0,
+        "ctl": 39.0,
+        "atl": 27.9,
+        "tsb": 11.1
+      },
+      {
+        "date": "2026-12-08",
+        "load": 96.9,
+        "ctl": 40.4,
+        "atl": 37.8,
+        "tsb": 2.6
+      },
+      {
+        "date": "2026-12-09",
+        "load": 0.0,
+        "ctl": 39.4,
+        "atl": 32.4,
+        "tsb": 7.0
+      },
+      {
+        "date": "2026-12-10",
+        "load": 49.9,
+        "ctl": 39.7,
+        "atl": 34.9,
+        "tsb": 4.8
+      }
+    ]
   },
   "health_status": {
     "level": "green",
@@ -432,7 +738,7 @@
   },
   "daily_overview": {
     "date": "2026-12-10",
-    "updated_time": "22:24",
+    "updated_time": "22:43",
     "meal_slot": 5,
     "readiness_badge": "🟢 Frisk & Körklar",
     "rule_adjustments": [],
@@ -450,5 +756,5 @@
     "time": "2026-12-10 19:47:40",
     "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nZwift-passet (106 min) hölls klanderfritt inom Z2 (snitteffekt 123 W / NP 124 W, exakt i Z2-intervall 126–169 W). Kadensen på 76 rpm är i det lägsta laget för optimal aerobefficient effektivitet; driv upp mot 85-90 rpm för att skona lederna. \n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nKritiskt läge! Body Battery är nere på 18 och sömnen var endast 5.6 h (68 p). Trots att passet i sig var lågintensivt (load 45.3) dränerar det systemet när återhämtningskapaciteten är så här komprometterad. ACWR ligger lågt på 0.42, men CNS är pressat.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nAbsolut vila från hård träning resten av dagen. Prioritera omedelbar sänggång, vätska med elektrolyter och kolhydratfyllning enligt plan för att rädda morgondagen. Inga undantag!"
   },
-  "updated_at": "2026-12-10T22:24:50.942654+01:00"
+  "updated_at": "2026-12-10T22:43:08.359147+01:00"
 }
