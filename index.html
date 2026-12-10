@@ -6,6 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="./manifest.json" />
   <title>Garmin OS – Ironman Sub-12</title>
   <style>
     :root {
@@ -60,6 +61,11 @@
       font-size: 0.92rem; font-weight: 700; color: var(--text); margin-top: 2px;
     }
     .metric-sub { font-size: 0.65rem; color: var(--muted); }
+
+    .mode-pill {
+      font-size: 0.75rem; color: var(--accent); font-weight: 600;
+      margin-bottom: 10px; display: block;
+    }
 
     .card {
       background: var(--card); border: 1px solid var(--card-border);
@@ -199,7 +205,7 @@
   </header>
 
   <main>
-    <!-- FLIK 1: IDAG -->
+    <!-- FLIK 1: IDAG (KONTEXTMEDVETEN START) -->
     <section id="tab-today" class="tab-content active">
       <div id="metrics-strip" class="metrics-strip">
         <div class="metric-box">
@@ -218,6 +224,8 @@
           <div class="metric-sub">Garmin</div>
         </div>
       </div>
+
+      <span id="context-mode-label" class="mode-pill"></span>
 
       <div id="adjustment-banner" class="adjustment-banner" style="display:none;">
         <div style="font-weight:700; margin-bottom:4px;">🛡️ Automatisk planjustering</div>
@@ -258,8 +266,9 @@
         </div>
         <div id="ov-train-short" class="overview-highlight">Laddar dagens pass...</div>
         <details>
-          <summary>▾ Visa passdetaljer & länk till veckoplan</summary>
+          <summary>▾ Visa passdetaljer, klocksteg & länk till veckoplan</summary>
           <div id="ov-train-detail" class="formatted-body" style="margin-top:8px;"></div>
+          <div id="garmin-steps-box" style="margin-top:8px; font-size:0.82rem; color:#94a3b8;"></div>
           <button onclick="switchTab('plan', document.querySelectorAll('.nav-btn')[1])" style="margin-top:10px; background:#0f172a; border:1px solid var(--card-border); color:var(--accent); padding:7px 12px; border-radius:8px; font-size:0.8rem; font-weight:600; cursor:pointer;">Öppna hela veckoplanen →</button>
         </details>
       </div>
@@ -298,7 +307,7 @@
       </div>
     </section>
 
-    <!-- FLIK 2: VECKOPLAN -->
+    <!-- FLIK 2: VECKOPLAN, FASPLAN & INKÖPSLISTA -->
     <section id="tab-plan" class="tab-content">
       <div class="card">
         <div class="card-title">
@@ -308,12 +317,24 @@
         <div id="plan-focus-list" style="font-size:0.86rem; color:#cbd5e1; margin-bottom:12px;"></div>
         <div id="structured-days-list">Laddar veckoplan...</div>
         <div id="plan-summary-box" class="summary-grid"></div>
+
+        <details>
+          <summary>🛒 Visa veckans inköpslista</summary>
+          <div id="shopping-list-box" style="margin-top:8px; font-size:0.84rem; color:#cbd5e1;"></div>
+        </details>
+
         <div id="plan-research-box" style="margin-top:12px; font-size:0.84rem; color:#cbd5e1;"></div>
         <div id="plan-disclaimer" style="margin-top:10px; font-size:0.74rem; color:var(--muted);"></div>
       </div>
+
+      <!-- FASPLAN BAKLÄNGES & LOPPFART (UPPGIFT 5) -->
+      <div class="card">
+        <div class="card-title"><span>🗺️ Fasplan till Ironman & Loppfart</span></div>
+        <div id="phase-roadmap-box" style="font-size:0.84rem; color:#cbd5e1;"></div>
+      </div>
     </section>
 
-    <!-- FLIK 3: PASSANALYS & BELASTNING (UPPGIFT 4) -->
+    <!-- FLIK 3: PASSANALYS & BELASTNING -->
     <section id="tab-workout" class="tab-content">
       <div class="card">
         <div class="card-title"><span>📈 Belastningskurva (6 veckor)</span></div>
@@ -514,6 +535,32 @@
       }
     }
 
+    function renderPhaseRoadmap(rm) {
+      if (!rm) return;
+      const phasesHtml = (rm.faser_baklanges || []).map(f =>
+        `<div style="margin-bottom:6px;"><b>${f.namn}</b> (${f.period}): ${f.fokus}</div>`
+      ).join('');
+
+      const cp = rm.delmal_6v || {};
+      const race = rm.loppfart_och_nutrition || {};
+
+      document.getElementById('phase-roadmap-box').innerHTML = `
+        <div style="margin-bottom:10px; color:var(--accent); font-weight:700;">Aktiv fas: ${rm.current_phase} (${rm.weeks_left} v kvar)</div>
+        ${phasesHtml}
+        <div style="margin-top:10px; padding-top:8px; border-top:1px solid #334155;">
+          <b>🎯 Nästa 6-veckors avstämning (${cp.nasta_testdatum}):</b><br>
+          • FTP-mål: ${cp.mal_ftp}<br>
+          • Tröskelfart: ${cp.mal_troskelfart}<br>
+          • Simtest: ${cp.mal_sim}
+        </div>
+        <div style="margin-top:10px; padding-top:8px; border-top:1px solid #334155;">
+          <b>🏁 Målfart & Nutrition på tävlingsdagen:</b><br>
+          • Cykel: ${race.cykel_watt} • ${race.cykel_kolhydrater}<br>
+          • Löpning: ${race.lopning_tempo} • ${race.lopning_kolhydrater}
+        </div>
+      `;
+    }
+
     function renderPmcChart(pmc) {
       if (!pmc || !pmc.series_42d || pmc.series_42d.length < 2) return;
       const cur = pmc.current || {};
@@ -583,7 +630,13 @@
       }
 
       const sportIcons = { cykel: '🚴', lopning: '🏃', sim: '🏊', styrka: '🏋️', vila: '😴' };
-      document.getElementById('structured-days-list').innerHTML = (plan.dagar || []).map(d => `
+      document.getElementById('structured-days-list').innerHTML = (plan.dagar || []).map(d => {
+        const stepsHtml = (d.garmin_workout && d.garmin_workout.steps)
+          ? `<div style="margin-top:6px; padding-top:6px; border-top:1px dashed #334155;"><b>⌚ Klocksteg:</b> ` +
+            d.garmin_workout.steps.map(st => `${st.step} ${st.duration_min} min (${st.target})`).join(' → ') + `</div>`
+          : '';
+
+        return `
         <div class="day-row zone-${d.zon}">
           <div class="day-header">
             <span class="day-name">${sportIcons[d.gren] || '•'} ${d.dag} – ${d.titel}</span>
@@ -592,7 +645,7 @@
           <div style="font-size:0.84rem; color:var(--accent); font-weight:600;">${d.target_label} ${d.hr_label ? '(' + d.hr_label + ')' : ''}</div>
           <div style="font-size:0.78rem; color:var(--muted); margin-top:2px;">Makros: ${d.macros.kolhydrater_g}g kolh / ${d.macros.protein_g}g prot</div>
           <details>
-            <summary>▾ Passupplägg & dagens måltider</summary>
+            <summary>▾ Passupplägg, klocksteg & dagens måltider</summary>
             <div style="font-size:0.84rem; color:#cbd5e1; margin-top:6px;">
               <div><b>Syfte:</b> ${d.syfte}</div>
               <div style="margin-bottom:6px;">${d.detaljer}</div>
@@ -600,10 +653,11 @@
               <div><b>Lunch:</b> ${d.maltider.lunch}</div>
               <div><b>Mellanmål:</b> ${d.maltider.mellanmal}</div>
               <div><b>Middag:</b> ${d.maltider.middag}</div>
+              ${stepsHtml}
             </div>
           </details>
-        </div>
-      `).join('');
+        </div>`;
+      }).join('');
 
       const s = plan.summering;
       if (s) {
@@ -615,6 +669,11 @@
           <div><b>Simning:</b> ${s.timmar_per_gren.sim} h</div>
           <div><b>Styrka:</b> ${s.timmar_per_gren.styrka} h</div>
         `;
+      }
+
+      if (plan.inkopslista && plan.inkopslista.length > 0) {
+        document.getElementById('shopping-list-box').innerHTML =
+          plan.inkopslista.map(i => `<div>• ${i}</div>`).join('');
       }
 
       if (plan.forskningsinsikt && plan.forskningsinsikt.lank) {
@@ -710,6 +769,10 @@
           document.getElementById('weeks-badge').textContent = `${data.goal_context.veckor_kvar_till_start} v kvar`;
         }
 
+        if (data.phase_roadmap) {
+          renderPhaseRoadmap(data.phase_roadmap);
+        }
+
         if (data.thresholds) {
           const t = data.thresholds;
           document.getElementById('val-ftp').textContent = t.ftp_watt ? `${t.ftp_watt} W` : '–';
@@ -761,6 +824,7 @@
 
         if (data.daily_overview) {
           const ov = data.daily_overview;
+          document.getElementById('context-mode-label').textContent = ov.mode_label || '';
           document.getElementById('readiness-pill').textContent = ov.readiness_badge || '';
           document.getElementById('ov-train-short').textContent = ov.training_short || '';
           document.getElementById('ov-train-detail').textContent = ov.training_detail || '';
@@ -768,6 +832,12 @@
           document.getElementById('ov-meal-short').textContent = ov.next_meal_short || '';
           document.getElementById('ov-meal-detail').textContent = ov.full_day_nutrition || '';
           document.getElementById('ov-insight').textContent = ov.wise_insight || '';
+
+          if (ov.garmin_workout && ov.garmin_workout.steps) {
+            document.getElementById('garmin-steps-box').innerHTML =
+              '<b>⌚ Strukturerade klocksteg:</b> ' +
+              ov.garmin_workout.steps.map(st => `${st.step} ${st.duration_min} min (${st.target})`).join(' → ');
+          }
 
           if (ov.rule_adjustments && ov.rule_adjustments.length > 0) {
             document.getElementById('adjustment-banner').style.display = 'block';
