@@ -158,6 +158,9 @@
     }
     .feedback-reply { color: var(--success); font-size: 0.78rem; margin-top: 3px; }
 
+    .pmc-legend { display: flex; gap: 12px; font-size: 0.74rem; color: var(--muted); margin-top: 6px; }
+    .pmc-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     textarea, input, select {
       width: 100%; background: #0f172a; border: 1px solid var(--card-border);
@@ -216,7 +219,6 @@
         </div>
       </div>
 
-      <!-- ÄNDRINGSLOGG FRÅN REGELMOTORN (VISAS ENDAST NÄR NÅGOT JUSTERATS) -->
       <div id="adjustment-banner" class="adjustment-banner" style="display:none;">
         <div style="font-weight:700; margin-bottom:4px;">🛡️ Automatisk planjustering</div>
         <div id="adjustment-list"></div>
@@ -278,12 +280,12 @@
 
       <div class="card" style="padding:12px 16px;">
         <details style="margin-top:0; border-top:none; padding-top:0;">
-          <summary>💬 Logga passkänsla (RPE) eller kommentar</summary>
+          <summary>💬 Logga kommentar eller se senaste loggar</summary>
           <div style="margin-top:12px;">
             <div class="quick-pills">
-              <button class="pill" onclick="sendFeedback('RPE 4-5 (Lätt)')">🟢 RPE 4–5</button>
-              <button class="pill" onclick="sendFeedback('RPE 6-7 (Medel)')">🟡 RPE 6–7</button>
-              <button class="pill" onclick="sendFeedback('RPE 8-9 (Hårt)')">🔴 RPE 8–9</button>
+              <button class="pill" onclick="sendFeedback('RPE 4 (Lätt)')">🟢 RPE 4</button>
+              <button class="pill" onclick="sendFeedback('RPE 6 (Medel)')">🟡 RPE 6</button>
+              <button class="pill" onclick="sendFeedback('RPE 8 (Hårt)')">🔴 RPE 8</button>
               <button class="pill" onclick="sendFeedback('Träffade dagens kost och proteinmål')">🥩 Kost OK</button>
             </div>
             <textarea id="custom-feedback" rows="2" placeholder="Skriv kommentar till AI-coacherna..."></textarea>
@@ -311,13 +313,51 @@
       </div>
     </section>
 
-    <!-- FLIK 3: PASSANALYS -->
+    <!-- FLIK 3: PASSANALYS & BELASTNING (UPPGIFT 4) -->
     <section id="tab-workout" class="tab-content">
+      <div class="card">
+        <div class="card-title"><span>📈 Belastningskurva (6 veckor)</span></div>
+        <div class="metrics-strip" style="margin-bottom:10px;">
+          <div class="metric-box">
+            <div class="metric-label">Fitness (CTL)</div>
+            <div id="pmc-ctl" class="metric-val" style="color:var(--accent);">–</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Trötthet (ATL)</div>
+            <div id="pmc-atl" class="metric-val" style="color:var(--orange);">–</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Form (TSB)</div>
+            <div id="pmc-tsb" class="metric-val" style="color:var(--success);">–</div>
+          </div>
+        </div>
+        <div id="pmc-chart-container" style="width:100%; overflow:hidden;"></div>
+        <div class="pmc-legend">
+          <span><span class="pmc-dot" style="background:#38bdf8;"></span>Fitness (CTL)</span>
+          <span><span class="pmc-dot" style="background:#f97316;"></span>Trötthet (ATL)</span>
+          <span><span class="pmc-dot" style="background:#22c55e;"></span>Form (TSB)</span>
+        </div>
+      </div>
+
       <div class="card">
         <div class="card-title">
           <span id="workout-title">🏅 Senaste Passanalys</span>
           <span id="workout-time" style="font-size:0.75rem; color:var(--muted);"></span>
         </div>
+
+        <div id="plan-vs-actual-box" style="margin-bottom:12px;"></div>
+
+        <div id="workout-rpe-box" style="background:#0f172a; border:1px solid var(--card-border); border-radius:10px; padding:10px; margin-bottom:12px;">
+          <div style="font-size:0.78rem; color:var(--muted); margin-bottom:6px;" id="workout-rpe-status">Logga RPE för detta pass (Belastning = RPE × minuter):</div>
+          <div class="quick-pills" style="margin-bottom:0;">
+            <button class="pill" onclick="sendWorkoutRpe(4)">🟢 RPE 4</button>
+            <button class="pill" onclick="sendWorkoutRpe(6)">🟡 RPE 6</button>
+            <button class="pill" onclick="sendWorkoutRpe(8)">🟠 RPE 8</button>
+            <button class="pill" onclick="sendWorkoutRpe(9)">🔴 RPE 9</button>
+          </div>
+          <div id="workout-rpe-msg" class="status-msg" style="margin-top:4px;"></div>
+        </div>
+
         <div id="workout-content" class="formatted-body">Ingen passanalys sparad ännu.</div>
       </div>
     </section>
@@ -405,7 +445,8 @@
   </nav>
 
   <script>
-    const TELEGRAM_API = 'https://api.telegram.org';
+    const TELEGRAM_API = '[https://api.telegram.org](https://api.telegram.org)';
+    let currentWorkoutId = 'LATEST';
 
     function switchTab(tabName, btn) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
@@ -464,13 +505,45 @@
           throw new Error(data.description || 'Telegram API fel');
         }
         st.style.color = 'var(--success)';
-        st.textContent = 'Skickat! Regelmotorn uppdaterar planen vid nästa synk.';
+        st.textContent = 'Skickat! Uppdateras vid nästa synk.';
         return true;
       } catch (err) {
         st.style.color = 'var(--danger)';
         st.textContent = 'Fel: ' + err.message;
         return false;
       }
+    }
+
+    function renderPmcChart(pmc) {
+      if (!pmc || !pmc.series_42d || pmc.series_42d.length < 2) return;
+      const cur = pmc.current || {};
+      document.getElementById('pmc-ctl').textContent = cur.ctl ?? '–';
+      document.getElementById('pmc-atl').textContent = cur.atl ?? '–';
+      const tsbEl = document.getElementById('pmc-tsb');
+      tsbEl.textContent = cur.tsb !== undefined ? (cur.tsb > 0 ? `+${cur.tsb}` : cur.tsb) : '–';
+      tsbEl.style.color = cur.tsb < -15 ? 'var(--danger)' : (cur.tsb >= 0 ? 'var(--success)' : 'var(--warn)');
+
+      const data = pmc.series_42d;
+      const W = 600, H = 150, PAD = 16;
+      const allVals = data.flatMap(d => [d.ctl, d.atl, d.tsb]);
+      const minV = Math.min(-20, ...allVals);
+      const maxV = Math.max(40, ...allVals);
+      const range = (maxV - minV) || 1;
+
+      const toX = (i) => PAD + (i / (data.length - 1)) * (W - 2 * PAD);
+      const toY = (v) => H - PAD - ((v - minV) / range) * (H - 2 * PAD);
+
+      const linePath = (key) => data.map((d, i) => `${i === 0 ? 'M' : 'L'}${toX(i).toFixed(1)},${toY(d[key]).toFixed(1)}`).join(' ');
+      const zeroY = toY(0).toFixed(1);
+
+      document.getElementById('pmc-chart-container').innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; background:#0f172a; border-radius:10px; border:1px solid #334155;">
+          <line x1="${PAD}" y1="${zeroY}" x2="${W - PAD}" y2="${zeroY}" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+          <path d="${linePath('tsb')}" fill="none" stroke="#22c55e" stroke-width="2"/>
+          <path d="${linePath('atl')}" fill="none" stroke="#f97316" stroke-width="2"/>
+          <path d="${linePath('ctl')}" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+        </svg>
+      `;
     }
 
     function renderZoneTable(ftp, ltPaceStr, lthr, ftpDate) {
@@ -551,6 +624,10 @@
       }
 
       document.getElementById('plan-disclaimer').textContent = plan.ai_disclaimer || '';
+    }
+
+    async function sendWorkoutRpe(rpeVal) {
+      await sendTelegramPayload(`[RPE:${currentWorkoutId}] ${rpeVal}`, 'workout-rpe-msg');
     }
 
     async function saveProfileValues() {
@@ -657,6 +734,10 @@
           renderZoneTable(t.ftp_watt || 225, t.lt_pace || '4:36 min/km', t.lt_hr || 172, t.ftp_date);
         }
 
+        if (data.pmc_metrics) {
+          renderPmcChart(data.pmc_metrics);
+        }
+
         if (data.decision_rules_config) {
           const r = data.decision_rules_config;
           document.getElementById('rule-s7').value = r.sleep_7d_min_h ?? 6.0;
@@ -715,9 +796,30 @@
         }
 
         if (data.latest_post_workout) {
-          document.getElementById('workout-title').textContent = '🏅 ' + (data.latest_post_workout.name || 'Senaste pass');
-          document.getElementById('workout-time').textContent = data.latest_post_workout.time || '';
-          document.getElementById('workout-content').innerHTML = data.latest_post_workout.html || '';
+          const w = data.latest_post_workout;
+          currentWorkoutId = w.activity_id || 'LATEST';
+          document.getElementById('workout-title').textContent = '🏅 ' + (w.name || 'Senaste pass');
+          document.getElementById('workout-time').textContent = w.time || '';
+          document.getElementById('workout-content').innerHTML = w.html || '';
+
+          if (w.rpe) {
+            document.getElementById('workout-rpe-status').innerHTML =
+              `<b>Sparad RPE:</b> ${w.rpe}/10 • <b>Session Load:</b> ${w.srpe_load} AU (${w.duration_min} min)`;
+          }
+
+          if (w.comparison) {
+            const c = w.comparison;
+            document.getElementById('plan-vs-actual-box').innerHTML = `
+              <table class="zone-table">
+                <thead><tr><th>Mått</th><th>Planerat (${c.matched_day})</th><th>Utfall</th></tr></thead>
+                <tbody>
+                  <tr><td>Tid</td><td>${c.planned_min} min</td><td>${c.actual_min} min</td></tr>
+                  <tr><td>Mål / Zon</td><td>${c.planned_target}</td><td>${c.actual_power !== '-' ? c.actual_power : c.actual_pace}</td></tr>
+                  <tr><td>Puls</td><td>${c.planned_hr}</td><td>${c.actual_hr}</td></tr>
+                </tbody>
+              </table>
+            `;
+          }
         }
       } catch (e) {
         document.getElementById('ov-train-short').textContent =
