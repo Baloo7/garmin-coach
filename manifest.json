@@ -1,0 +1,9 @@
+{
+  "name": "Garmin OS – Ironman Coach",
+  "short_name": "Garmin OS",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "description": "Datadriven Ironman-coach kopplad till Garmin Connect"
+}
