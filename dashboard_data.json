@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-07T11:26:47.612080+01:00",
+  "updated_at": "2026-12-10T22:08:46.000784+01:00",
   "goal_context": {
-    "huvudmal": "Fulldistans Ironman i augusti 2027 – måltid under 12:00:00",
+    "huvudmal": "Fulldistans Ironman (2027-08-15) – måltid under 12:00:00",
     "riktvarden_sub_12": {
       "simning_3_8km": "1:10–1:15 (1:50–1:58/100m)",
       "cykel_180km": "5:35–5:50 (31–32 km/h, NP ~0.68–0.72 IF)",
@@ -10,7 +10,7 @@
     "veckor_kvar_till_start": 35,
     "aktuell_periodiseringsfas": "Grundträning (Base): Fokus på aerob bas, mitokondriell täthet, styrka och teknik/kadens.",
     "atletens_nuvarande_niva_och_struktur": {
-      "fysisk_profil": "31-årig man, ca 82–83 kg, hög träningsvana och god grundkondition.",
+      "fysisk_profil": "31-årig man, ca 82.5 kg, hög träningsvana och god grundkondition.",
       "nuvarande_kapacitet": {
         "lopning_zon_2": "Klarar upp till 2 timmar lugn zon 2-löpning som långpass.",
         "cykel_landsvag_zwift": "Kör landsväg ute och inomhus på Zwift/Rouvy (smart trainer); klarar 2–3 timmar uthållighet samt tröskel- och VO2max-pass.",
@@ -24,8 +24,7 @@
         "langpass_lopning": "75–120 minuter.",
         "distans_och_intervallpass": "45–75 minuter.",
         "simpass": "45–60 minuter (ca 2000–3000 m)."
-      },
-      "instruktion_till_radet": "Underdosera INTE passen när hälsostatus är grön. Atleten är redan van vid 2-timmars löppass, 2–3 timmars cykelpass och 4x4/4x8-intervaller. Dimensionera volymen enligt onskad_veckovolym_och_passlangder, använd atletens faktiska FTP och laktattröskeltempo för exakta zonmål, men anpassa omedelbart om aktivt hälsotillstånd (health_status) är gult/orange/rött eller om HRV/dagstress indikerar överbelastning."
+      }
     }
   },
   "health_status": {
@@ -36,18 +35,115 @@
   },
   "thresholds": {
     "ftp_watt": 225,
-    "lt_pace": "4:36 min/km",
+    "ftp_date": "2026-12-10",
+    "lt_pace": "4:37 min/km",
     "lt_hr": 169,
-    "vo2_run": null,
-    "vo2_bike": null
+    "lt_date": "2026-12-10",
+    "weight_kg": 82.5,
+    "race_date": "2027-08-15",
+    "vo2_run": 53.9,
+    "vo2_bike": 52.0
+  },
+  "zone_tables": {
+    "baserad_pa_ftp_watt": 225,
+    "ftp_datum": "2026-12-10",
+    "baserad_pa_troskelfart": "4:37 min/km",
+    "troskelfart_datum": "2026-12-10",
+    "baserad_pa_lthr": 169,
+    "cykel": {
+      "Z1": {
+        "namn": "Återhämtning",
+        "pct": "<=55%",
+        "min_w": 0,
+        "max_w": 124,
+        "label": "<125 W"
+      },
+      "Z2": {
+        "namn": "Uthållighet",
+        "pct": "56-75%",
+        "min_w": 126,
+        "max_w": 169,
+        "label": "126-169 W"
+      },
+      "Z3": {
+        "namn": "Tempo",
+        "pct": "76-90%",
+        "min_w": 171,
+        "max_w": 202,
+        "label": "171-202 W"
+      },
+      "Z4": {
+        "namn": "Tröskel",
+        "pct": "91-105%",
+        "min_w": 205,
+        "max_w": 236,
+        "label": "205-236 W"
+      },
+      "Z5": {
+        "namn": "VO2max",
+        "pct": "106-120%",
+        "min_w": 238,
+        "max_w": 270,
+        "label": "238-270 W"
+      }
+    },
+    "lopning": {
+      "Z1": {
+        "namn": "Återhämtning",
+        "pace_label": ">5:55 min/km",
+        "hr_label": "<137 bpm",
+        "max_hr": 137
+      },
+      "Z2": {
+        "namn": "Uthållighet",
+        "pace_label": "5:15-5:55 min/km",
+        "hr_label": "137-150 bpm",
+        "max_hr": 150
+      },
+      "Z3": {
+        "namn": "Tempo / Maraton",
+        "pace_label": "4:52-5:11 min/km",
+        "hr_label": "152-159 bpm",
+        "max_hr": 159
+      },
+      "Z4": {
+        "namn": "Tröskel",
+        "pace_label": "4:32-4:49 min/km",
+        "hr_label": "161-171 bpm",
+        "max_hr": 171
+      },
+      "Z5": {
+        "namn": "VO2max",
+        "pace_label": "4:07-4:29 min/km",
+        "hr_label": ">171 bpm",
+        "max_hr": 183
+      }
+    }
+  },
+  "daily_overview": {
+    "readiness_badge": "🟢 Grön – Full satsning",
+    "training_short": "Cykel Z2 Uthållighet - 60-90 min på 126–169 W (puls <150 bpm) för att bygga aerob bas utan att anstränga CNS.",
+    "training_detail": "Uppvärmning 10 min lugn cykling på <125 W. Huvudblock 40–70 min strikt Z2 på 126–169 W. Nedvarvning 10 min på <125 W. Avsluta med 15 min prehab i form av excentrisk vadpress och dynamisk höftrörlighet (Couch stretch).",
+    "next_meal_title": "Kvällsmål & Morgondagens förberedelse",
+    "next_meal_short": "Långsamma kolhydrater och kaseinprotein för nattlig återhämtning, ca 40 g kolhydrater / 30 g protein.",
+    "full_day_nutrition": "Frukost: Havregryn med vassle och ägg, Lunch: Kyckling med ris, Mellanmål: Kvarg med banan, Middag: Flankstek med potatis, Kvällsmål: Keso med bär. Dagens totala mål: 450 g kolhydrater och 150 g protein.",
+    "wise_insight": "Prioritera en stenhård läggrutin med svalt sovrum i natt för att motverka det låga Body Battery och säkerställa att glykogensyntesen återställs.",
+    "date": "2026-12-10",
+    "updated_time": "22:08",
+    "meal_slot": 5
   },
   "latest_readiness": null,
-  "latest_post_workout": null,
+  "latest_post_workout": {
+    "activity_id": "25356554722",
+    "name": "Zwift - Beach Island Loop in Watopia",
+    "time": "2026-12-10 19:47:40",
+    "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nZwift-passet (106 min) hölls klanderfritt inom Z2 (snitteffekt 123 W / NP 124 W, exakt i Z2-intervall 126–169 W). Kadensen på 76 rpm är i det lägsta laget för optimal aerobefficient effektivitet; driv upp mot 85-90 rpm för att skona lederna. \n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nKritiskt läge! Body Battery är nere på 18 och sömnen var endast 5.6 h (68 p). Trots att passet i sig var lågintensivt (load 45.3) dränerar det systemet när återhämtningskapaciteten är så här komprometterad. ACWR ligger lågt på 0.42, men CNS är pressat.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nAbsolut vila från hård träning resten av dagen. Prioritera omedelbar sänggång, vätska med elektrolyter och kolhydratfyllning enligt plan för att rädda morgondagen. Inga undantag!"
+  },
   "weekly_council_plan": {
-    "created_at": "2026-12-05T22:54:01.100187+01:00",
-    "summary_html": "<b>🏛️ Expertrådets Veckoplan (Veckor kvar till IM: X)</b>\n\n<b>🎯 Veckans Fokus & Status</b>\n- <i>Akut nervsystemsbelastning:</i> Sömn på 4,8 h och höga stressnivåer kräver omedelbar prioritering av återhämtning framför hårdkörning.\n- <i>Zon 2-fokus:</i> Vi stryker VO2max och bygger i stället aerob bas helt skonsamt för att stabilisera biometrin.\n- <i>Strikt periodisering:</i> Full kontroll på kolhydrater och protein för att optimera glykogenuppfyllnad och dämpa träningsinducerad inflammation.\n\n<b>📅 Träningsschema (Mån–Sön)</b>\n- <b>Måndag:</b> Vila & aktiv återhämtning. 15 min rörlighet.\n- <b>Tisdag:</b> Cykel 80 min (Zon 2, ~110–135 W) + Underkropp styrka/prehab 45 min.\n- <b>Onsdag:</b> Löpning 60 min (Zon 2, tempo 6:30–6:45 min/km).\n- <b>Torsdag:</b> Cykel 90 min (Zon 2, ~120–140 W, kadens 85–95 rpm).\n- <b>Fredag:</b> Vila / Simning 45 min (valfritt teknikpass, 1500–2000 m).\n- <b>Lördag:</b> Löpning 75–90 min (Zon 2, tempo 6:15–6:45 min/km).\n- <b>Söndag:</b> Cykel 120 min (Zon 2) + Core/rörlighet 30 min.\n\n<b>🍽️ Veckans Periodiserade Kostplan (Kolhydrater & ~160g Protein)</b>\n- <b>Måndag (Vilodag):</b> 300 g kolhydrater, 160 g protein. Frukost: Havregrynsgröt med banan och vassle. Lunch: Kyckling och ris. Mellanmål: Keso och apelsin. Middag: Flankstek och potatismos. Kvällsmat: Kiwis och pumpakärnor.\n- <b>Tisdag (Zon 2 + Styrka):</b> 460 g kolhydrater, 160 g protein. Frukost: Omelett och fullkornsrost. Lunch: Tonfisk och pasta. Pre-pass: Risifrutti. Under pass: Elektrolyter. Post-pass: Vassleshot och apelsin. Middag: Kyckling och ris. Kvällsmat: Kvarg med äpple.\n- <b>Onsdag (Zon 2 Löpning):</b> 430 g kolhydrater, 160 g protein. Frukost: Gröt med bär och vassle. Lunch: Flankstek och ugnsrostad potatis. Pre-pass: Riskaka med honung. Post-pass: Yoghurtkvarg med bär. Middag: Kycklinggryta och ris. Kvällsmat: Kiwis och valnötter.\n- <b>Torsdag (Cykel Uthållighet):</b> 600 g kolhydrater, 160 g protein. Under pass: 60 g kolhydrater/h (sportdryck + 1 gel). Frukost: Dubbel gröt med bananer. Lunch: Kyckling och pasta. Pre-pass: Gröt. Post-pass: Vassle och banan. Middag: Flankstek och potatis. Kvällsmat: Kiwis.\n- <b>Fredag (Simning/Vila):</b> 320 g kolhydrater, 160 g protein. Frukost: Omelett och banan. Lunch: Tonfisk och ris. Mellanmål: Keso med äpple. Middag: Kycklingfilé och potatismos. Kvällsmat: Kiwis och mandlar.\n- <b>Lördag (Långpass Löpning):</b> 580 g kolhydrater, 160 g protein. Under pass: 40–50 g kolhydrater (geler + sportdryck). Frukost: Gröt med bananer och vassle. Lunch: Flankstek och ris. Pre-pass: Banan och riskaka. Post-pass: Vassle och apelsin. Middag: Kyckling och pasta. Kvällsmat: Kiwis och kvarg.\n- <b>Söndag (Långpass Cykel):</b> 620 g kolhydrater, 160 g protein. Under pass: 60–75 g kolhydrater/h (totalt ~130 g via sportdryck och gel). Frukost: Pannkakor med honung och bär. Lunch: Kyckling och ris. Pre-pass: Banan och riskaka. Post-pass: Återhämtningsshake med snabba kolhydrater. Middag: Flankstek och sötpotatispuré. Kvällsmat: Kiwis och valnötter.\n\n<b>🔬 Veckans Forskningsinsikt</b>\nVid hård belastning och sömnbrist stiger inflammatoriska markörer (t.ex. LDH). Studier visar att ett snabbt intag av 25–30 g protein direkt efter dina pass (inom 45 min) skyddar muskelstrukturen och accelererar återhämtningen när immunförsvaret är pressat.",
-    "raw_training_physio": "### 🩺 Fysiologisk & Klinisk Lägesbedömning (Coach & Fysio)\n\nFastän din status i systemet är satt som `🟢 Frisk & Körklar`, visar dina biometriska data på en **akut trötthetsvarning som vi inte kan ignorera**:\n* **Sömn:** 4,8 timmar och en sömnpoäng på endast 57.\n* **Body Battery:** Låg nivå (max 50, nu 36).\n* **HRV:** Baslinjen är i balans, men den korta sömnen i kombination med hög daglig stresstopp (91) innebär att ditt autonoma nervsystem är rejält pressat just nu.\n\n*Coachens och Fysioterapeutens gemensamma beslut:* **Vi sätter säkerheten först.** Även om du är frisk från sjukdom/skada, underdoserat eller ej, så vore det kontraproduktivt att köra tunga VO2max-intervaller eller långa, nedbrytande pass med under 5 timmars sömntank. Vi skiftar därför fokus till **lugn, återhämtande grundträning (Zon 2)** i början av veckan för att låta kroppen ikapp, och bygger sedan på med kvalitet när biometrin stabiliserat sig.\n\n---\n\n### 📋 Veckoschema: Måndag–Söndag (Fokus: Aerob bas & Nervsystems-skonsamhet)\n\n#### **Måndag: Vila / Aktiv återhämtning**\n* **Fysio/Coach:** Total vilodag från hård träning med anledning av den minimala sömnen. Fokusera på kost, vätska och att få minst 8 timmars sömn i natt.\n* *Prehab/Mobilitet (15 min):* Lätt rörlighet för höftböjare och bröstrygg.\n\n#### **Tisdag: Cykel (Zon 2) + Styrka (Underkropp prehab)**\n* **Träning:** Inomhuscykel (Zwift/Rouvy). \n  * *Uppvärmning:* 10 min lätt.\n  * *Huvuddel:* 60 minuter zonen 2 (Riktlinje: ~110–135 W, väl under din FTP på 225 W, hålla pulsen klart under tröskelpuls 169).\n  * *Nerjogg:* 10 min.\n  * *Total tid:* 80 min.\n* **Styrka:** 45 minuter gym. Fokus på bålstabilitet, lätta rumänska marklyft (skonsamt för baksida lår) och skulderbladsaktivering.\n\n#### **Onsdag: Löpning (Aerob Bas - Zon 2)**\n* **Träning:** Lugnt distanspass.\n  * *Tempo:* Håll dig runt 6:30–6:45 min/km (ditt laktattröskeltempo är 46:09 min/km, så detta är väldigt lugn och kontrollerad Z2).\n  * *Duration:* 60 minuter.\n* **Fysio-tips:** Eftersom du är sliten i kroppen, var noggrann med steget. Ingen forcering i backar.\n\n#### **Torsdag: Cykel (Uthållighet)**\n* **Träning:** Zwift / Landsväg.\n  * *Duration:* 90 minuter i stabil Zon 2 (~120–140 W). Håll en jämn kadens (85–95 rpm) för att skona leder och spara på det neuromuskulära systemet.\n\n#### **Fredag: Vila / Simning (Valfritt teknikpass)**\n* **Träning:** 45 minuter simning i bassäng (ca 1500–2000 m). Fokusera helt på teknik, bilateral andning och 2-takts benspark. Inga maxinsatser.\n\n#### **Lördag: Långpass Löpning (Zon 2)**\n* *Notera:* Eftersom du brukar köra upp till 2 timmar anpassar vi oss efter dagsformen, men sätter en trygg ram.\n* **Träning:** \n  * *Duration:* 75–90 minuter lugn löpning i Zon 2 (tempo 6:15–6:45 min/km). \n  * *Känn efter:* Om kroppen känns seg efter veckans bristfälliga sömn, korta av till 60 minuter utan tvekan.\n\n#### **Söndag: Cykel (Långpass) + Core**\n* **Träning:** \n  * *Duration:* 120 minuter cykel (Zon 2). Perfekt för att bygga mitokondriell täthet inför din Ironman 2027 utan att slita på löpstegen.\n* **Styrka:** 30 minuter rörlighet och skadeförebyggande träning för fötter, vader och säte.\n\n---\n\n### 🔬 Vetenskapligt inslag från aktuell forskning (PubMed-analys)\n\nI vår genomgång av färsk idrottsfysiologisk litteratur (bl.a. *Journal of the International Society of Sports Nutrition, 2026*) tittade vi på studier kring muskelåterhämtning och markörer för muskelskada (såsom LDH och C-reaktivt protein). \n* **Praktisk takeaway för dig:** När du tränar på den här nivån (10–13 h/vecka) och dessutom drabbas av sömnbrist, ökar risken för förhöjda inflammatoriska markörer. Studier på specifika växtproteiner (t.ex. hydrolyserat kikärtsprotein) visar intressanta resultat kring att dämpa träningsinducerad inflammation och bevara muskelfunktionen. \n* **Vårt råd:** Prioritera proteinintaget direkt efter dina längre pass (särskilt efter cykel/löp-kombinationerna) för att optimera proteinsyntesen och skynda på återhämtningen när sömnkontot sviktar. Se till att få i dig ca 25–30 g protein av hög kvalitet inom 45 minuter efter avslutat pass.",
-    "raw_nutrition_sleep": "Här är den skräddarsydda veckomatsedeln och återhämtningsplanen från er expertpanel (Sömn/Återhämtning + Idrottsnutrition), anpassad efter din 31-åriga kropp (ca 82 kg), målet mot Ironman sub-12h, det givna träningsschemat och den aktuella lägesbilden med låg sömnpoäng och pressat nervsystem.\n\n---\n\n### 🛏️ Sömn- & Återhämtningsrutiner för veckan (Expertpanelen 1)\n\nMed tanke på din sömn på 4,8 timmar och en daglig stresstopp på 91, sätter vi in två konkreta sköldar för ditt autonoma nervsystem denna vecka:\n\n1. **\"Digital Solnedgång\" 60 min före sänggående:** Stäng av alla skärmar (telefon, dator, TV) 1 timme innan planerad sömn. Det minskar det kognitiva bruset, sänker hjärnans beta-vågor och hjälper till att dämpa kvällsstressen så att melatoninproduktionen kommer igång. Byt ut skärmen mot lätt läsning eller stretching.\n2. **Fysiologisk nedkylning via kvällsrutin:** Drick en kopp kamomillte och gör 5 minuters *boxandning* (andas in 4 sek, håll 4 sek, andas ut 4 sek, håll 4 sek) i sängen. Detta aktiverar det parasympatiska nervsystemet (vagusnerven) och sänker pulsen, vilket motverkar de höga stresspikar du haft under dagen.\n\n---\n\n### 🥗 Veckomatsedel: Måndag–Söndag (Periodiserad efter pass & fysiologi)\n\n#### **Måndag: Vila / Aktiv återhämtning**\n* **Mål:** ~300g kolh / ~160g prot (Vilodag, fokus på glykogenuppfyllnad och läkningsprocesser)\n* **Morgonshot:** Varmt vatten, citron, honung, riven ingefära, gurkmeja och en nypa svartpeppar.\n* **Frukost (~60g kolh):** Havregrynsgröt (1,5 dl havregryn) med havremjölk, 1 banan, 1 msk honung och 1 scoop vassleprotein (eller 200g kvarg vid sidan).\n* **Lunch (~70g kolh):** 200g kycklingfilé, 3 dl ris (kokat mått), wokade grönsaker i olivolja.\n* **Mellanmål (~40g kolh):** 250g keso, 1 apelsin och en näve mandlar.\n* **Middagar (~90g kolh):** 200g flankstek, stor portion potatismos (på 350g potatis med en skvätt mjölk/olivolja) samt ugnsbakade morötter.\n* **Kvällsmat (~40g kolh):** 2 kiwis och 1 msk pumpakärnor.\n\n#### **Tisdag: Cykel (Zon 2, 80 min) + Styrka (Underkropp)**\n* **Mål:** ~460g kolh / ~160g prot (Normal träningsdag)\n* **Morgonshot:** Standard.\n* **Frukost (~70g kolh):** Omelett på 3 ägg + 2 äggvitor, 2 skivor fullkornsrostbröd med mosad avokado samt 1 stor banan.\n* **Lunch (~80g kolh):** 200g tonfisk (eller kyckling), 3,5 dl kokt pasta och tomatsås.\n* **Pre-pass (Före cykel/styrka) (~30g kolh):** 1 risifrutti eller 1 banan + en skvätt vatten.\n* **During-pass:** Vatten med elektrolyter.\n* **Återhämtningsmål direkt efter pass (~40g kolh, ~30g prot):** Vassleshot (30g pulver) + 1 apelsin eller riskakor.\n* **Middagar (~150g kolh):** 200g kyckling, 4 dl ris (kokat), broccoli och en klick humus.\n* **Kvällsmat (~40g kolh):** 200g kvarg med hackad äpple och kanel.\n\n#### **Onsdag: Löpning (Aerob Bas - Zon 2, 60 min)**\n* **Mål:** ~430g kolh / ~160g prot (Normal träningsdag)\n* **Morgonshot:** Standard.\n* **Frukost (~70g kolh):** Havregrynsgröt (1,5 dl) med bär, havremjölk och 1 scoop vassleprotein.\n* **Lunch (~80g kolh):** 200g flankstek, 300g ugnrostad potatis och sallad.\n* **Pre-pass (~30g kolh):** 1 riskaka med honung eller 1 banan.\n* **Återhämtning efter pass (~30g kolh, ~30g prot):** 1 yoghurtkvarg med bär och en skopa protein.\n* **Middagar (~140g kolh):** Kycklinggryta med 3,5 dl ris och rotfrukter.\n* **Kvällsmat (~40g kolh):** 2 kiwis och en handfull valnötter.\n\n#### **Torsdag: Cykel (Uthållighet, 90 min)**\n* **Mål:** ~600g kolh / ~160g prot (Långpassdag / hårt pass)\n* **Morgonshot:** Standard.\n* **Frukost (~90g kolh):** 2 dl havregryn i gröt med havremjölk, 2 bananer och 1 msk honung. Vassleprotein vid sidan.\n* **Lunch (~110g kolh):** 200g kyckling, 4,5 dl kokt pasta och mild tomatsås.\n* **Pre-pass (~40g kolh):** 1 stor portion havregrynsgröt med sylt eller 2 riskakor med honung.\n* **During-pass (90 min cykel):** Sportdryck (innehållande ca 60g kolhydrater totalt under passet, fördelat i flaskan) + 1 energigel vid 45 min. (~60g kolh)\n* **Återhämtning direkt efter pass (~50g kolh, ~30g prot):** Vassle + 1 stor banan och riskakor.\n* **Middagar (~160g kolh):** 200g flankstek, 500g potatis (som klyftpotatis) och grönsallad.\n* **Kvällsmat (~40g kolh):** 2 kiwis.\n\n#### **Fredag: Vila / Simning (Valfritt teknikpass 45 min)**\n* **Mål:** ~320g kolh / ~160g prot (Lätt pass / återhämtning)\n* **Morgonshot:** Standard.\n* **Frukost (~70g kolh):** Omelett (3 ägg), 1 stor banan och 1 skiva fullkornsbröd.\n* **Lunch (~80g kolh):** 200g tonfisk, 3 dl ris och lättsallad.\n* **Mellanmål (~40g kolh):** 250g keso med 1 revet äpple och kanel.\n* **Middagar (~90g kolh):** Kycklingfilé, 350g potatismos och lättkokta grönsaker.\n* **Kvällsmat (~40g kolh):** 2 kiwis och en näve mandlar.\n\n#### **Lördag: Långpass Löpning (Zon 2, 75–90 min)**\n* **Mål:** ~580g kolh / ~160g prot (Långpassdag)\n* **Morgonshot:** Standard.\n* **Frukost (~90g kolh):** 2 dl havregryn med havremjölk, 2 bananer, 1 msk honung och 1 scoop protein.\n* **Lunch (~100g kolh):** 200g flankstek, 4 dl kokt ris och ugnsrostade grönsaker.\n* **Pre-pass (~40g kolh):** 1 banan + 1 riskaka med honung.\n* **During-pass (Löpning 75–90 min):** 1–2 energigeler under passet (ca 40–50g kolhydrater) + sportdryck/vatten.\n* **Återhämtning direkt efter pass (~50g kolh, ~30g prot):** Vassleshake och 1 apelsin.\n* **Middagar (~160g kolh):** 200g kyckling, stor portion pasta (ca 150g okokt vikt -> ~4,5 dl kokt) med tomatsås.\n* **Kvällsmat (~40g kolh):** 2 kiwis och en skopa kvarg.\n\n#### **Söndag: Cykel (Långpass, 120 min) + Core**\n* **Mål:** ~620g kolh / ~160g prot (Långpassdag / stor energiförbrukning)\n* **Morgonshot:** Standard.\n* **Frukost (~90g kolh):** Pannkakor (på havregryn, ägg och banan) toppade med honung och bär, samt 1 glas mjölk/vassle.\n* **Lunch (~110g kolh):** 200g tonfisk/kyckling, 4,5 dl ris och wokade grönsaker i sesamolja.\n* **Pre-pass (~40g kolh):** 1 banan och 1 riskaka.\n* **During-pass (120 min cykel):** Sportdryck i flaskorna motsvarande ~60–75 g kolhydrater per timme (totalt ca 120–140g under passet) samt 1 gel vid 90 min.\n* **Återhämtning direkt efter pass (~50g kolh, ~30g prot):** Återhämtningsshake med vassle och snabba kolhydrater (maltodextrin eller juice/banan).\n* **Middagar (~150g kolh):** 200g flankstek, 400g sötpotatispuré och sallad.\n* **Kvällsmat (~40g kolh):** 2 kiwis och valnötter."
+    "created_at": "2026-12-10T22:08:35.442882+01:00",
+    "summary_html": "<b>🏛️ Expertrådets Veckoplan (35 veckor kvar till IM)</b>\n<i>Baserad på FTP 225 W (2026-12-10) & tröskelfart 4:37 min/km</i>\n\n<b>🎯 Veckans Fokus & Status</b>\n• Skydda det centrala nervsystemet (CNS) med anledning av det låga Body Battery (18) och korta sömnen (5.6 h).\n• Tillämpa strikt polariserad fördelning med fokus på återhämtning och aerob bas i Z1-Z2.\n• Prioritera sömn och anpassa styrketräningen till skonsam rörlighet utan maxvikter.\n\n<b>📅 Träningsschema (Mån–Sön)</b>\n• <b>Måndag:</b> Cykel <i>Z2 Uthållighet</i> - 60 min på 126–169 W (puls <150 bpm)\n• <b>Tisdag:</b> Löpning <i>Z2 Uthållighet</i> - 45 min i tempo 5:15-5:55 min/km (137-150 bpm)\n• <b>Onsdag:</b> Vila / <i>Z1 Återhämtning</i> - 30 min rörlighet och excentrisk vadpress (<125 W / >5:55 min/km / <137 bpm)\n• <b>Torsdag:</b> Cykel <i>Z3 Tempo</i> - 75 min totalt varav 45 min på 171–202 W\n• <b>Fredag:</b> Löpning <i>Z1 Återhämtning</i> - 30 min i tempo >5:55 min/km (<137 bpm)\n• <b>Lördag:</b> Cykel <i>Z2 Uthållighet</i> - 90 min på 126–169 W\n• <b>Söndag:</b> Löpning <i>Z3 Tempo / Maraton</i> - 60 min i tempo 4:52-5:11 min/km (152-159 bpm)\n\n<b>🍽️ Veckans Periodiserade Kostplan</b>\n• <b>Måndag:</b> 410 g kolhydrater / 150 g protein (Frukost: Havregryn med vassle och ägg, Lunch: Kyckling med ris, Mellis: Kvarg med banan, Middag: Flankstek med potatis)\n• <b>Tisdag:</b> 430 g kolhydrater / 150 g protein (Frukost: Omelett och gröt, Lunch: Lax med quinoa, Mellis: Riskakor med jordnötssmör, Middag: Nötfärsbiffar med sötpotatis)\n• <b>Onsdag:</b> 350 g kolhydrater / 150 g protein (Frukost: Smoothie med bär och protein, Lunch: Sallad med kyckling och matiga gryn, Mellis: Keso med bär, Middag: Vit fisk med kokt potatis)\n• <b>Torsdag:</b> 450 g kolhydrater / 150 g protein (Frukost: Pannkakor på havre och ägg, Lunch: Pasta med skinka och grönsaker, Mellis: Banan och kvarg, Middag: Kycklinggryta med ris)\n• <b>Fredag:</b> 350 g kolhydrater / 150 g protein (Frukost: Äggröra och fullkornsrostbröd, Lunch: Tonfisksallad, Mellis: Äpple och mandlar, Middag: Ugnstekt lax med rotfrukter)\n• <b>Lördag:</b> 480 g kolhydrater / 150 g protein (Frukost: Gröt med honung och ägg, Lunch: Ris och kycklingkebab, Mellis: Sportdryck och bar, Middag: Oxfilé med ugnsbakad potatis)\n• <b>Söndag:</b> 430 g kolhydrater / 150 g protein (Frukost: Chiafröpudding och mackor, Lunch: Pasta Bolognese, Mellis: Kvarg med frukt, Middag: Kalkon med basmatiris)",
+    "raw_training_physio": "### 1) AI-Triathloncoach: Analys & Veckoopsättning\n\nTrots att statusen är `green` (frisk och körklar) visar dina biometriska data på en röd flagga gällande återhämtning: **en natts sömn på endast 5.6 timmar, en sömnpoäng på 68 och ett Body Battery som dalar ner till 18**. Din ACWR-kvot är låg (0.42) efter en lugnare vecka, men med tanke på att du kombinerar 4–5 tunga gympass, fotboll och nu kliver in i en periodiseringsfas med fokus på aerob bas, måste vi skydda det centrala nervsystemet (CNS). \n\nVi tillämpar polariserad träning (80/20-principen): 80 % lugnt i **Z1–Z2** och max 20 % högintensivt i **Z4–Z5**. Eftersom du har lågt Body Battery i dag lägger vi ett strikt veto mot hårda intervaller de närmaste 48 timmarna.\n\n#### Exempel på ett nyckelpass för den aeroba basen (cykel):\n* **Pass:** 90 minuter Z2-cykling.\n* **Effektintervall:** 126–169 W (vilket motsvarar 56–75 % av din FTP på 225 W). Håll dig strikt inom detta spann för att bygga mitokondriell täthet utan att tulla på återhämtningen.\n\n---\n\n### 2) AI-Idrottsfysioterapeut: Biomekanik & Skadeprevention\n\nMed en träningsmix som inbegriper löpning, tung styrka (knäböj, rumänska marklyft) och fotboll belastas dina vader, baksida lår och höftböjare hårt. \n\n* **Skaderisk vid underskott av sömn:** När sömnen är under 6 timmar försämras musklernas förmåga till glykogeninlagring och neuromuskulär kontroll, vilket drastiskt ökar risken för överbelastningsskador i vadmuskulaturen (*Soleus/Gastrocnemius*) och proksimala bristningar i baksida lår (*Hamstrings*).\n* **Prehab-fokus idag:** Eftersom din kropp är sliten (lågt Body Battery), lägg 15 minuter på excentrisk vadpress (långsam sänkning på ett ben i taget) samt dynamisk rörlighet för höftböjarna (*Couch stretch*) för att motverka stelhet från cykelsadeln och löpsteget. Undvik explosiva plyometriska moment i gymmet idag.\n\n---\n\n### 3) Sammanfattad Action Plan för de kommande dagarna\n\n1. **Prioritera sömnen:** Innan du ökar träningsvolymen mot målet på 10–13 h/vecka måste sömnen upp på 7–8 timmar per natt för att matcha din tunga totalbelastning.\n2. **Dagens pass:** Ett rent **Z2-pass** (förslagsvis lugn cykel på **126–169 W** i 60–90 minuter) för att hålla igång den aeroba volymen utan att trigga för hög stressnivå. \n3. **Styrka/Gym:** Dra ner på maxvikterna i knäböj och marklyft de kommande två dagarna till förmån för rörlighet och bålstabilitet, med tanke på dina låga mätvärden för återhämtning.",
+    "raw_nutrition_sleep": "Här följer den gemensamma analysen och kost- och återhämtningsplanen från vår dubbelpanel. \n\n---\n\n### 1) AI-Sömn- & Återhämtningsexpertens analys\n\nMed en natt på endast **5,6 timmars sömn**, en sömnpoäng på **68** och ett Body Battery som droppat till bottennivån **18**, sänder din kropp tydliga signaler om att det autonoma nervsystemet är pressat. Även om din ACWR-kvot (0.42) indikerar låg nyligen belastning, innebär din kombination av tung styrketräning (4–5 pass/vecka), fotboll och ambitionen att nå 10–13 timmars veckovolym för en Ironman att **återhämtningen är din svagaste länk just nu**.\n\nNär sömnen underskrider 6 timmar reduceras glykogensyntesen och tillväxthormonsproduktionen dramatiskt, vilket försämrar reparationen av mikrotrauman i muskulaturen. Dessutom påverkas kognitivt fokus och koordination negativt, vilket ökar skaderisken vid löpning och gymträning. \n* **Åtgärd:** Inför ett absolut \"sömnfönster\" på 8–9 timmar inatt. Stäng av skärmar 1 timme före läggdags och håll sovrummet svalt (ca 18 grader). Eftersom dagens träningsstatus kräver skonsam framfart rekommenderar vi att du byter ut dagens tunga planer mot det föreslagna **Z2-passet på cykel (126–169 W i 60–90 minuter)** för att skydda det centrala nervsystemet, helt utan högintensiva inslag.\n\n---\n\n### 2) AI-Idrottsnutritionistens kostplan\n\nEftersom dagens träning består av ett måttligt uthållighetspass i Z2 (eller alternativt en aktiv vilodag/lätt återhämtning med tanke på det låga Body Battery), klassar vi detta som en **normaldag / lätt träningsdag**. \n\n* **Protein:** Beräknat på din vikt (82,5 kg) och din höga totalbelastning med styrka och triathlon (ca 1,8 g/kg) landar dagsbehovet på **ca 150 gram protein**.\n* **Kolhydrater:** Periodiserat till ca **5 g/kg** för att fylla på glykogendepåerna efter tidigare pass och förbereda kroppen för kommande volym, vilket ger **ca 410 gram kolhydrater**.\n\n#### Dagens meny:\n* **Morgonshot:** Varmt vatten med färskpressad citron, 1 tsk honung, 1 tsk riven ingefära, en nypa gurkmeja och en nypa svartpeppar (för att maximera upptaget av kurkumin).\n* **Frukost:** Havregryn (kokta eller som overnight oats) med 1 skopa vassleprotein, toppad med frysta bär och kanel. Vid sidan: 2 kokta ägg.\n* **Lunch:** Grillad kycklingfilé med basmatiris och en ugnsrostad rotfruktsblandning (potatis/morot). Olivolja som fettkälla.\n* **Mellis (före eller efter Z2-passet):** En skål med keso eller kvarg, toppad med skivad banan och en sked honung.\n* **Middag:** Flankstek med ugnsbakad potatis, en stor grönsallad med olivolja och balsamvinäger.\n* **Kvällsmål:** Kvällsfrukt (t.ex. ett äpple eller päron) samt en liten portion propud/kvarg för att säkerställa jämn aminosyratillförsel under natten.\n\n---\n\n> **Viktig notis:** *Denna kost- och träningsplan är AI-genererad och utgör inte medicinsk rådgivning. Rådfråga alltid läkare eller legitimerad dietist/fysioterapeut vid akuta besvär eller stora livsstilsförändringar.*"
   },
   "athlete_feedback": [],
   "macro_log": []
