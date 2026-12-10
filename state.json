@@ -432,7 +432,7 @@
   },
   "daily_overview": {
     "date": "2026-12-10",
-    "updated_time": "22:21",
+    "updated_time": "22:24",
     "meal_slot": 5,
     "readiness_badge": "🟢 Frisk & Körklar",
     "rule_adjustments": [],
@@ -450,5 +450,5 @@
     "time": "2026-12-10 19:47:40",
     "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nZwift-passet (106 min) hölls klanderfritt inom Z2 (snitteffekt 123 W / NP 124 W, exakt i Z2-intervall 126–169 W). Kadensen på 76 rpm är i det lägsta laget för optimal aerobefficient effektivitet; driv upp mot 85-90 rpm för att skona lederna. \n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nKritiskt läge! Body Battery är nere på 18 och sömnen var endast 5.6 h (68 p). Trots att passet i sig var lågintensivt (load 45.3) dränerar det systemet när återhämtningskapaciteten är så här komprometterad. ACWR ligger lågt på 0.42, men CNS är pressat.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nAbsolut vila från hård träning resten av dagen. Prioritera omedelbar sänggång, vätska med elektrolyter och kolhydratfyllning enligt plan för att rädda morgondagen. Inga undantag!"
   },
-  "updated_at": "2026-12-10T22:21:22.985717+01:00"
+  "updated_at": "2026-12-10T22:24:50.942654+01:00"
 }
