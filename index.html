@@ -78,6 +78,12 @@
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(30, 41, 59, 0.95));
       border: 1px solid rgba(56, 189, 248, 0.35);
     }
+    .adjustment-banner {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 12px; padding: 12px 14px; margin-bottom: 14px;
+      font-size: 0.85rem; color: #fef3c7;
+    }
 
     .day-row {
       background: #0f172a; border: 1px solid var(--card-border);
@@ -146,8 +152,14 @@
       padding: 7px 11px; border-radius: 10px; font-size: 0.8rem; cursor: pointer;
     }
 
+    .feedback-log-item {
+      background: #0f172a; border-left: 3px solid var(--accent);
+      padding: 8px 10px; border-radius: 8px; margin-bottom: 8px; font-size: 0.82rem;
+    }
+    .feedback-reply { color: var(--success); font-size: 0.78rem; margin-top: 3px; }
+
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    textarea, input {
+    textarea, input, select {
       width: 100%; background: #0f172a; border: 1px solid var(--card-border);
       color: var(--text); border-radius: 10px; padding: 10px 12px; font-size: 0.9rem;
       margin-bottom: 8px; outline: none;
@@ -204,6 +216,12 @@
         </div>
       </div>
 
+      <!-- ÄNDRINGSLOGG FRÅN REGELMOTORN (VISAS ENDAST NÄR NÅGOT JUSTERATS) -->
+      <div id="adjustment-banner" class="adjustment-banner" style="display:none;">
+        <div style="font-weight:700; margin-bottom:4px;">🛡️ Automatisk planjustering</div>
+        <div id="adjustment-list"></div>
+      </div>
+
       <div id="health-banner" class="health-bar">
         <div>
           <div id="health-label" style="font-size:0.88rem; font-weight:700;">🟢 Frisk & Körklar</div>
@@ -220,7 +238,14 @@
           <button class="health-btn" id="hbtn-orange" onclick="setHealthStatus('ORANGE')">🟠 Skadekänning</button>
           <button class="health-btn" id="hbtn-red" onclick="setHealthStatus('RED')">🔴 Sjuk</button>
         </div>
-        <input type="text" id="health-note-input" placeholder="Valfri notering (t.ex. stel vad, ont i halsen)..." />
+        <select id="health-body-part">
+          <option value="">Välj kroppsdel vid känning (valfritt)...</option>
+          <option value="vad/baksida">Vad / Baksida lår</option>
+          <option value="knä/höft">Knä / Höftböjare</option>
+          <option value="fot/hälsena">Fot / Hälsena</option>
+          <option value="axel/nacke">Axel / Nacke</option>
+        </select>
+        <input type="text" id="health-note-input" placeholder="Notering (t.ex. bara lätt snuva, feber, stel i höger vad)..." />
         <div id="health-status-msg" class="status-msg"></div>
       </div>
 
@@ -259,17 +284,19 @@
               <button class="pill" onclick="sendFeedback('RPE 4-5 (Lätt)')">🟢 RPE 4–5</button>
               <button class="pill" onclick="sendFeedback('RPE 6-7 (Medel)')">🟡 RPE 6–7</button>
               <button class="pill" onclick="sendFeedback('RPE 8-9 (Hårt)')">🔴 RPE 8–9</button>
-              <button class="pill" onclick="sendFeedback('Träffade dagens kost och ca 160g protein')">🥩 160g prot OK</button>
+              <button class="pill" onclick="sendFeedback('Träffade dagens kost och proteinmål')">🥩 Kost OK</button>
             </div>
             <textarea id="custom-feedback" rows="2" placeholder="Skriv kommentar till AI-coacherna..."></textarea>
             <button class="primary" onclick="sendCustomFeedback()">Skicka</button>
             <div id="feedback-status" class="status-msg"></div>
+            <div style="margin-top:12px; font-size:0.78rem; color:var(--muted); font-weight:600; margin-bottom:6px;">Din senaste loggade feedback:</div>
+            <div id="feedback-history"></div>
           </div>
         </details>
       </div>
     </section>
 
-    <!-- FLIK 2: VECKOPLAN (STRUKTURERAD KÄLLA) -->
+    <!-- FLIK 2: VECKOPLAN -->
     <section id="tab-plan" class="tab-content">
       <div class="card">
         <div class="card-title">
@@ -295,7 +322,7 @@
       </div>
     </section>
 
-    <!-- FLIK 4: PROFIL, ZONER & KOPPLING -->
+    <!-- FLIK 4: PROFIL, ZONER & BESLUTSREGLER -->
     <section id="tab-settings" class="tab-content">
       <div class="card">
         <div class="card-title"><span>📊 Regelmotorns Zontabell</span></div>
@@ -332,6 +359,30 @@
         <input type="text" id="prof-race" placeholder="2027-08-15" />
         <button class="primary" onclick="saveProfileValues()">Uppdatera profil & räkna om zoner</button>
         <div id="profile-status" class="status-msg"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>🛡️ Beslutsreglernas Tröskelvärden</span></div>
+        <div class="form-grid">
+          <div>
+            <label style="font-size:0.75rem; color:var(--muted);">Sömn 7d-snitt min (h)</label>
+            <input type="number" step="0.1" id="rule-s7" placeholder="6.0" />
+          </div>
+          <div>
+            <label style="font-size:0.75rem; color:var(--muted);">Sömn enskild natt min (h)</label>
+            <input type="number" step="0.1" id="rule-sn" placeholder="5.0" />
+          </div>
+          <div>
+            <label style="font-size:0.75rem; color:var(--muted);">Body Battery morgon min</label>
+            <input type="number" id="rule-bb" placeholder="30" />
+          </div>
+          <div>
+            <label style="font-size:0.75rem; color:var(--muted);">Max belastningskvot (ACWR)</label>
+            <input type="number" step="0.05" id="rule-acwr" placeholder="1.30" />
+          </div>
+        </div>
+        <button class="primary" onclick="saveRuleThresholds()">Spara tröskelvärden</button>
+        <div id="rules-status" class="status-msg"></div>
       </div>
 
       <div class="card">
@@ -401,7 +452,7 @@
         });
         if (!res.ok) throw new Error('Telegram API fel');
         st.style.color = 'var(--success)';
-        st.textContent = 'Skickat! Zoner och plan räknas om vid nästa synk.';
+        st.textContent = 'Skickat! Regelmotorn uppdaterar planen vid nästa synk.';
         return true;
       } catch (err) {
         st.style.color = 'var(--danger)';
@@ -510,9 +561,26 @@
       }
     }
 
+    async function saveRuleThresholds() {
+      const s7 = document.getElementById('rule-s7').value.trim();
+      const sn = document.getElementById('rule-sn').value.trim();
+      const bb = document.getElementById('rule-bb').value.trim();
+      const acwr = document.getElementById('rule-acwr').value.trim();
+
+      let parts = ['[REGLER]'];
+      if (s7) parts.push(`SOMN7=${s7}`);
+      if (sn) parts.push(`SOMNN=${sn}`);
+      if (bb) parts.push(`BB=${bb}`);
+      if (acwr) parts.push(`ACWR=${acwr}`);
+
+      await sendTelegramPayload(parts.join(' '), 'rules-status');
+    }
+
     async function setHealthStatus(level) {
       const note = document.getElementById('health-note-input').value.trim();
-      const payload = `[HÄLSA:${level}] ${note}`.trim();
+      const part = document.getElementById('health-body-part').value;
+      const partTag = (level === 'ORANGE' && part) ? `DEL=${part}` : '';
+      const payload = `[HÄLSA:${level}] ${partTag} ${note}`.replace(/\s+/g, ' ').trim();
       const ok = await sendTelegramPayload(payload, 'health-status-msg');
       if (ok) {
         const labels = {
@@ -522,7 +590,7 @@
           RED: '🔴 Sjuk / Infektion'
         };
         document.getElementById('health-label').textContent = labels[level];
-        document.getElementById('health-note').textContent = note || 'Uppdaterat nu';
+        document.getElementById('health-note').textContent = `${part ? part + ' – ' : ''}${note || 'Uppdaterat nu'}`;
         document.getElementById('health-note-input').value = '';
       }
     }
@@ -577,10 +645,19 @@
           renderZoneTable(t.ftp_watt || 225, t.lt_pace || '4:36 min/km', t.lt_hr || 172, t.ftp_date);
         }
 
+        if (data.decision_rules_config) {
+          const r = data.decision_rules_config;
+          document.getElementById('rule-s7').value = r.sleep_7d_min_h ?? 6.0;
+          document.getElementById('rule-sn').value = r.sleep_last_night_min_h ?? 5.0;
+          document.getElementById('rule-bb').value = r.body_battery_min ?? 30;
+          document.getElementById('rule-acwr').value = r.acwr_max ?? 1.30;
+        }
+
         if (data.health_status) {
           const hs = data.health_status;
           document.getElementById('health-label').textContent = hs.label || '🟢 Frisk & Körklar';
-          document.getElementById('health-note').textContent = hs.note ? `${hs.note}` : `Uppdaterad ${hs.updated_at || ''}`;
+          const partPrefix = hs.body_part ? `[${hs.body_part}] ` : '';
+          document.getElementById('health-note').textContent = hs.note ? `${partPrefix}${hs.note}` : `${partPrefix}Uppdaterad ${hs.updated_at || ''}`;
           const banner = document.getElementById('health-banner');
           const colors = { green: 'var(--success)', yellow: 'var(--warn)', orange: 'var(--orange)', red: 'var(--danger)' };
           banner.style.borderLeftColor = colors[hs.level] || 'var(--success)';
@@ -598,10 +675,31 @@
           document.getElementById('ov-meal-short').textContent = ov.next_meal_short || '';
           document.getElementById('ov-meal-detail').textContent = ov.full_day_nutrition || '';
           document.getElementById('ov-insight').textContent = ov.wise_insight || '';
+
+          if (ov.rule_adjustments && ov.rule_adjustments.length > 0) {
+            document.getElementById('adjustment-banner').style.display = 'block';
+            document.getElementById('adjustment-list').innerHTML =
+              ov.rule_adjustments.map(a => `<div>• ${a}</div>`).join('');
+          } else {
+            document.getElementById('adjustment-banner').style.display = 'none';
+          }
         }
 
         if (data.structured_weekly_plan) {
           renderStructuredWeeklyPlan(data.structured_weekly_plan);
+        }
+
+        const fbList = document.getElementById('feedback-history');
+        if (data.athlete_feedback && data.athlete_feedback.length > 0) {
+          fbList.innerHTML = data.athlete_feedback.slice().reverse().map(item => `
+            <div class="feedback-log-item">
+              <div style="font-size:0.72rem; color:var(--muted);">${item.tidpunkt}</div>
+              <div>${item.kommentar}</div>
+              <div class="feedback-reply">↳ ${item.svar || 'Mottaget och sparat i din profil.'}</div>
+            </div>
+          `).join('');
+        } else {
+          fbList.innerHTML = '<div style="color:var(--muted); font-size:0.8rem;">Ingen loggad feedback ännu.</div>';
         }
 
         if (data.latest_post_workout) {
