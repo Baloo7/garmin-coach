@@ -104,7 +104,6 @@ def calculate_zone_tables(profile):
     lt_speed = 1000.0 / lt_sec  # m/s vid tröskel
 
     def pace_range(pct_low, pct_high):
-        # Lägre % av fart = långsammare tempo (fler sek/km)
         slow_sec = 1000.0 / (lt_speed * pct_low)
         fast_sec = 1000.0 / (lt_speed * pct_high)
         return f"{format_pace(fast_sec).replace(' min/km', '')}-{format_pace(slow_sec)}"
@@ -357,7 +356,6 @@ def parse_health_status_update(state, text, ts):
 
 def parse_and_store_feedback_entry(state, text, timestamp_str):
     """Använder Gemini för att extrahera strukturerade makros/RPE ur fritextkommentarer."""
-    ai_client = genai.Client(api_key=GEMINI_API_KEY)
     prompt = f"""
     Extrahera eventuell strukturerad tränings- eller kostdata ur denna kommentar från en atlet.
     Kommentar: "{text}"
@@ -372,12 +370,11 @@ def parse_and_store_feedback_entry(state, text, timestamp_str):
     }}
     """
     try:
-        res = ai_client.models.generate_content(
-            model=MODEL_NAME,
-            contents=prompt,
-            config=types.GenerateContentConfig(temperature=0.1),
+        raw = call_gemini_agent(
+            system_prompt="Du extraherar JSON ur tränings- och kostkommentarer.",
+            user_prompt=prompt,
+            temp=0.1,
         )
-        raw = res.text.strip()
         json_match = re.search(r"\{.*\}", raw, re.DOTALL)
         if json_match:
             parsed = json.loads(json_match.group(0))
@@ -872,12 +869,16 @@ def build_training_load_context(activities):
 
 
 def call_gemini_agent(system_prompt, user_prompt, temp=0.3):
-    """Hjälpfunktion för att köra en specialistagent med automatisk retry och reservmodell vid 503/429."""
+    """Hjälpfunktion för att köra en specialistagent med robust retry och aktuella reservmodeller."""
     ai_client = genai.Client(api_key=GEMINI_API_KEY)
-    models_to_try = [MODEL_NAME, "models/gemini-2.5-flash"]
+    models_to_try = [
+        MODEL_NAME,
+        "models/gemini-3.5-flash",
+        "models/gemini-2.5-flash-lite",
+    ]
 
     for model in models_to_try:
-        for attempt in range(3):
+        for attempt in range(4):
             try:
                 response = ai_client.models.generate_content(
                     model=model,
@@ -890,9 +891,12 @@ def call_gemini_agent(system_prompt, user_prompt, temp=0.3):
                 return response.text.strip()
             except Exception as e:
                 err_str = str(e)
+                if "404" in err_str or "NOT_FOUND" in err_str:
+                    print(f"Modell {model} finns ej ({e}), byter reservmodell...")
+                    break
                 if "503" in err_str or "429" in err_str or "UNAVAILABLE" in err_str:
-                    wait_sec = 5 * (attempt + 1)
-                    print(f"Modell {model} överbelastad ({e}). Försöker igen om {wait_sec}s...")
+                    wait_sec = 8 * (attempt + 1)
+                    print(f"Modell {model} överbelastad, försöker igen om {wait_sec}s...")
                     time.sleep(wait_sec)
                 else:
                     raise e
