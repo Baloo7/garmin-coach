@@ -70,7 +70,6 @@ def calculate_zone_tables(profile):
     """
     REGELMOTOR (Uppgift 1):
     Räknar ut exakta cykel- och löpzoner i kod utifrån FTP, tröskelfart och LTHR.
-    AI:n får aldrig hitta på egna watt-, tempo- eller pulssiffror.
     """
     ftp = profile.get("ftp_watt") or 225
     lt_pace_str = profile.get("lt_pace") or "4:36 min/km"
@@ -166,11 +165,175 @@ def calculate_zone_tables(profile):
     }
 
 
-def hydrate_and_validate_weekly_plan(raw_plan, zones, profile, studies):
+def apply_decision_rules(plan, state, biometrics, context_7d):
     """
-    UPPGIFT 2: EN ENDA PLAN SOM KÄLLA + VALIDERING FÖRE VISNING.
-    Tar emot AI:ns strukturerade JSON-val (gren, zon, minuter, syfte) och fyller i
-    alla exakta watt, tempon, pulser och summerade timmar deterministiskt i Python.
+    UPPGIFT 3: DETERMINISTISKA BESLUTSREGLER.
+    Styr veckan automatiskt utifrån hälsostatus, sömn (7d-snitt & natt), HRV-trend,
+    Body Battery och belastningskvot (ATL/CTL). Varje ändring loggas med skäl.
+    """
+    if not plan or not plan.get("dagar"):
+        return plan, []
+
+    rules_cfg = state.get("decision_rules_config") or {
+        "sleep_7d_min_h": 6.0,
+        "sleep_last_night_min_h": 5.0,
+        "body_battery_min": 30,
+        "acwr_max": 1.30,
+    }
+    hs = state.get("health_status") or {"level": "green", "note": "", "body_part": ""}
+    health_level = hs.get("level", "green")
+    health_note = (hs.get("note") or "").lower()
+    body_part = (hs.get("body_part") or "").lower()
+
+    today_idx = now_local().weekday()
+    today_name = DAYS_SV[today_idx]
+    adjustments = []
+
+    sleep_7d = biometrics.get("somn_7d_snitt")
+    sleep_last = biometrics.get("somn_timmar")
+    hrv_unbalanced_2d = biometrics.get("hrv_obalanserad_2d", False)
+    bb_morning = biometrics.get("body_battery_hogst") or biometrics.get("body_battery_nu")
+    acwr = context_7d.get("acwr_kvot", 1.0)
+
+    # 1. SJUK / FÖRKYLD (Går före alla andra regler)
+    if health_level == "red":
+        severe_keywords = ["feber", "bröst", "lung", "muskelvärk", "ont i halsen", "halsont", "infektion"]
+        is_severe = any(k in health_note for k in severe_keywords) or not health_note
+        for d in plan["dagar"]:
+            if d["gren"] != "vila":
+                old_desc = f"{d['dag']}s {d['titel']} ({d['zon']})"
+                if is_severe:
+                    d["gren"] = "vila"
+                    d["zon"] = "Z1"
+                    d["minuter"] = 0
+                    d["titel"] = "Total träningsvila (Sjukdom)"
+                    d["syfte"] = "Återhämtning och immunförsvar"
+                    d["detaljer"] = "Ingen träning vid feber eller symtom i hals/bröst. Återgå först när du markerat Frisk."
+                    adjustments.append(f"{old_desc} ströks helt: Sjuk/förkyld vald i appen.")
+                else:
+                    # Lindrig snuva -> max lätt Z1-Z2
+                    if d["zon"] in ["Z3", "Z4", "Z5"] or d["minuter"] > 45:
+                        d["zon"] = "Z1"
+                        d["minuter"] = min(d["minuter"], 40)
+                        d["titel"] = f"Lätt rörlighet / {d['gren']} Z1"
+                        d["detaljer"] = "Endast lätt Z1–Z2 vid lindrig snuva tills du väljer Frisk igen."
+                        adjustments.append(f"{old_desc} blev {d['minuter']} min Z1: lindrig förkylning vald i appen.")
+        return plan, adjustments
+
+    # 2. SKADEKÄNNING MED KROPPSDEL (Pausar grenen som belastar kroppsdelen)
+    if health_level == "orange":
+        part_text = f"{body_part} {health_note}".strip()
+        pause_run = any(k in part_text for k in ["vad", "baksida", "lår", "hälsena", "fot", "knä", "höft", "ben", ""])
+        pause_bike = any(k in part_text for k in ["knä", "höft", "rygg", "handled", "nacke"])
+        pause_swim = any(k in part_text for k in ["axel", "skuldra", "handled", "nacke"])
+
+        for d in plan["dagar"]:
+            if d["gren"] == "lopning" and pause_run:
+                old_desc = f"{d['dag']}s {d['titel']}"
+                d["gren"] = "sim"
+                d["zon"] = "Z2"
+                d["minuter"] = min(d["minuter"], 45)
+                d["titel"] = "Alternativ simning + prehab"
+                d["syfte"] = "Avlasta underkropp & behålla aerob bas"
+                d["detaljer"] = f"Löpning pausad p.g.a. känning ({part_text or 'underkropp'}). Kör lugn simning + lätt prehab."
+                adjustments.append(f"{old_desc} byttes mot 45 min simning Z2: skadekänning ({part_text or 'ben/vad'}).")
+            elif d["gren"] == "styrka" and pause_run:
+                old_desc = f"{d['dag']}s {d['titel']}"
+                d["zon"] = "Z1"
+                d["minuter"] = 35
+                d["titel"] = "Överkropp, bål & lätt prehab"
+                d["detaljer"] = "Tung benstyrka pausad p.g.a. skadekänning. Fokus på bål, överkropp och skonsam rörlighet."
+                adjustments.append(f"{old_desc} ändrades till överkropp/prehab: skadekänning ({part_text or 'ben/vad'}).")
+            elif d["gren"] == "cykel" and pause_bike and any(k in part_text for k in ["knä", "handled"]):
+                old_desc = f"{d['dag']}s {d['titel']}"
+                d["gren"] = "sim"
+                d["zon"] = "Z2"
+                d["minuter"] = 45
+                d["titel"] = "Alternativ simning Z2"
+                adjustments.append(f"{old_desc} byttes mot simning: skadekänning ({part_text}).")
+            elif d["gren"] == "sim" and pause_swim:
+                old_desc = f"{d['dag']}s {d['titel']}"
+                d["gren"] = "cykel"
+                d["zon"] = "Z2"
+                d["minuter"] = 50
+                d["titel"] = "Alternativ cykel Z2"
+                adjustments.append(f"{old_desc} byttes mot cykel Z2: skadekänning ({part_text}).")
+
+    # 3. SLITEN / HÖG MENTAL STRESS (Gul status i appen)
+    if health_level == "yellow":
+        for d in plan["dagar"]:
+            if d["zon"] in ["Z4", "Z5"] and d["gren"] in ["cykel", "lopning", "sim"]:
+                old_desc = f"{d['dag']}s {d['titel']} ({d['zon']})"
+                d["zon"] = "Z2"
+                d["minuter"] = min(d["minuter"], 60)
+                d["titel"] = f"Lugn {d['gren']} Z2 (Återhämtning)"
+                d["detaljer"] = "Intensitet sänkt till Z2 efter vald status Sliten / Hög stress."
+                adjustments.append(f"{old_desc} blev {d['minuter']} min Z2: status Sliten/Stress vald i appen.")
+
+    # 4. SÖMN (7-dagarssnitt < 6h eller senaste natten < 5h -> dagens intervaller blir Z2, ingen tung styrka)
+    low_sleep_7d = sleep_7d is not None and sleep_7d < rules_cfg["sleep_7d_min_h"]
+    low_sleep_night = sleep_last is not None and sleep_last < rules_cfg["sleep_last_night_min_h"]
+    if low_sleep_7d or low_sleep_night:
+        reason = f"sömn {sleep_7d} h i 7-dagarssnitt" if low_sleep_7d else f"sömn {sleep_last} h i natt"
+        for d in plan["dagar"]:
+            if d["dag"] == today_name:
+                if d["zon"] in ["Z4", "Z5"] and d["gren"] in ["cykel", "lopning", "sim"]:
+                    old_desc = f"{d['dag']}s {d['titel']} ({d['zon']})"
+                    d["zon"] = "Z2"
+                    d["minuter"] = min(d["minuter"], 60)
+                    d["titel"] = f"Lugn {d['gren']} Z2"
+                    d["detaljer"] = f"Intervallpass nedjusterat till Z2 ({reason})."
+                    adjustments.append(f"{old_desc} blev {d['minuter']} min Z2: {reason}.")
+                elif d["gren"] == "styrka":
+                    old_desc = f"{d['dag']}s {d['titel']}"
+                    d["gren"] = "vila"
+                    d["minuter"] = 0
+                    d["titel"] = "Vila & lätt rörlighet"
+                    adjustments.append(f"{old_desc} ströks: {reason}.")
+
+    # 5. HRV-STATUS ("Obalanserad" eller "Låg" 2 dagar i rad -> inga Z4-Z5 tills Balanserad)
+    if hrv_unbalanced_2d:
+        for d in plan["dagar"]:
+            if d["zon"] in ["Z4", "Z5"] and d["gren"] in ["cykel", "lopning", "sim"]:
+                old_desc = f"{d['dag']}s {d['titel']} ({d['zon']})"
+                d["zon"] = "Z2"
+                d["minuter"] = min(d["minuter"], 60)
+                d["titel"] = f"Aerob {d['gren']} Z2"
+                d["detaljer"] = "Z4–Z5 pausat tills HRV-status är Balanserad igen."
+                adjustments.append(f"{old_desc} blev {d['minuter']} min Z2: HRV obalanserad 2 dagar i rad.")
+
+    # 6. BODY BATTERY (< 30 på morgonen -> kortare pass, max Z2)
+    if bb_morning is not None and bb_morning < rules_cfg["body_battery_min"]:
+        for d in plan["dagar"]:
+            if d["dag"] == today_name and d["gren"] != "vila":
+                old_desc = f"{d['dag']}s {d['titel']} ({d['minuter']} min, {d['zon']})"
+                if d["zon"] in ["Z3", "Z4", "Z5"]:
+                    d["zon"] = "Z2"
+                d["minuter"] = min(d["minuter"], 45)
+                d["titel"] = f"Kort {d['gren']} Z2"
+                d["detaljer"] = f"Kortare pass i max Z2 p.g.a. låg morgon-Body Battery ({bb_morning})."
+                adjustments.append(f"{old_desc} kortades till {d['minuter']} min Z2: Body Battery {bb_morning} på morgonen.")
+
+    # 7. BELASTNING (ATL > 30% över CTL -> nästa hårda pass flyttas/sänks)
+    if acwr > rules_cfg["acwr_max"]:
+        for d in plan["dagar"][today_idx:]:
+            if d["zon"] in ["Z4", "Z5"] and d["gren"] in ["cykel", "lopning", "sim"]:
+                old_desc = f"{d['dag']}s {d['titel']} ({d['zon']})"
+                d["zon"] = "Z2"
+                d["titel"] = f"Kontrollerad {d['gren']} Z2"
+                d["detaljer"] = f"Intensitet sänkt för att balansera akut belastning (ACWR {acwr})."
+                adjustments.append(f"{old_desc} sänktes till Z2: belastningskvot {acwr} (>1,30).")
+                break
+
+    return plan, adjustments
+
+
+def hydrate_and_validate_weekly_plan(raw_plan, zones, profile, studies, state=None, biometrics=None, context_7d=None):
+    """
+    UPPGIFT 2 & 3:
+    1) Fyller i struktur från AI:n.
+    2) Kör beslutsreglerna (apply_decision_rules) om state/biometrics skickas med.
+    3) Fyller i exakta watt, tempon, pulser och summerade timmar deterministiskt i Python.
     """
     if not raw_plan or not isinstance(raw_plan, dict):
         return None
@@ -178,14 +341,8 @@ def hydrate_and_validate_weekly_plan(raw_plan, zones, profile, studies):
     days_input = raw_plan.get("dagar") or []
     by_day = {d.get("dag"): d for d in days_input if d.get("dag")}
 
-    hours_by_sport = {"sim": 0.0, "cykel": 0.0, "lopning": 0.0, "styrka": 0.0}
-    total_minutes = 0
-    low_intensity_minutes = 0
-    hard_days_count = 0
-    prev_day_hard = False
-
-    validated_days = []
-
+    # Bygg bas-dagar först
+    base_days = []
     for day_name in DAYS_SV:
         entry = by_day.get(day_name) or {}
         gren = str(entry.get("gren") or "vila").lower().strip()
@@ -201,13 +358,46 @@ def hydrate_and_validate_weekly_plan(raw_plan, zones, profile, studies):
             minuter = 0
             zon = "Z1"
 
+        meals = entry.get("maltider") or {}
+        base_days.append({
+            "dag": day_name,
+            "gren": gren,
+            "zon": zon,
+            "minuter": minuter,
+            "titel": sanitize_no_placeholders(entry.get("titel") or f"{gren.capitalize()} {minuter} min"),
+            "syfte": sanitize_no_placeholders(entry.get("syfte") or "Aerob uppbyggnad"),
+            "detaljer": sanitize_no_placeholders(entry.get("detaljer") or ""),
+            "maltider": {
+                "frukost": sanitize_no_placeholders(meals.get("frukost") or "Morgonshot + havregrynsgröt med ägg/keso"),
+                "lunch": sanitize_no_placeholders(meals.get("lunch") or "Kyckling eller tonfisk med ris/potatis och grönsaker"),
+                "mellanmal": sanitize_no_placeholders(meals.get("mellanmal") or "Kvarg med bär/banan"),
+                "middag": sanitize_no_placeholders(meals.get("middag") or "Flankstek eller kyckling med potatis + kvällsfrukt"),
+            },
+        })
+
+    temp_plan = {"dagar": base_days}
+    adjustments = []
+    if state is not None and biometrics is not None and context_7d is not None:
+        temp_plan, adjustments = apply_decision_rules(temp_plan, state, biometrics, context_7d)
+
+    hours_by_sport = {"sim": 0.0, "cykel": 0.0, "lopning": 0.0, "styrka": 0.0}
+    total_minutes = 0
+    low_intensity_minutes = 0
+    hard_days_count = 0
+    prev_day_hard = False
+    validated_days = []
+
+    for d in temp_plan["dagar"]:
+        gren = d["gren"]
+        zon = d["zon"]
+        minuter = int(d["minuter"] or 0)
+
         # Spärr: Aldrig två hårda dagar (Z4-Z5) i rad
         is_hard = zon in ["Z4", "Z5"] and gren in ["cykel", "lopning", "sim"]
-        auto_note = ""
         if is_hard and prev_day_hard:
             zon = "Z2"
             is_hard = False
-            auto_note = " (Nedjusterad från hårt pass till Z2 för att undvika två hårda dagar i rad)"
+            adjustments.append(f"{d['dag']}s pass nedjusterades till Z2: regel mot två hårda dagar i rad.")
 
         prev_day_hard = is_hard
         if is_hard:
@@ -220,7 +410,6 @@ def hydrate_and_validate_weekly_plan(raw_plan, zones, profile, studies):
             if gren in hours_by_sport:
                 hours_by_sport[gren] += minuter / 60.0
 
-        # Fyll i exakta mål från zontabellen
         target_label = "Vila & återhämtning"
         hr_label = ""
         if gren == "cykel":
@@ -235,7 +424,6 @@ def hydrate_and_validate_weekly_plan(raw_plan, zones, profile, studies):
         elif gren == "styrka":
             target_label = "Styrka & bål/prehab (ej till utmattning)"
 
-        # Kostmål beräknat från vikt (1.2-2.0 g/kg protein) och dagens belastning
         weight = float(profile.get("weight_kg") or 82.5)
         if minuter >= 90 or is_hard:
             prot_g = round(weight * 1.9)
@@ -247,30 +435,12 @@ def hydrate_and_validate_weekly_plan(raw_plan, zones, profile, studies):
             prot_g = round(weight * 1.5)
             carb_g = round(weight * 3.5)
 
-        meals = entry.get("maltider") or {}
-        validated_days.append({
-            "dag": day_name,
-            "gren": gren,
-            "zon": zon,
-            "minuter": minuter,
-            "titel": sanitize_no_placeholders(entry.get("titel") or f"{gren.capitalize()} {minuter} min"),
-            "syfte": sanitize_no_placeholders(entry.get("syfte") or "Aerob uppbyggnad"),
-            "detaljer": sanitize_no_placeholders((entry.get("detaljer") or "") + auto_note),
-            "target_label": target_label,
-            "hr_label": hr_label,
-            "macros": {
-                "protein_g": prot_g,
-                "kolhydrater_g": carb_g,
-            },
-            "maltider": {
-                "frukost": sanitize_no_placeholders(meals.get("frukost") or "Morgonshot + havregrynsgröt med ägg/keso"),
-                "lunch": sanitize_no_placeholders(meals.get("lunch") or "Kyckling eller tonfisk med ris/potatis och grönsaker"),
-                "mellanmal": sanitize_no_placeholders(meals.get("mellanmal") or "Kvarg med bär/banan"),
-                "middag": sanitize_no_placeholders(meals.get("middag") or "Flankstek eller kyckling med potatis + kvällsfrukt"),
-            },
-        })
+        d["zon"] = zon
+        d["target_label"] = target_label
+        d["hr_label"] = hr_label
+        d["macros"] = {"protein_g": prot_g, "kolhydrater_g": carb_g}
+        validated_days.append(d)
 
-    # Verifierad PubMed-källa (endast om faktiskt hämtad med länk)
     verified_study = None
     if studies and len(studies) > 0 and studies[0].get("pmid") and studies[0].get("lank"):
         s = studies[0]
@@ -286,7 +456,7 @@ def hydrate_and_validate_weekly_plan(raw_plan, zones, profile, studies):
     z1_z2_pct = round((low_intensity_minutes / total_minutes) * 100) if total_minutes > 0 else 100
 
     return {
-        "created_at": now_local().isoformat(),
+        "created_at": raw_plan.get("created_at") or now_local().isoformat(),
         "weeks_left": goal_ctx["veckor_kvar_till_start"],
         "phase": goal_ctx["aktuell_periodiseringsfas"],
         "ftp_watt": zones["baserad_pa_ftp_watt"],
@@ -294,6 +464,7 @@ def hydrate_and_validate_weekly_plan(raw_plan, zones, profile, studies):
         "lt_pace": zones["baserad_pa_troskelfart"],
         "lt_hr": zones["baserad_pa_lthr"],
         "fokus_punkter": [sanitize_no_placeholders(p) for p in (raw_plan.get("fokus_punkter") or [])[:3]],
+        "rule_adjustments": list(dict.fromkeys(adjustments)),
         "summering": {
             "total_timmar": round(total_minutes / 60.0, 1),
             "timmar_per_gren": {k: round(v, 1) for k, v in hours_by_sport.items()},
@@ -317,6 +488,12 @@ def render_weekly_plan_telegram_html(plan):
         f"<i>Baserad på FTP {plan['ftp_watt']} W ({plan['ftp_date']}) & tröskelfart {plan['lt_pace']}</i>",
         f"<i>Total volym: {s['total_timmar']} h (Cykel {s['timmar_per_gren']['cykel']}h, Löp {s['timmar_per_gren']['lopning']}h, Sim {s['timmar_per_gren']['sim']}h, Styrka {s['timmar_per_gren']['styrka']}h)</i>\n",
     ]
+
+    if plan.get("rule_adjustments"):
+        lines.append("<b>🛡️ Automatiska regeljusteringar</b>")
+        for adj in plan["rule_adjustments"]:
+            lines.append(f"• {adj}")
+        lines.append("")
 
     if plan.get("fokus_punkter"):
         lines.append("<b>🎯 Veckans Fokus</b>")
@@ -345,8 +522,8 @@ def render_weekly_plan_telegram_html(plan):
 
 def build_today_from_single_source(state, biometrics):
     """
-    UPPGIFT 2: IDAG LÄSER FRÅN EXAKT SAMMA KÄLLA SOM VECKOPLANEN.
-    Plockar dagens pass och måltider direkt ur `structured_weekly_plan` utan att hitta på något nytt.
+    UPPGIFT 2 & 3: IDAG LÄSER FRÅN EXAKT SAMMA KÄLLA SOM VECKOPLANEN
+    och visar varje regeländring med tydligt skäl.
     """
     now = now_local()
     today_name = DAYS_SV[now.weekday()]
@@ -377,7 +554,7 @@ def build_today_from_single_source(state, biometrics):
     readiness_badge = hs.get("label") or "🟢 Frisk & Körklar"
 
     if day_obj["gren"] == "vila":
-        train_short = "Vilodag – fokus på återhämtning, sömn och rörlighet."
+        train_short = f"{day_obj['titel']} – fokus på återhämtning och sömn."
     else:
         train_short = f"{day_obj['titel']} ({day_obj['minuter']} min) • {day_obj['target_label']}"
 
@@ -389,9 +566,10 @@ def build_today_from_single_source(state, biometrics):
         f"• Middag: {meals.get('middag', '')}"
     )
 
+    adjustments = plan.get("rule_adjustments") or []
     stress_avg = biometrics.get("dagstress_snitt")
-    if hs.get("level") in ["orange", "red", "yellow"]:
-        insight = f"Aktiv status är {hs.get('label')}: {hs.get('note') or 'Följ dagens anpassade belastning och prioritera återhämtning.'}"
+    if adjustments:
+        insight = adjustments[0]
     elif stress_avg and stress_avg > 45:
         insight = "Garmin visar förhöjd dagstress idag – lägg in 15 min skärmfri nedvarvning före passet eller läggdags."
     else:
@@ -402,6 +580,7 @@ def build_today_from_single_source(state, biometrics):
         "updated_time": now.strftime("%H:%M"),
         "meal_slot": hour // 4,
         "readiness_badge": readiness_badge,
+        "rule_adjustments": adjustments,
         "training_short": train_short,
         "training_detail": f"Syfte: {day_obj['syfte']}\n{day_obj['detaljer']}".strip(),
         "next_meal_title": next_meal_title,
@@ -429,7 +608,7 @@ def get_garmin_client():
 
 
 def load_state():
-    """Läser in tillstånd, atletprofil, zontabell, hälsotillstånd och aktuell veckoplan."""
+    """Läser in tillstånd, atletprofil, beslutsregler, zontabell och aktuell veckoplan."""
     today_str = now_local().date().isoformat()
     default_profile = {
         "ftp_watt": 225,
@@ -444,21 +623,30 @@ def load_state():
         "vo2_run": None,
         "vo2_bike": None,
     }
+    default_rules = {
+        "sleep_7d_min_h": 6.0,
+        "sleep_last_night_min_h": 5.0,
+        "body_battery_min": 30,
+        "acwr_max": 1.30,
+    }
     default_state = {
         "processed_ids": [],
         "last_telegram_update_id": 0,
         "athlete_feedback": [],
         "macro_log": [],
         "athlete_profile": default_profile,
+        "decision_rules_config": default_rules,
         "thresholds": None,
         "zone_tables": calculate_zone_tables(default_profile),
         "health_status": {
             "level": "green",
             "label": "🟢 Frisk & Körklar",
             "note": "",
+            "body_part": "",
             "updated_at": now_local().strftime("%Y-%m-%d %H:%M"),
         },
         "last_scheduled_runs": {},
+        "raw_ai_weekly_plan": None,
         "structured_weekly_plan": None,
         "weekly_council_plan": None,
         "daily_overview": None,
@@ -473,6 +661,9 @@ def load_state():
                 merged_prof = default_profile.copy()
                 merged_prof.update(data.get("athlete_profile") or {})
                 default_state["athlete_profile"] = merged_prof
+                merged_rules = default_rules.copy()
+                merged_rules.update(data.get("decision_rules_config") or {})
+                default_state["decision_rules_config"] = merged_rules
                 default_state["zone_tables"] = calculate_zone_tables(merged_prof)
         except Exception as e:
             print(f"Varning: Kunde inte läsa {STATE_FILE}: {e}")
@@ -507,6 +698,7 @@ def save_state(state):
         "updated_at": state["updated_at"],
         "goal_context": get_long_term_goal_context(prof),
         "health_status": state.get("health_status"),
+        "decision_rules_config": state.get("decision_rules_config"),
         "thresholds": state["thresholds"],
         "zone_tables": state["zone_tables"],
         "structured_weekly_plan": state.get("structured_weekly_plan"),
@@ -514,7 +706,7 @@ def save_state(state):
         "latest_readiness": state.get("latest_readiness"),
         "latest_post_workout": state.get("latest_post_workout"),
         "weekly_council_plan": state.get("weekly_council_plan"),
-        "athlete_feedback": state.get("athlete_feedback", [])[-5:],
+        "athlete_feedback": state.get("athlete_feedback", [])[-6:],
         "macro_log": state.get("macro_log", [])[-7:],
     }
     with open(DASHBOARD_FILE, "w", encoding="utf-8") as f:
@@ -522,7 +714,23 @@ def save_state(state):
 
 
 def parse_profile_update(state, text, ts):
-    """Hanterar profiluppdateringar skickade från appen."""
+    """Hanterar profil- och tröskeluppdateringar skickade från appen."""
+    if text.startswith("[REGLER]"):
+        cfg = state.setdefault("decision_rules_config", {})
+        s7 = re.search(r"SOMN7=([\d.]+)", text)
+        sn = re.search(r"SOMNN=([\d.]+)", text)
+        bb = re.search(r"BB=(\d+)", text)
+        ac = re.search(r"ACWR=([\d.]+)", text)
+        if s7:
+            cfg["sleep_7d_min_h"] = float(s7.group(1))
+        if sn:
+            cfg["sleep_last_night_min_h"] = float(sn.group(1))
+        if bb:
+            cfg["body_battery_min"] = int(bb.group(1))
+        if ac:
+            cfg["acwr_max"] = float(ac.group(1))
+        return True
+
     if not text.startswith("[PROFIL]"):
         return False
 
@@ -578,14 +786,21 @@ def parse_health_status_update(state, text, ts):
 
     for tag, (lvl, lbl) in status_map.items():
         if text.startswith(tag):
-            note = text[len(tag):].strip()
+            rest = text[len(tag):].strip()
+            body_part = ""
+            note = rest
+            part_m = re.search(r"DEL=([^\s|]+)", rest)
+            if part_m:
+                body_part = part_m.group(1)
+                note = rest.replace(part_m.group(0), "").strip()
             state["health_status"] = {
                 "level": lvl,
                 "label": lbl,
                 "note": note,
+                "body_part": body_part,
                 "updated_at": ts,
             }
-            print(f"Uppdaterade aktivt hälsotillstånd till: {lbl} ({note})")
+            print(f"Uppdaterade aktivt hälsotillstånd till: {lbl} ({body_part} {note})")
             return True
 
     lower_txt = text.lower()
@@ -594,6 +809,7 @@ def parse_health_status_update(state, text, ts):
             "level": "green",
             "label": "🟢 Frisk & Körklar",
             "note": text,
+            "body_part": "",
             "updated_at": ts,
         }
         return True
@@ -602,14 +818,17 @@ def parse_health_status_update(state, text, ts):
             "level": "red",
             "label": "🔴 Sjuk / Infektion",
             "note": text,
+            "body_part": "",
             "updated_at": ts,
         }
         return True
-    if any(w in lower_txt for w in ["skadekänning", "smärta i", "ont i vaden", "ont i baksida", "ont i höft"]):
+    if any(w in lower_txt for w in ["skadekänning", "smärta i", "ont i vaden", "ont i baksida", "ont i höft", "känning vad"]):
+        part = "vad/baksida" if ("vad" in lower_txt or "baksida" in lower_txt) else "underkropp"
         state["health_status"] = {
             "level": "orange",
             "label": "🟠 Skadekänning / Rehabfokus",
             "note": text,
+            "body_part": part,
             "updated_at": ts,
         }
         return True
@@ -688,8 +907,9 @@ def fetch_telegram_feedback(state):
 
                 if chat_id == str(TELEGRAM_CHAT_ID) and data_val:
                     ts = now_local().strftime("%Y-%m-%d %H:%M")
-                    parse_health_status_update(state, data_val, ts)
-                    new_entries.append({"tidpunkt": ts, "kommentar": f"[Snabbval] {data_val}"})
+                    is_h = parse_health_status_update(state, data_val, ts)
+                    reply = "Regelmotorn uppdaterade planen direkt." if is_h else "Mottaget på passet, vägs in vid nästa planering."
+                    new_entries.append({"tidpunkt": ts, "kommentar": f"[Snabbval] {data_val}", "svar": reply})
 
             elif "message" in upd:
                 msg = upd["message"]
@@ -702,14 +922,17 @@ def fetch_telegram_feedback(state):
 
                     if parse_profile_update(state, text, ts):
                         profile_changed = True
+                        new_entries.append({"tidpunkt": ts, "kommentar": text, "svar": "Profil/regler uppdaterade och zoner omräknade."})
                         continue
 
                     is_health = parse_health_status_update(state, text, ts)
                     structured = None if is_health else parse_and_store_feedback_entry(state, text, ts)
+                    reply = "Regelmotorn anpassade veckan direkt efter din status." if is_health else "Mottaget och sparat i din profil – vägs in av coacherna."
                     new_entries.append({
                         "tidpunkt": ts,
                         "kommentar": text,
                         "strukturerad_data": structured,
+                        "svar": reply,
                     })
 
         if max_update_id > state.get("last_telegram_update_id", 0):
@@ -978,28 +1201,52 @@ def fetch_detailed_activity(client, summary_act):
 
 
 def fetch_daily_biometrics(client, state):
-    """Hämtar dagens sömn, HRV, vilopuls, Body Battery, dagstress, FTP, laktattröskel och VO2max."""
-    today_str = now_local().date().isoformat()
+    """Hämtar 7-dagars sömnsnitt, 2-dagars HRV-trend, Body Battery, dagstress, FTP, tröskel och VO2max."""
+    today = now_local().date()
+    today_str = today.isoformat()
     prof = state.setdefault("athlete_profile", {})
     biometrics = {"datum": today_str}
 
-    try:
-        sleep_data = client.get_sleep_data(today_str)
-        sleep_dto = sleep_data.get("dailySleepDTO", {})
-        biometrics["somn_timmar"] = round(sleep_dto.get("sleepTimeSeconds", 0) / 3600, 1)
-        biometrics["somn_poang"] = sleep_dto.get("sleepScores", {}).get("overall", {}).get("value")
-        biometrics["vilopuls"] = sleep_dto.get("restingHeartRate")
-    except Exception:
-        pass
+    # Hämta senaste 7 nätternas sömn för 7-dagarssnitt (Uppgift 3)
+    sleep_hours_list = []
+    for offset in range(7):
+        d_str = (today - timedelta(days=offset)).isoformat()
+        try:
+            s_data = client.get_sleep_data(d_str)
+            s_sec = (s_data.get("dailySleepDTO") or {}).get("sleepTimeSeconds") or 0
+            if s_sec > 0:
+                h_val = round(s_sec / 3600, 1)
+                sleep_hours_list.append(h_val)
+                if offset == 0:
+                    biometrics["somn_timmar"] = h_val
+                    biometrics["somn_poang"] = (s_data.get("dailySleepDTO") or {}).get("sleepScores", {}).get("overall", {}).get("value")
+                    biometrics["vilopuls"] = (s_data.get("dailySleepDTO") or {}).get("restingHeartRate")
+        except Exception:
+            continue
 
-    try:
-        hrv_data = client.get_hrv_data(today_str)
-        hrv_sum = hrv_data.get("hrvSummary", {})
-        biometrics["hrv_natt_snitt"] = hrv_sum.get("lastNightAvg")
-        biometrics["hrv_baslinje"] = hrv_sum.get("baseline", {})
-        biometrics["hrv_status"] = hrv_sum.get("status")
-    except Exception:
-        pass
+    if sleep_hours_list:
+        biometrics["somn_7d_snitt"] = round(sum(sleep_hours_list) / len(sleep_hours_list), 1)
+
+    # Kontrollera HRV-status idag och igår (2 dagar i rad -> Uppgift 3)
+    hrv_statuses = []
+    for offset in range(2):
+        d_str = (today - timedelta(days=offset)).isoformat()
+        try:
+            hrv_data = client.get_hrv_data(d_str)
+            hrv_sum = hrv_data.get("hrvSummary", {})
+            st = str(hrv_sum.get("status") or "").upper()
+            if st:
+                hrv_statuses.append(st)
+            if offset == 0:
+                biometrics["hrv_natt_snitt"] = hrv_sum.get("lastNightAvg")
+                biometrics["hrv_baslinje"] = hrv_sum.get("baseline", {})
+                biometrics["hrv_status"] = hrv_sum.get("status")
+        except Exception:
+            continue
+
+    biometrics["hrv_obalanserad_2d"] = (
+        len(hrv_statuses) >= 2 and all(s in ["UNBALANCED", "LOW", "POOR"] for s in hrv_statuses[:2])
+    )
 
     try:
         stats = client.get_user_summary(today_str)
@@ -1168,9 +1415,8 @@ def call_gemini_agent(system_prompt, user_prompt, temp=0.3):
 
 def run_expert_council(biometrics, context_7d, studies, state):
     """
-    UPPGIFT 2: EN ENDA STRUKTURERAD JSON-PLAN SOM KÄLLA.
-    AI:n returnerar enbart gren, zon (Z1-Z5), minuter, syfte och måltider.
-    All matematik (watt, tempo, puls, makros och timsummering) fylls i av koden.
+    UPPGIFT 2 & 3: EN ENDA STRUKTURERAD JSON-PLAN SOM KÄLLA.
+    AI:n väljer struktur och syfte, medan koden kör alla beslutsregler och fyller i exakta siffror.
     """
     print("Startar Expertrådets veckomöte (Strukturerad JSON-planering)...")
     prof = state.get("athlete_profile") or {}
@@ -1188,7 +1434,7 @@ def run_expert_council(biometrics, context_7d, studies, state):
 
     system_prompt = """
     Du är Ordförande i atletens AI-prestationsråd (AI-Triathloncoach, AI-Fysioterapeut, AI-Nutritionist, AI-Forskare).
-    Skapa veckans plan som ENDAST giltig JSON i exakt detta format (inga markdown-block ```json):
+    Skapa veckans grundplan som ENDAST giltig JSON i exakt detta format (inga markdown-block ```json):
     {
       "fokus_punkter": ["Kort punkt 1", "Kort punkt 2", "Kort punkt 3"],
       "forskningsinsikt": "1 konkret mening baserad på bifogad PubMed-studie (utan att hitta på eget PMID)",
@@ -1215,13 +1461,8 @@ def run_expert_council(biometrics, context_7d, studies, state):
     1. `dagar` MÅSTE innehålla exakt 7 objekt: "Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag".
     2. Tillåtna värden för `gren`: "cykel", "lopning", "sim", "styrka", "vila".
     3. Tillåtna värden för `zon`: "Z1", "Z2", "Z3", "Z4", "Z5".
-    4. Skriv ALDRIG egna watt-, tempo- eller pulssiffror i `titel`, `syfte` eller `detaljer` – koden fyller i exakta zonsiffror automatiskt!
-    5. Veckostruktur (när hälsostatus är grön):
-       - 2–3 simpass (45–60 min).
-       - Max 2 hårda pass (Z4 eller Z5) per vecka i basfasen, och ALDRIG två hårda dagar i rad.
-       - Minst 1 långpass cykel (90–150 min i Z2) och 1 långpass löpning (75–110 min i Z2).
-       - Total volym ca 10–12 timmar/vecka inkl. 2–3 styrkepass (45–50 min) där tung benstyrka inte ligger dagen före hård löpning.
-    6. Anpassa omedelbart om `aktivt_halsotillstand` är gult (inga Z4–Z5), orange (pausa belastande gren) eller rött (vila/Z1).
+    4. Skriv ALDRIG egna watt-, tempo- eller pulssiffror i `titel`, `syfte` eller `detaljer` – regelmotorn fyller i allt automatiskt!
+    5. Veckostruktur: 2–3 simpass (45–60 min), max 2 hårda pass (Z4/Z5) per vecka, aldrig 2 hårda dagar i rad, 1 långpass cykel (90–150 min Z2), 1 långpass löpning (75–110 min Z2), total volym ca 10–12 h inkl. styrka.
     """
 
     raw = call_gemini_agent(system_prompt, f"Skapa veckans JSON-plan utifrån detta underlag:\n{base_data}", temp=0.25)
@@ -1230,22 +1471,18 @@ def run_expert_council(biometrics, context_7d, studies, state):
         raise ValueError("Kunde inte tolka JSON från Expertrådet.")
 
     parsed_plan = json.loads(json_match.group(0))
-    validated_plan = hydrate_and_validate_weekly_plan(parsed_plan, zones, prof, studies)
+    parsed_plan["created_at"] = now_local().isoformat()
+    state["raw_ai_weekly_plan"] = parsed_plan
+
+    validated_plan = hydrate_and_validate_weekly_plan(
+        parsed_plan, zones, prof, studies, state=state, biometrics=biometrics, context_7d=context_7d
+    )
     state["structured_weekly_plan"] = validated_plan
 
     summary_html = render_weekly_plan_telegram_html(validated_plan)
     state["weekly_council_plan"] = {
         "created_at": validated_plan["created_at"],
         "summary_html": summary_html,
-        "raw_training_physio": "\n".join(
-            f"{d['dag']}: {d['titel']} ({d['minuter']} min) – {d['target_label']}\n  {d['detaljer']}"
-            for d in validated_plan["dagar"]
-        ),
-        "raw_nutrition_sleep": "\n".join(
-            f"{d['dag']} ({d['macros']['kolhydrater_g']}g kolh / {d['macros']['protein_g']}g prot): "
-            f"Frukost: {d['maltider']['frukost']} | Lunch: {d['maltider']['lunch']} | Middag: {d['maltider']['middag']}"
-            for d in validated_plan["dagar"]
-        ),
     }
     return summary_html
 
@@ -1253,11 +1490,12 @@ def run_expert_council(biometrics, context_7d, studies, state):
 def generate_daily_action_brief(slot_name, biometrics, context_7d, state):
     """Skapar korta Telegram-puffar direkt från `daily_overview` (en enda källa)."""
     overview = state.get("daily_overview") or build_today_from_single_source(state, biometrics) or {}
-    weekday_sv = DAYS_SV[now_local().weekday()]
+    adjustments = overview.get("rule_adjustments") or []
+    adj_line = f"\n<i>Ändring: {adjustments[0]}</i>" if adjustments else ""
 
     if slot_name == "morning":
         msg = (
-            f"<b>{overview.get('readiness_badge', '🟢 Redo')}</b>\n\n"
+            f"<b>{overview.get('readiness_badge', '🟢 Redo')}</b>{adj_line}\n\n"
             f"<b>🎯 Dagens träning:</b> {overview.get('training_short', '')}\n"
             f"<b>🍽️ Frukost & bränsle:</b> {overview.get('next_meal_short', '')}\n"
             f"<b>💡 Dagens kloka insikt:</b> {overview.get('wise_insight', '')}"
@@ -1275,7 +1513,6 @@ def generate_daily_action_brief(slot_name, biometrics, context_7d, state):
             f"<i>Inför dagens pass: {overview.get('training_short', '')}</i>"
         )
 
-    # after_work (kl 16:00)
     stress_avg = biometrics.get("dagstress_snitt")
     if stress_avg and stress_avg > 45:
         stress_tip = "Garmin visar hög dagstress idag – ta 15 min skärmfri andningsnedvarvning innan ombyte, eller kör kvällspasset lugnt i Z2."
@@ -1348,7 +1585,7 @@ def send_telegram_message(html_text, with_rpe_buttons=False):
                 ],
                 [
                     {"text": "✅ Kroppen känns 100%", "callback_data": "[HÄLSA:GREEN] Kroppen känns 100%"},
-                    {"text": "⚠️ Känning vad/baksida", "callback_data": "[HÄLSA:ORANGE] Känning i vad/baksida lår"},
+                    {"text": "⚠️ Känning vad/baksida", "callback_data": "[HÄLSA:ORANGE] DEL=vad/baksida Känning i vad/baksida lår"},
                 ],
             ]
         }
@@ -1390,8 +1627,9 @@ def main():
     print(f"[{now.strftime('%Y-%m-%d %H:%M')}] Startar Garmin OS...")
     state = load_state()
 
-    prev_health_level = (state.get("health_status") or {}).get("level")
+    prev_health = json.dumps(state.get("health_status"), sort_keys=True)
     prev_zones = json.dumps(state.get("zone_tables"), sort_keys=True)
+    prev_adjustments = json.dumps((state.get("structured_weekly_plan") or {}).get("rule_adjustments") or [])
 
     state_changed, profile_changed = fetch_telegram_feedback(state)
 
@@ -1404,35 +1642,36 @@ def main():
     prof = state.get("athlete_profile") or {}
     state["zone_tables"] = calculate_zone_tables(prof)
     zones_changed = json.dumps(state["zone_tables"], sort_keys=True) != prev_zones
-    if zones_changed:
-        state_changed = True
+    health_shifted = json.dumps(state.get("health_status"), sort_keys=True) != prev_health
 
-    new_health_level = (state.get("health_status") or {}).get("level")
-    health_shifted = prev_health_level != new_health_level
-
-    # 1. Ny veckoplan varje söndag kl 19:00, vid saknad strukturerad plan eller vid ändrat hälsotillstånd
+    # 1. Generera ny grundplan från AI varje söndag kl 19:00 eller om grundplan saknas
     if (
         should_run_scheduled_slot(state, "sunday_council", target_hour=19, weekday_filter=6)
-        or not state.get("structured_weekly_plan")
-        or health_shifted
+        or not state.get("raw_ai_weekly_plan")
     ):
         council_html = run_expert_council(biometrics, context_7d, studies, state)
-        prefix = "🔄 <b>Uppdaterad plan efter ändrad status</b>\n\n" if health_shifted else ""
-        send_telegram_message(prefix + council_html)
+        send_telegram_message(council_html)
         state_changed = True
-    elif zones_changed or profile_changed:
-        # Om enbart FTP/tröskel ändrats mitt i veckan: räkna om alla zoner och watt på befintlig plan direkt i kod!
+    else:
+        # 2. Kör alltid beslutsreglerna och zonfyllningen deterministiskt på aktuell grundplan!
         recalculated = hydrate_and_validate_weekly_plan(
-            state["structured_weekly_plan"], state["zone_tables"], prof, studies
+            state["raw_ai_weekly_plan"], state["zone_tables"], prof, studies,
+            state=state, biometrics=biometrics, context_7d=context_7d
         )
         if recalculated:
             state["structured_weekly_plan"] = recalculated
             summary_html = render_weekly_plan_telegram_html(recalculated)
-            state["weekly_council_plan"]["summary_html"] = summary_html
-            send_telegram_message("⚡ <b>Zoner och watt omräknade efter ny profil</b>\n\n" + summary_html)
+            state["weekly_council_plan"] = {
+                "created_at": recalculated["created_at"],
+                "summary_html": summary_html,
+            }
+            new_adj = json.dumps(recalculated.get("rule_adjustments") or [])
+            if health_shifted or zones_changed or profile_changed or new_adj != prev_adjustments:
+                prefix = "🛡️ <b>Regelmotorn har uppdaterat veckans plan</b>\n\n"
+                send_telegram_message(prefix + summary_html)
             state_changed = True
 
-    # 2. Bygg alltid Idag-vyn direkt från den enda strukturerade källan
+    # 3. Bygg alltid Idag-vyn direkt från den enda strukturerade källan
     build_today_from_single_source(state, biometrics)
     state_changed = True
 
