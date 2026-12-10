@@ -594,6 +594,17 @@
         "macros": {
           "protein_g": 140,
           "kolhydrater_g": 429
+        },
+        "garmin_workout": {
+          "sport": "SIM",
+          "workoutName": "IM-Coach: Simteknik och aerob bas",
+          "steps": [
+            {
+              "step": "Huvudpass",
+              "duration_min": 50,
+              "target": "Z2: Teknik & aerob uthållighet (ca 2100 m)"
+            }
+          ]
         }
       },
       {
@@ -615,6 +626,27 @@
         "macros": {
           "protein_g": 157,
           "kolhydrater_g": 594
+        },
+        "garmin_workout": {
+          "sport": "CYCLING",
+          "workoutName": "IM-Coach: Uthållighetspass på trainer",
+          "steps": [
+            {
+              "step": "Uppvärmning",
+              "duration_min": 15,
+              "target": "Z1 (<125 W)"
+            },
+            {
+              "step": "Huvudblock (Z2)",
+              "duration_min": 65,
+              "target": "126-169 W (56-75% FTP)"
+            },
+            {
+              "step": "Nedvarvning",
+              "duration_min": 10,
+              "target": "Z1 (<125 W)"
+            }
+          ]
         }
       },
       {
@@ -636,6 +668,27 @@
         "macros": {
           "protein_g": 140,
           "kolhydrater_g": 429
+        },
+        "garmin_workout": {
+          "sport": "RUNNING",
+          "workoutName": "IM-Coach: Distanslöpning",
+          "steps": [
+            {
+              "step": "Uppvärmning",
+              "duration_min": 15,
+              "target": "Z1 (>5:55 min/km)"
+            },
+            {
+              "step": "Huvudblock (Z2)",
+              "duration_min": 50,
+              "target": "5:15-5:55 min/km (137-150 bpm)"
+            },
+            {
+              "step": "Nedvarvning",
+              "duration_min": 10,
+              "target": "Z1 (>5:55 min/km)"
+            }
+          ]
         }
       },
       {
@@ -657,6 +710,17 @@
         "macros": {
           "protein_g": 140,
           "kolhydrater_g": 429
+        },
+        "garmin_workout": {
+          "sport": "STYRKA",
+          "workoutName": "IM-Coach: Styrketräning för hela kroppen",
+          "steps": [
+            {
+              "step": "Huvudpass",
+              "duration_min": 60,
+              "target": "Styrka & bål/prehab (ej till utmattning)"
+            }
+          ]
         }
       },
       {
@@ -678,6 +742,17 @@
         "macros": {
           "protein_g": 140,
           "kolhydrater_g": 429
+        },
+        "garmin_workout": {
+          "sport": "SIM",
+          "workoutName": "IM-Coach: Simning med fokus på uthållighet",
+          "steps": [
+            {
+              "step": "Huvudpass",
+              "duration_min": 45,
+              "target": "Z2: Teknik & aerob uthållighet (ca 1890 m)"
+            }
+          ]
         }
       },
       {
@@ -699,6 +774,27 @@
         "macros": {
           "protein_g": 157,
           "kolhydrater_g": 594
+        },
+        "garmin_workout": {
+          "sport": "CYCLING",
+          "workoutName": "IM-Coach: Långpass cykel",
+          "steps": [
+            {
+              "step": "Uppvärmning",
+              "duration_min": 15,
+              "target": "Z1 (<125 W)"
+            },
+            {
+              "step": "Huvudblock (Z2)",
+              "duration_min": 95,
+              "target": "126-169 W (56-75% FTP)"
+            },
+            {
+              "step": "Nedvarvning",
+              "duration_min": 10,
+              "target": "Z1 (<125 W)"
+            }
+          ]
         }
       },
       {
@@ -720,8 +816,14 @@
         "macros": {
           "protein_g": 124,
           "kolhydrater_g": 289
-        }
+        },
+        "garmin_workout": null
       }
+    ],
+    "inkopslista": [
+      "Protein: Kycklingfilé, flankstek, tonfisk, ägg, keso, kvarg, vassleprotein",
+      "Kolhydrater: Havregryn, basmatiris, potatis, pasta, bananer, honung",
+      "Frukt & Grönt: Kiwi, apelsiner, bär, ingefära, citron, gurkmeja, grönsaker"
     ],
     "forskningsinsikt": {
       "pmid": "42828502",
@@ -730,24 +832,37 @@
       "lank": "https://pubmed.ncbi.nlm.nih.gov/42828502/",
       "insikt": "Tillskott av kikärtsproteinhydrolysat kan sänka markörer för muskelnedbrytning och inflammation som laktatdehydrogenas efter intensiv träning."
     },
-    "ai_disclaimer": "Tränings- och kostupplägget är genererat av AI-coacher utifrån dina tröskelvärden och utgör inte medicinsk rådgivning."
+    "ai_disclaimer": "AI-coacher (AI-Triathloncoach, AI-Fysioterapeut, AI-Nutritionist): Upplägget bygger på dina tröskelvärden och utgör inte medicinsk rådgivning."
   },
   "weekly_council_plan": {
     "created_at": "2026-12-10T22:21:22.598068+01:00",
-    "summary_html": "<b>🏛️ Expertrådets Veckoplan (35 veckor kvar till IM)</b>\n<i>Baserad på FTP 225 W (2026-12-10) & tröskelfart 4:37 min/km</i>\n<i>Total volym: 7.3 h (Cykel 3.5h, Löp 1.2h, Sim 1.6h, Styrka 1.0h)</i>\n\n<b>🎯 Veckans Fokus</b>\n• Bygga aerob bas med fokus på lågintensiv uthållighet\n• Optimizera återhämtning efter träningspass med växtbaserat protein\n• Bibehålla styrka och rörlighet kompletterande till uthålligheten\n\n<b>📅 Träningsschema (Mån–Sön)</b>\n• <b>Måndag:</b> Simteknik och aerob bas (50 min) – Z2: Teknik & aerob uthållighet (ca 2100 m) <i>[429g kolh / 140g prot]</i>\n• <b>Tisdag:</b> Uthållighetspass på trainer (90 min) – Z2 (Uthållighet): 126-169 W <i>[594g kolh / 157g prot]</i>\n• <b>Onsdag:</b> Distanslöpning (75 min) – Z2 (Uthållighet): 5:15-5:55 min/km <i>[429g kolh / 140g prot]</i>\n• <b>Torsdag:</b> Styrketräning för hela kroppen (60 min) – Styrka & bål/prehab (ej till utmattning) <i>[429g kolh / 140g prot]</i>\n• <b>Fredag:</b> Simning med fokus på uthållighet (45 min) – Z2: Teknik & aerob uthållighet (ca 1890 m) <i>[429g kolh / 140g prot]</i>\n• <b>Lördag:</b> Långpass cykel (120 min) – Z2 (Uthållighet): 126-169 W <i>[594g kolh / 157g prot]</i>\n• <b>Söndag:</b> Vila & återhämtning (289g kolh / 124g prot)\n\n<b>🔬 Veckans Forskningsinsikt</b>\nTillskott av kikärtsproteinhydrolysat kan sänka markörer för muskelnedbrytning och inflammation som laktatdehydrogenas efter intensiv träning. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/42828502/\">PubMed 42828502</a>)"
+    "summary_html": "<b>🏛️ AI-Expertrådets Veckoplan (35 veckor kvar till IM)</b>\n<i>Baserad på FTP 225 W (2026-12-10) & tröskelfart 4:37 min/km</i>\n<i>Total volym: 7.3 h (Cykel 3.5h, Löp 1.2h, Sim 1.6h, Styrka 1.0h)</i>\n\n<b>🎯 Veckans Fokus</b>\n• Bygga aerob bas med fokus på lågintensiv uthållighet\n• Optimizera återhämtning efter träningspass med växtbaserat protein\n• Bibehålla styrka och rörlighet kompletterande till uthålligheten\n\n<b>📅 Träningsschema (Mån–Sön)</b>\n• <b>Måndag:</b> Simteknik och aerob bas (50 min) – Z2: Teknik & aerob uthållighet (ca 2100 m) <i>[429g kolh / 140g prot]</i>\n• <b>Tisdag:</b> Uthållighetspass på trainer (90 min) – Z2 (Uthållighet): 126-169 W <i>[594g kolh / 157g prot]</i>\n• <b>Onsdag:</b> Distanslöpning (75 min) – Z2 (Uthållighet): 5:15-5:55 min/km <i>[429g kolh / 140g prot]</i>\n• <b>Torsdag:</b> Styrketräning för hela kroppen (60 min) – Styrka & bål/prehab (ej till utmattning) <i>[429g kolh / 140g prot]</i>\n• <b>Fredag:</b> Simning med fokus på uthållighet (45 min) – Z2: Teknik & aerob uthållighet (ca 1890 m) <i>[429g kolh / 140g prot]</i>\n• <b>Lördag:</b> Långpass cykel (120 min) – Z2 (Uthållighet): 126-169 W <i>[594g kolh / 157g prot]</i>\n• <b>Söndag:</b> Vila & återhämtning (289g kolh / 124g prot)\n\n<b>🔬 Veckans Forskningsinsikt</b>\nTillskott av kikärtsproteinhydrolysat kan sänka markörer för muskelnedbrytning och inflammation som laktatdehydrogenas efter intensiv träning. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/42828502/\">PubMed 42828502</a>)"
   },
   "daily_overview": {
     "date": "2026-12-10",
-    "updated_time": "22:43",
+    "updated_time": "22:50",
     "meal_slot": 5,
+    "context_mode": "evening",
+    "mode_label": "🌙 Kvällsläge – Förberedelse inför morgondagen",
     "readiness_badge": "🟢 Frisk & Körklar",
     "rule_adjustments": [],
-    "training_short": "Styrketräning för hela kroppen (60 min) • Styrka & bål/prehab (ej till utmattning)",
+    "training_short": "Imorgon (Fredag): Simning med fokus på uthållighet (45 min) • Rekommenderad sängtid: 22:15",
     "training_detail": "Syfte: Skadeförebyggande och funktionell styrka\nFokus på knäböj, rumänska marklyft, chins och bålstabilitet.",
+    "garmin_workout": {
+      "sport": "STYRKA",
+      "workoutName": "IM-Coach: Styrketräning för hela kroppen",
+      "steps": [
+        {
+          "step": "Huvudpass",
+          "duration_min": 60,
+          "target": "Styrka & bål/prehab (ej till utmattning)"
+        }
+      ]
+    },
     "next_meal_title": "Nästa måltid: Middag & Kvällsmål",
     "next_meal_short": "Laxfile med matiné och ugnsrostade rotfrukter (Dagsmål: 429g kolh / 140g prot)",
     "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Omelett med svamp och spenat\n• Lunch: Kycklingsallad med quinoa och olivolja\n• Mellanmål: Proteinbar och en frukt\n• Middag: Laxfile med matiné och ugnsrostade rotfrukter",
-    "wise_insight": "Dagens pass (Skadeförebyggande och funktionell styrka) bygger direkt mot ditt delmål i fasen Grundträning (Base)."
+    "wise_insight": "Lägg fram träningskläder och blanda morgondagens sportdryck ikväll så blir morgonstarten friktionsfri."
   },
   "latest_readiness": null,
   "latest_post_workout": {
@@ -756,5 +871,5 @@
     "time": "2026-12-10 19:47:40",
     "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nZwift-passet (106 min) hölls klanderfritt inom Z2 (snitteffekt 123 W / NP 124 W, exakt i Z2-intervall 126–169 W). Kadensen på 76 rpm är i det lägsta laget för optimal aerobefficient effektivitet; driv upp mot 85-90 rpm för att skona lederna. \n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nKritiskt läge! Body Battery är nere på 18 och sömnen var endast 5.6 h (68 p). Trots att passet i sig var lågintensivt (load 45.3) dränerar det systemet när återhämtningskapaciteten är så här komprometterad. ACWR ligger lågt på 0.42, men CNS är pressat.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nAbsolut vila från hård träning resten av dagen. Prioritera omedelbar sänggång, vätska med elektrolyter och kolhydratfyllning enligt plan för att rädda morgondagen. Inga undantag!"
   },
-  "updated_at": "2026-12-10T22:43:08.359147+01:00"
+  "updated_at": "2026-12-10T22:50:01.537863+01:00"
 }
