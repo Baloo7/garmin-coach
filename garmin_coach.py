@@ -168,8 +168,7 @@ def calculate_zone_tables(profile):
 def build_phase_roadmap(profile, zones):
     """
     UPPGIFT 0 & 5: FASPLAN BAKLÄNGES FRÅN LOPPDATUM + LOPPFART & NUTRITION.
-    Räknar fram Bas, Bygg, Topp, Nedtrappning (sista 2-3 v), 6-veckors delmål,
-    samt tävlingswatt (65-75% FTP) och kolhydratintag per timme.
+    Bygger på jämn, autoreglerad volym utan stela 3:1-viloveckor.
     """
     race_str = profile.get("race_date") or "2027-08-15"
     try:
@@ -183,7 +182,6 @@ def build_phase_roadmap(profile, zones):
     ftp = float(zones.get("baserad_pa_ftp_watt") or 225)
     lt_sec = parse_pace_to_sec(zones.get("baserad_pa_troskelfart") or "4:36") or 276
 
-    # Baklängesperiodisering
     taper_start = (race_date - timedelta(weeks=3)).date().isoformat()
     peak_start = (race_date - timedelta(weeks=11)).date().isoformat()
     build_start = (race_date - timedelta(weeks=23)).date().isoformat()
@@ -197,15 +195,13 @@ def build_phase_roadmap(profile, zones):
     else:
         current_phase = "Grundträning (Base)"
 
-    # Nästa 6-veckors avstämning
     weeks_into_block = (52 - (weeks_left % 52)) % 6
     weeks_to_checkpoint = 6 - weeks_into_block if weeks_into_block > 0 else 6
     next_checkpoint_date = (today + timedelta(weeks=weeks_to_checkpoint)).date().isoformat()
 
-    # Tävlingsfart & nutrition (65-75% FTP; 65-69% om cykeln beräknas nära 6h)
     race_bike_low = round(ftp * 0.65)
     race_bike_high = round(ftp * 0.70)
-    race_run_sec = round(lt_sec * 1.28)  # ca 78% av tröskelfart för Ironman-maraton
+    race_run_sec = round(lt_sec * 1.28)
 
     return {
         "race_date": race_str,
@@ -213,7 +209,7 @@ def build_phase_roadmap(profile, zones):
         "weeks_left": weeks_left,
         "current_phase": current_phase,
         "faser_baklanges": [
-            {"namn": "1. Grundträning (Bas)", "period": f"Nu → {build_start}", "fokus": "Aerob bas (80% Z1–Z2), styrka & simteknik"},
+            {"namn": "1. Grundträning (Bas)", "period": f"Nu → {build_start}", "fokus": "Jämn aerob bas (11–13,5 h/v, ~80% Z1–Z2), styrka & simteknik"},
             {"namn": "2. Uppbyggnad (Bygg)", "period": f"{build_start} → {peak_start}", "fokus": "Tröskelkapacitet & längre distanspass"},
             {"namn": "3. Tävlingsförberedande (Topp)", "period": f"{peak_start} → {taper_start}", "fokus": "Tävlingsfart, brick-pass & magträning (g/h)"},
             {"namn": "4. Nedtrappning (Taper)", "period": f"{taper_start} → {race_str}", "fokus": "Sänkt volym (-40–50%), bibehållen spets & full återhämtning"},
@@ -235,10 +231,7 @@ def build_phase_roadmap(profile, zones):
 
 
 def build_garmin_structured_workout(day_obj, zones):
-    """
-    UPPGIFT 5: STRUKTURERAT PASS REDO FÖR GARMIN-KLOCKAN.
-    Skapar stegvis uppvärmning, huvudblock och nedvarvning med exakta watt-/tempomål.
-    """
+    """UPPGIFT 5: STRUKTURERAT PASS REDO FÖR GARMIN-KLOCKAN."""
     gren = day_obj.get("gren")
     zon = day_obj.get("zon", "Z2")
     minuter = int(day_obj.get("minuter") or 0)
@@ -283,9 +276,7 @@ def build_garmin_structured_workout(day_obj, zones):
 
 
 def calculate_pmc_metrics(activities, workout_logs=None):
-    """
-    UPPGIFT 4: BELASTNINGSKURVA (Fitness CTL, Trötthet ATL & Form TSB).
-    """
+    """UPPGIFT 4: BELASTNINGSKURVA (Fitness CTL, Trötthet ATL & Form TSB)."""
     today = now_local().date()
     start_day = today - timedelta(days=83)
     daily_load = {(start_day + timedelta(days=i)).isoformat(): 0.0 for i in range(84)}
@@ -396,7 +387,7 @@ def match_planned_vs_actual(detailed_act, state):
 
 
 def apply_decision_rules(plan, state, biometrics, context_7d):
-    """UPPGIFT 3: DETERMINISTISKA BESLUTSREGLER."""
+    """UPPGIFT 3: DETERMINISTISKA BESLUTSREGLER (Autoreglering vid behov)."""
     if not plan or not plan.get("dagar"):
         return plan, []
 
@@ -741,9 +732,7 @@ def render_weekly_plan_telegram_html(plan):
 
 
 def build_today_from_single_source(state, biometrics):
-    """
-    UPPGIFT 6: KONTEXTMEDVETEN STARTSIDA (Före pass / Efter pass / Kväll).
-    """
+    """UPPGIFT 6: KONTEXTMEDVETEN STARTSIDA (Före pass / Efter pass / Kväll)."""
     now = now_local()
     today_str = now.date().isoformat()
     today_idx = now.weekday()
@@ -759,7 +748,6 @@ def build_today_from_single_source(state, biometrics):
     if not day_obj:
         return None
 
-    # Avgör läge: efter pass (om ett pass loggats idag), kväll (>=20:00), eller före pass
     latest_w = state.get("latest_post_workout") or {}
     workout_done_today = str(latest_w.get("time") or "").startswith(today_str)
 
@@ -1242,7 +1230,7 @@ def fetch_telegram_feedback(state):
 
 
 def get_long_term_goal_context(profile=None):
-    """Beräknar veckor kvar till Ironman, fas och atletens kapacitetsbaslinje."""
+    """Beräknar veckor kvar till Ironman, fas och atletens verkliga kapacitetsbaslinje."""
     prof = profile or {}
     race_str = prof.get("race_date") or "2027-08-15"
     try:
@@ -1255,7 +1243,7 @@ def get_long_term_goal_context(profile=None):
     weeks_left = max(0, days_left // 7)
 
     if weeks_left > 23:
-        phase = "Grundträning (Base): Fokus på aerob bas, mitokondriell täthet, styrka och teknik/kadens."
+        phase = "Grundträning (Base): Jämn aerob bas, mitokondriell täthet, styrka och teknik/kadens."
     elif weeks_left > 11:
         phase = "Uppbyggnad (Build): Fokus på tröskelkapacitet, grenspesifik styrka och brick-pass."
     elif weeks_left > 3:
@@ -1282,10 +1270,11 @@ def get_long_term_goal_context(profile=None):
                 "styrka_och_ovrigt": "4–5 gympass/vecka (knäböj, rumänska marklyft, chins, bålstabilitet) samt fotboll.",
             },
             "onskad_veckovolym_och_passlangder": {
-                "total_veckovolym": "Ca 10–12 timmar/vecka totalt (inkl. styrka), 2–3 simpass, max 2 hårda pass/vecka, aldrig 2 hårda dagar i rad.",
-                "langpass_cykel": "90–180 minuter.",
-                "langpass_lopning": "75–120 minuter.",
-                "distans_och_intervallpass": "45–75 minuter.",
+                "periodiseringsprincip": "Jämn, autoreglerad veckovolym (ej 3:1-viloveckor – regelmotorn sänker belastningen enbart när biometri/hälsa indikerar behov).",
+                "total_veckovolym": "11–13,5 timmar/vecka totalt (varav 9–11 h sim/cykel/löp + 2–3 styrkepass à 45 min), 2–3 simpass, max 2 hårda pass/vecka, aldrig 2 hårda dagar i rad.",
+                "langpass_cykel": "120–180 minuter.",
+                "langpass_lopning": "90–120 minuter.",
+                "distans_och_intervallpass": "50–75 minuter.",
                 "simpass": "45–60 minuter.",
             },
         },
@@ -1705,7 +1694,7 @@ def call_gemini_agent(system_prompt, user_prompt, temp=0.3):
 
 
 def run_expert_council(biometrics, context_7d, studies, state):
-    """Skapar veckans strukturerade grundplan + inköpslista i JSON och validerar mot regelmotorn."""
+    """Skapar veckans strukturerade grundplan med jämn, autoreglerad volym (11–13,5 h/v)."""
     print("Startar AI-Expertrådets veckomöte (Strukturerad JSON-planering)...")
     prof = state.get("athlete_profile") or {}
     zones = state.get("zone_tables") or calculate_zone_tables(prof)
@@ -1714,6 +1703,7 @@ def run_expert_council(biometrics, context_7d, studies, state):
     base_data = json.dumps({
         "mal_och_kapacitetsprofil": goal_ctx,
         "aktivt_halsotillstand": state.get("health_status"),
+        "kronisk_och_akut_belastning_pmc": (state.get("pmc_metrics") or {}).get("current"),
         "biometri": biometrics,
         "belastning_7d": context_7d,
         "utovarfeedback": state.get("athlete_feedback", [])[-6:],
@@ -1751,7 +1741,12 @@ def run_expert_council(biometrics, context_7d, studies, state):
     2. Tillåtna värden för `gren`: "cykel", "lopning", "sim", "styrka", "vila".
     3. Tillåtna värden för `zon`: "Z1", "Z2", "Z3", "Z4", "Z5".
     4. Skriv ALDRIG egna watt-, tempo- eller pulssiffror i `titel`, `syfte` eller `detaljer` – regelmotorn fyller i allt automatiskt!
-    5. Veckostruktur: 2–3 simpass (45–60 min), max 2 hårda pass (Z4/Z5) per vecka, aldrig 2 hårda dagar i rad, 1 långpass cykel (90–150 min Z2), 1 långpass löpning (75–110 min Z2), total volym ca 10–12 h inkl. styrka.
+    5. Veckostruktur & Volym (Jämn, autoreglerad belastning – INGEN 3:1-vilovecka):
+       - Sikta på totalt 11–13,5 timmar/vecka (660–810 minuter totalt) när hälsostatus är grön: 9–11 timmar ren konditionsträning (sim/cykel/löp) + 2–3 styrkepass (à 45 min).
+       - 2–3 simpass (45–60 min).
+       - Max 2 hårda pass (Z4 eller Z5) per vecka, och ALDRIG två hårda dagar i rad.
+       - 1 långpass cykel (120–180 min i Z2) och 1 långpass löpning (90–120 min i Z2).
+       - Lägg inte tung benstyrka dagen före hård löpning.
     """
 
     raw = call_gemini_agent(system_prompt, f"Skapa veckans JSON-plan utifrån detta underlag:\n{base_data}", temp=0.25)
