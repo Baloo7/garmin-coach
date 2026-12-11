@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T22:59:36.757577+01:00",
+  "updated_at": "2026-12-11T05:11:56.581997+01:00",
   "goal_context": {
     "huvudmal": "Fulldistans Ironman (2027-08-15) – måltid under 12:00:00",
     "riktvarden_sub_12": {
@@ -56,7 +56,7 @@
       }
     ],
     "delmal_6v": {
-      "nasta_testdatum": "2026-12-17",
+      "nasta_testdatum": "2026-12-18",
       "veckor_till_test": 1,
       "mal_ftp": "233 W (nuvarande 225 W)",
       "mal_troskelfart": "4:33 min/km (nuvarande 4:37 min/km)",
@@ -87,7 +87,7 @@
     "ftp_date": "2026-12-10",
     "lt_pace": "4:37 min/km",
     "lt_hr": 169,
-    "lt_date": "2026-12-10",
+    "lt_date": "2026-12-11",
     "weight_kg": 82.5,
     "race_date": "2027-08-15",
     "vo2_run": 53.9,
@@ -97,7 +97,7 @@
     "baserad_pa_ftp_watt": 225,
     "ftp_datum": "2026-12-10",
     "baserad_pa_troskelfart": "4:37 min/km",
-    "troskelfart_datum": "2026-12-10",
+    "troskelfart_datum": "2026-12-11",
     "baserad_pa_lthr": 169,
     "cykel": {
       "Z1": {
@@ -171,20 +171,13 @@
   },
   "pmc_metrics": {
     "current": {
-      "date": "2026-12-10",
-      "load": 49.9,
-      "ctl": 39.7,
-      "atl": 34.9,
-      "tsb": 4.8
+      "date": "2026-12-11",
+      "load": 0.0,
+      "ctl": 38.7,
+      "atl": 29.9,
+      "tsb": 8.8
     },
     "series_42d": [
-      {
-        "date": "2026-10-30",
-        "load": 0.0,
-        "ctl": 28.4,
-        "atl": 15.6,
-        "tsb": 12.9
-      },
       {
         "date": "2026-10-31",
         "load": 27.1,
@@ -471,6 +464,13 @@
         "ctl": 39.7,
         "atl": 34.9,
         "tsb": 4.8
+      },
+      {
+        "date": "2026-12-11",
+        "load": 0.0,
+        "ctl": 38.7,
+        "atl": 29.9,
+        "tsb": 8.8
       }
     ]
   },
@@ -877,40 +877,30 @@
     "ai_disclaimer": "AI-coacher (AI-Triathloncoach, AI-Fysioterapeut, AI-Nutritionist): Upplägget bygger på dina tröskelvärden och utgör inte medicinsk rådgivning."
   },
   "daily_overview": {
-    "date": "2026-12-10",
-    "updated_time": "22:59",
-    "meal_slot": 5,
-    "context_mode": "evening",
-    "mode_label": "🌙 Kvällsläge – Förberedelse inför morgondagen",
+    "date": "2026-12-11",
+    "updated_time": "05:11",
+    "meal_slot": 1,
+    "context_mode": "pre_workout",
+    "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🟢 Frisk & Körklar",
     "rule_adjustments": [],
-    "training_short": "Imorgon (Fredag): Uthållighetssimning i bassäng (50 min) • Rekommenderad sängtid: 22:15",
-    "training_detail": "Syfte: Utveckla löpekonomi och syreupptagningsförmåga\nLöpning i pratsamt tempo på jämnt underlag med avslappnad kroppshållning.",
+    "training_short": "Uthållighetssimning i bassäng (50 min) • Z2: Teknik & aerob uthållighet (ca 2100 m)",
+    "training_detail": "Syfte: Distansuthållighet och bilateralt andningsmönster\nSerier med korta vilodagar och fokus på hög höjd på armbågen i isättning.",
     "garmin_workout": {
-      "sport": "RUNNING",
-      "workoutName": "IM-Coach: Aerob distanslöpning",
+      "sport": "SIM",
+      "workoutName": "IM-Coach: Uthållighetssimning i bassäng",
       "steps": [
         {
-          "step": "Uppvärmning",
-          "duration_min": 12,
-          "target": "Z1 (>5:55 min/km)"
-        },
-        {
-          "step": "Huvudblock (Z2)",
-          "duration_min": 39,
-          "target": "5:15-5:55 min/km (137-150 bpm)"
-        },
-        {
-          "step": "Nedvarvning",
-          "duration_min": 9,
-          "target": "Z1 (>5:55 min/km)"
+          "step": "Huvudpass",
+          "duration_min": 50,
+          "target": "Z2: Teknik & aerob uthållighet (ca 2100 m)"
         }
       ]
     },
-    "next_meal_title": "Nästa måltid: Middag & Kvällsmål",
-    "next_meal_short": "Kycklinggryta med ris och paprika (Dagsmål: 429g kolh / 140g prot)",
-    "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Smoothie med banan, spenat, vassleprotein och havremjölk\n• Lunch: Linssoppa med grovt bröd och makrill\n• Mellanmål: Keso med ananas\n• Middag: Kycklinggryta med ris och paprika",
-    "wise_insight": "Lägg fram träningskläder och blanda morgondagens sportdryck ikväll så blir morgonstarten friktionsfri."
+    "next_meal_title": "Nästa måltid: Frukost",
+    "next_meal_short": "Äggröra på 2 ägg med kalkonpålägg och tomat (Dagsmål: 429g kolh / 140g prot)",
+    "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Äggröra på 2 ägg med kalkonpålägg och tomat\n• Lunch: Biff stroganoff med ris\n• Mellanmål: Äpple och en proteinbar\n• Middag: Ugnsbakad lax med quinoa och avokadosallad",
+    "wise_insight": "Dagens pass (Distansuthållighet och bilateralt andningsmönster) bygger direkt mot ditt nästa 6-veckors delmål."
   },
   "latest_readiness": null,
   "latest_post_workout": {
