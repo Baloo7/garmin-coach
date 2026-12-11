@@ -4,7 +4,8 @@
     "25271592637",
     "25333981727",
     "25352529206",
-    "25356554722"
+    "25356554722",
+    "25363521287"
   ],
   "last_telegram_update_id": 0,
   "athlete_feedback": [],
@@ -123,6 +124,29 @@
         "actual_hr": "115 bpm"
       },
       "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nOnsdagens plan föreskrev funktionell styrka och bål (45 min i Z1). Du bytte dock ut passet mot ett virtuellt cykelpass på 106,7 min med en snitteffekt på 123 W (NP 124 W) och en snittpuls på 115 bpm. Effektivt höll du dig strikt inom cykelns Z1 (<125 W), men volymen överskred planerad tid med över 130%. Kadensen låg på stabila 76 rpm, vilket är godkänt för Z1-tröska, men att dubbla passets tidsrymd dränerar det anaeroba systemets buffertar i onödan inför kommande nyckelpass.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nDin ACWR-kvot ligger på låga 0,42, men nattens biometri signalerar akut slitage: sömnen är bristfällig (5,6 timmar, 68 poäng), HRV har kraschat till 51 ms (under <i>balanced low</i> på 65) och ditt Body Battery är nere på kritiska 16 efter en topp på 67. Det utökade cykelpasset har tömt kroppens reserver trots låg intensitet. Skaderisken är förhöjd på grund av kumulativ central trötthet och bristande återhämtning.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nIngen mer träning resten av dagen! Prioritera omedelbar fyllning av glykogendepåerna med snabba kolhydrater och adekvat protein. Sov tidigt och sikta på minst 8–9 timmars djupsömn för att få upp HRV mot baslinjen. Ställ in dig på strikt vila eller mycket lätt återhämtning tills din autonoma balans (HRV) återvänder till normalläge."
+    },
+    {
+      "activity_id": "25363521287",
+      "name": "Tidaholm Gång",
+      "sport": "walking",
+      "time": "2026-12-11 15:20:51",
+      "duration_min": 52.0,
+      "garmin_load": 13.6,
+      "rpe": null,
+      "srpe_load": null,
+      "comparison": {
+        "matched_day": "Onsdag",
+        "planned_title": "Funktionell styrka och bål",
+        "planned_zone": "Z1",
+        "planned_min": 45,
+        "planned_target": "Styrka & bål/prehab (ej till utmattning)",
+        "planned_hr": "-",
+        "actual_min": 52.0,
+        "actual_power": "-",
+        "actual_pace": "-",
+        "actual_hr": "103 bpm"
+      },
+      "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nOnsdagens pass (Tidaholm Gång) avvek från schemats planerade styrka, men genomfördes klanderfritt som aktiv återhämtning. Durationen på 52 minuter (plan 45) och snittpulsen på 103 bpm (Z1) matchar perfekt målet för lågintensivt flöde utan belastning. Kadensen låg på stabila ~107 spm med en steglängd på ~90 cm. Aerobisk entydighet visar negativ pulsdrift (-17.8 %), vilket bekräftar att systemet var i viloläge och att hjärtat arbetade extremt effektivt utan trötthetsinducerad drift.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR-kvoten ligger lågt på 0.46, vilket indikerar en period med kontrollerad och låg belastning. HRV är stabilt inom den balanserade zonen (72 ms) och nattlig sömn (7.1 h, 85 poäng) stöder god återhämtning. Body Battery (nu 41, max 89) visar dock att gårdagens långa Zwift-pass (106 min) och daglig stress har kostat på. Ingen neuromuskulär skaderisk föreligger.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nResten av dagen kräver full fokus på fyllning av glykogendepåerna inför morgondagens aeroba distanslöpning. Inta en proteinrik måltid med kolhydrater enligt dagsplanen (429g kolhydrater / 140g protein). Prioritera tidig sänggång för att lyfta Body Battery över 70 till imorgon."
     }
   ],
   "macro_log": [],
@@ -235,179 +259,179 @@
   "pmc_metrics": {
     "current": {
       "date": "2026-12-11",
-      "load": 0.0,
-      "ctl": 38.7,
-      "atl": 29.9,
-      "tsb": 8.8
+      "load": 13.6,
+      "ctl": 39.0,
+      "atl": 31.8,
+      "tsb": 7.2
     },
     "series_42d": [
       {
         "date": "2026-10-31",
         "load": 27.1,
-        "ctl": 28.4,
+        "ctl": 28.3,
         "atl": 17.2,
-        "tsb": 11.2
+        "tsb": 11.1
       },
       {
         "date": "2026-11-01",
         "load": 193.9,
-        "ctl": 32.3,
+        "ctl": 32.2,
         "atl": 42.5,
-        "tsb": -10.1
+        "tsb": -10.2
       },
       {
         "date": "2026-11-02",
         "load": 0.0,
-        "ctl": 31.6,
+        "ctl": 31.5,
         "atl": 36.4,
-        "tsb": -4.8
+        "tsb": -4.9
       },
       {
         "date": "2026-11-03",
         "load": 0.0,
-        "ctl": 30.8,
+        "ctl": 30.7,
         "atl": 31.2,
-        "tsb": -0.4
+        "tsb": -0.5
       },
       {
         "date": "2026-11-04",
         "load": 155.4,
-        "ctl": 33.8,
+        "ctl": 33.7,
         "atl": 48.9,
         "tsb": -15.2
       },
       {
         "date": "2026-11-05",
         "load": 0.0,
-        "ctl": 33.0,
+        "ctl": 32.9,
         "atl": 41.9,
-        "tsb": -9.0
+        "tsb": -9.1
       },
       {
         "date": "2026-11-06",
         "load": 0.0,
-        "ctl": 32.2,
+        "ctl": 32.1,
         "atl": 36.0,
         "tsb": -3.8
       },
       {
         "date": "2026-11-07",
         "load": 78.6,
-        "ctl": 33.3,
+        "ctl": 33.2,
         "atl": 42.0,
-        "tsb": -8.7
+        "tsb": -8.8
       },
       {
         "date": "2026-11-08",
         "load": 96.0,
-        "ctl": 34.8,
+        "ctl": 34.7,
         "atl": 49.7,
         "tsb": -15.0
       },
       {
         "date": "2026-11-09",
         "load": 8.5,
-        "ctl": 34.2,
+        "ctl": 34.1,
         "atl": 43.9,
-        "tsb": -9.7
+        "tsb": -9.8
       },
       {
         "date": "2026-11-10",
         "load": 93.0,
-        "ctl": 35.6,
+        "ctl": 35.5,
         "atl": 50.9,
-        "tsb": -15.3
+        "tsb": -15.4
       },
       {
         "date": "2026-11-11",
         "load": 161.3,
-        "ctl": 38.6,
+        "ctl": 38.5,
         "atl": 66.7,
-        "tsb": -28.1
+        "tsb": -28.2
       },
       {
         "date": "2026-11-12",
         "load": 53.5,
-        "ctl": 38.9,
+        "ctl": 38.8,
         "atl": 64.8,
         "tsb": -25.9
       },
       {
         "date": "2026-11-13",
         "load": 0.0,
-        "ctl": 38.0,
+        "ctl": 37.9,
         "atl": 55.5,
-        "tsb": -17.5
+        "tsb": -17.6
       },
       {
         "date": "2026-11-14",
         "load": 48.8,
         "ctl": 38.2,
         "atl": 54.6,
-        "tsb": -16.3
+        "tsb": -16.4
       },
       {
         "date": "2026-11-15",
         "load": 147.0,
         "ctl": 40.8,
         "atl": 67.8,
-        "tsb": -26.9
+        "tsb": -27.0
       },
       {
         "date": "2026-11-16",
         "load": 0.0,
-        "ctl": 39.9,
+        "ctl": 39.8,
         "atl": 58.1,
-        "tsb": -18.2
+        "tsb": -18.3
       },
       {
         "date": "2026-11-17",
         "load": 0.0,
-        "ctl": 38.9,
+        "ctl": 38.8,
         "atl": 49.8,
         "tsb": -10.9
       },
       {
         "date": "2026-11-18",
         "load": 0.0,
-        "ctl": 38.0,
+        "ctl": 37.9,
         "atl": 42.7,
-        "tsb": -4.7
+        "tsb": -4.8
       },
       {
         "date": "2026-11-19",
         "load": 0.0,
-        "ctl": 37.1,
+        "ctl": 37.0,
         "atl": 36.6,
-        "tsb": 0.5
+        "tsb": 0.4
       },
       {
         "date": "2026-11-20",
         "load": 0.0,
-        "ctl": 36.2,
+        "ctl": 36.1,
         "atl": 31.4,
         "tsb": 4.8
       },
       {
         "date": "2026-11-21",
         "load": 89.1,
-        "ctl": 37.5,
+        "ctl": 37.4,
         "atl": 39.6,
-        "tsb": -2.1
+        "tsb": -2.2
       },
       {
         "date": "2026-11-22",
         "load": 206.9,
-        "ctl": 41.5,
+        "ctl": 41.4,
         "atl": 63.5,
-        "tsb": -22.0
+        "tsb": -22.1
       },
       {
         "date": "2026-11-23",
         "load": 0.0,
-        "ctl": 40.5,
+        "ctl": 40.4,
         "atl": 54.4,
-        "tsb": -13.9
+        "tsb": -14.0
       },
       {
         "date": "2026-11-24",
@@ -419,7 +443,7 @@
       {
         "date": "2026-11-25",
         "load": 117.8,
-        "ctl": 41.9,
+        "ctl": 41.8,
         "atl": 59.2,
         "tsb": -17.4
       },
@@ -428,19 +452,19 @@
         "load": 31.2,
         "ctl": 41.6,
         "atl": 55.2,
-        "tsb": -13.6
+        "tsb": -13.7
       },
       {
         "date": "2026-11-27",
         "load": 0.0,
         "ctl": 40.6,
         "atl": 47.3,
-        "tsb": -6.7
+        "tsb": -6.8
       },
       {
         "date": "2026-11-28",
         "load": 6.1,
-        "ctl": 39.8,
+        "ctl": 39.7,
         "atl": 41.5,
         "tsb": -1.7
       },
@@ -468,9 +492,9 @@
       {
         "date": "2026-12-02",
         "load": 104.7,
-        "ctl": 44.0,
+        "ctl": 43.9,
         "atl": 60.3,
-        "tsb": -16.3
+        "tsb": -16.4
       },
       {
         "date": "2026-12-03",
@@ -503,14 +527,14 @@
       {
         "date": "2026-12-07",
         "load": 0.0,
-        "ctl": 39.0,
+        "ctl": 38.9,
         "atl": 27.9,
         "tsb": 11.1
       },
       {
         "date": "2026-12-08",
         "load": 96.9,
-        "ctl": 40.4,
+        "ctl": 40.3,
         "atl": 37.8,
         "tsb": 2.6
       },
@@ -524,16 +548,16 @@
       {
         "date": "2026-12-10",
         "load": 49.9,
-        "ctl": 39.7,
+        "ctl": 39.6,
         "atl": 34.9,
         "tsb": 4.8
       },
       {
         "date": "2026-12-11",
-        "load": 0.0,
-        "ctl": 38.7,
-        "atl": 29.9,
-        "tsb": 8.8
+        "load": 13.6,
+        "ctl": 39.0,
+        "atl": 31.8,
+        "tsb": 7.2
       }
     ]
   },
@@ -957,13 +981,13 @@
   },
   "daily_overview": {
     "date": "2026-12-11",
-    "updated_time": "05:11",
-    "meal_slot": 1,
-    "context_mode": "pre_workout",
-    "mode_label": "⚡ Före pass – Dagens uppladdning",
+    "updated_time": "22:15",
+    "meal_slot": 5,
+    "context_mode": "evening",
+    "mode_label": "🌙 Kvällsläge – Förberedelse inför morgondagen",
     "readiness_badge": "🟢 Frisk & Körklar",
     "rule_adjustments": [],
-    "training_short": "Uthållighetssimning i bassäng (50 min) • Z2: Teknik & aerob uthållighet (ca 2100 m)",
+    "training_short": "Imorgon (Lördag): Långpass löpning (105 min) • Rekommenderad sängtid: 21:45",
     "training_detail": "Syfte: Distansuthållighet och bilateralt andningsmönster\nSerier med korta vilodagar och fokus på hög höjd på armbågen i isättning.",
     "garmin_workout": {
       "sport": "SIM",
@@ -976,19 +1000,19 @@
         }
       ]
     },
-    "next_meal_title": "Nästa måltid: Frukost",
-    "next_meal_short": "Äggröra på 2 ägg med kalkonpålägg och tomat (Dagsmål: 429g kolh / 140g prot)",
+    "next_meal_title": "Nästa måltid: Middag & Kvällsmål",
+    "next_meal_short": "Ugnsbakad lax med quinoa och avokadosallad (Dagsmål: 429g kolh / 140g prot)",
     "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Äggröra på 2 ägg med kalkonpålägg och tomat\n• Lunch: Biff stroganoff med ris\n• Mellanmål: Äpple och en proteinbar\n• Middag: Ugnsbakad lax med quinoa och avokadosallad",
-    "wise_insight": "Dagens pass (Distansuthållighet och bilateralt andningsmönster) bygger direkt mot ditt nästa 6-veckors delmål."
+    "wise_insight": "Lägg fram träningskläder och blanda morgondagens sportdryck ikväll så blir morgonstarten friktionsfri."
   },
   "latest_readiness": null,
   "latest_post_workout": {
-    "activity_id": "25356554722",
-    "name": "Zwift - Beach Island Loop in Watopia",
-    "sport": "virtual_ride",
-    "time": "2026-12-10 19:47:40",
-    "duration_min": 106.7,
-    "garmin_load": 45.3,
+    "activity_id": "25363521287",
+    "name": "Tidaholm Gång",
+    "sport": "walking",
+    "time": "2026-12-11 15:20:51",
+    "duration_min": 52.0,
+    "garmin_load": 13.6,
     "rpe": null,
     "srpe_load": null,
     "comparison": {
@@ -998,12 +1022,12 @@
       "planned_min": 45,
       "planned_target": "Styrka & bål/prehab (ej till utmattning)",
       "planned_hr": "-",
-      "actual_min": 106.7,
-      "actual_power": "123 W (NP 124 W)",
+      "actual_min": 52.0,
+      "actual_power": "-",
       "actual_pace": "-",
-      "actual_hr": "115 bpm"
+      "actual_hr": "103 bpm"
     },
-    "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nOnsdagens plan föreskrev funktionell styrka och bål (45 min i Z1). Du bytte dock ut passet mot ett virtuellt cykelpass på 106,7 min med en snitteffekt på 123 W (NP 124 W) och en snittpuls på 115 bpm. Effektivt höll du dig strikt inom cykelns Z1 (<125 W), men volymen överskred planerad tid med över 130%. Kadensen låg på stabila 76 rpm, vilket är godkänt för Z1-tröska, men att dubbla passets tidsrymd dränerar det anaeroba systemets buffertar i onödan inför kommande nyckelpass.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nDin ACWR-kvot ligger på låga 0,42, men nattens biometri signalerar akut slitage: sömnen är bristfällig (5,6 timmar, 68 poäng), HRV har kraschat till 51 ms (under <i>balanced low</i> på 65) och ditt Body Battery är nere på kritiska 16 efter en topp på 67. Det utökade cykelpasset har tömt kroppens reserver trots låg intensitet. Skaderisken är förhöjd på grund av kumulativ central trötthet och bristande återhämtning.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nIngen mer träning resten av dagen! Prioritera omedelbar fyllning av glykogendepåerna med snabba kolhydrater och adekvat protein. Sov tidigt och sikta på minst 8–9 timmars djupsömn för att få upp HRV mot baslinjen. Ställ in dig på strikt vila eller mycket lätt återhämtning tills din autonoma balans (HRV) återvänder till normalläge."
+    "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nOnsdagens pass (Tidaholm Gång) avvek från schemats planerade styrka, men genomfördes klanderfritt som aktiv återhämtning. Durationen på 52 minuter (plan 45) och snittpulsen på 103 bpm (Z1) matchar perfekt målet för lågintensivt flöde utan belastning. Kadensen låg på stabila ~107 spm med en steglängd på ~90 cm. Aerobisk entydighet visar negativ pulsdrift (-17.8 %), vilket bekräftar att systemet var i viloläge och att hjärtat arbetade extremt effektivt utan trötthetsinducerad drift.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR-kvoten ligger lågt på 0.46, vilket indikerar en period med kontrollerad och låg belastning. HRV är stabilt inom den balanserade zonen (72 ms) och nattlig sömn (7.1 h, 85 poäng) stöder god återhämtning. Body Battery (nu 41, max 89) visar dock att gårdagens långa Zwift-pass (106 min) och daglig stress har kostat på. Ingen neuromuskulär skaderisk föreligger.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nResten av dagen kräver full fokus på fyllning av glykogendepåerna inför morgondagens aeroba distanslöpning. Inta en proteinrik måltid med kolhydrater enligt dagsplanen (429g kolhydrater / 140g protein). Prioritera tidig sänggång för att lyfta Body Battery över 70 till imorgon."
   },
-  "updated_at": "2026-12-11T05:11:56.581997+01:00"
+  "updated_at": "2026-12-11T22:15:28.489764+01:00"
 }
