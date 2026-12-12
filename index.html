@@ -489,7 +489,6 @@
   </nav>
 
   <script>
-    const TELEGRAM_API = '[https://api.telegram.org](https://api.telegram.org)';
     let currentWorkoutId = 'LATEST';
 
     function switchTab(tabName, btn) {
@@ -510,14 +509,23 @@
     }
 
     function saveSettings() {
-      const tokenVal = document.getElementById('cfg-token').value.trim();
-      const chatVal = document.getElementById('cfg-chatid').value.trim();
-      localStorage.setItem('tg_bot_token', tokenVal);
-      localStorage.setItem('tg_chat_id', chatVal);
+      const rawToken = document.getElementById('cfg-token').value;
+      const rawChat = document.getElementById('cfg-chatid').value;
+      const cleanToken = rawToken
+        .replace(/^https?:\/\/api\.telegram\.org\/bot/i, '')
+        .replace(/^bot/i, '')
+        .replace(/[^0-9A-Za-z:_-]/g, '');
+      const cleanChat = rawChat.replace(/[^0-9-]/g, '');
+
+      document.getElementById('cfg-token').value = cleanToken;
+      document.getElementById('cfg-chatid').value = cleanChat;
+      localStorage.setItem('tg_bot_token', cleanToken);
+      localStorage.setItem('tg_chat_id', cleanChat);
+
       const st = document.getElementById('settings-status');
-      if (!tokenVal || !chatVal) {
+      if (!cleanToken || !cleanToken.includes(':') || !cleanChat) {
         st.style.color = 'var(--warn)';
-        st.textContent = 'Fyll i både Bot Token och Chat ID innan du sparar.';
+        st.textContent = 'Kontrollera att Bot Token innehåller kolon (:) och att Chat ID bara består av siffror.';
         return;
       }
       st.style.color = 'var(--success)';
@@ -525,13 +533,19 @@
     }
 
     async function sendTelegramPayload(text, statusElementId) {
-      const token = (localStorage.getItem('tg_bot_token') || document.getElementById('cfg-token').value || '').trim();
-      const chatId = (localStorage.getItem('tg_chat_id') || document.getElementById('cfg-chatid').value || '').trim();
+      let rawToken = (localStorage.getItem('tg_bot_token') || document.getElementById('cfg-token').value || '');
+      let rawChatId = (localStorage.getItem('tg_chat_id') || document.getElementById('cfg-chatid').value || '');
       const st = document.getElementById(statusElementId);
 
-      if (!token || !chatId) {
+      const token = rawToken
+        .replace(/^https?:\/\/api\.telegram\.org\/bot/i, '')
+        .replace(/^bot/i, '')
+        .replace(/[^0-9A-Za-z:_-]/g, '');
+      const chatId = rawChatId.replace(/[^0-9-]/g, '');
+
+      if (!token || !token.includes(':') || !chatId) {
         st.style.color = 'var(--warn)';
-        st.textContent = 'Fyll i Bot Token & Chat ID under fliken Profil & Zoner först.';
+        st.textContent = 'Kontrollera Bot Token (ska innehålla :) & Chat ID under Telegram-koppling.';
         return false;
       }
 
@@ -539,12 +553,19 @@
       st.textContent = 'Skickar...';
 
       try {
-        const res = await fetch(`${TELEGRAM_API}/bot${token}/sendMessage`, {
+        const endpoint = `https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`;
+        const res = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ chat_id: chatId, text: text })
         });
-        const data = await res.json();
+        const rawText = await res.text();
+        let data = {};
+        try {
+          data = JSON.parse(rawText);
+        } catch (e) {
+          throw new Error(`Ogiltig Bot Token (HTTP ${res.status})`);
+        }
         if (!res.ok || !data.ok) {
           throw new Error(data.description || 'Telegram API fel');
         }
