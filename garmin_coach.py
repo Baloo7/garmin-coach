@@ -167,10 +167,12 @@ def calculate_zone_tables(profile):
 
 def build_phase_roadmap(profile, zones):
     """
-    UPPGIFT 0 & 5: FASPLAN BAKLÄNGES FRÅN LOPPDATUM + LOPPFART & NUTRITION.
-    Bygger på jämn, autoreglerad volym utan stela 3:1-viloveckor.
+    UPPGIFT 0 & 5: FASPLAN BAKLÄNGES FRÅN LOPPDATUM + LOPPFART & 6-VECKORS DELMÅL.
+    Räknar fram Bas, Bygg, Topp, Nedtrappning, avstämning mot 6-veckors delmål
+    samt tävlingsfart och kolhydratintag per timme utifrån valt huvudmål.
     """
     race_str = profile.get("race_date") or "2027-08-15"
+    goal_time = profile.get("goal_time") or "12:00:00"
     try:
         y, m, d = map(int, race_str.split("-"))
         race_date = datetime(y, m, d, tzinfo=LOCAL_TZ)
@@ -199,13 +201,51 @@ def build_phase_roadmap(profile, zones):
     weeks_to_checkpoint = 6 - weeks_into_block if weeks_into_block > 0 else 6
     next_checkpoint_date = (today + timedelta(weeks=weeks_to_checkpoint)).date().isoformat()
 
-    race_bike_low = round(ftp * 0.65)
-    race_bike_high = round(ftp * 0.70)
-    race_run_sec = round(lt_sec * 1.28)
+    # Delmål var 6:e vecka (hämtas från profil om satt, annars +8 W och -4 sek/km)
+    target_ftp_6w = int(profile.get("goal_ftp_6w") or round(ftp + 8))
+    target_lt_6w_str = profile.get("goal_lt_pace_6w") or format_pace(max(200, lt_sec - 4)).replace(" min/km", "")
+    target_lt_6w_sec = parse_pace_to_sec(target_lt_6w_str) or max(200, lt_sec - 4)
+    target_swim_6w = int(profile.get("goal_swim_m_6w") or 3000)
+
+    # Avstämning mot delmål (Före / I fas / Efter)
+    ftp_diff = round(ftp - target_ftp_6w)
+    if ftp_diff >= 0:
+        ftp_status = f"Före/I fas ({round(ftp)} W mot mål {target_ftp_6w} W)"
+    elif ftp_diff >= -6:
+        ftp_status = f"I fas ({round(ftp)} W, {abs(ftp_diff)} W kvar till {target_ftp_6w} W)"
+    else:
+        ftp_status = f"Efter ({round(ftp)} W mot mål {target_ftp_6w} W)"
+
+    pace_diff = round(lt_sec - target_lt_6w_sec)  # positivt = nuvarande är långsammare än mål
+    if pace_diff <= 0:
+        pace_status = f"Före/I fas ({format_pace(lt_sec)} mot mål {target_lt_6w_str}/km)"
+    elif pace_diff <= 5:
+        pace_status = f"I fas ({format_pace(lt_sec)}, {pace_diff} sek/km kvar till {target_lt_6w_str}/km)"
+    else:
+        pace_status = f"Efter ({format_pace(lt_sec)} mot mål {target_lt_6w_str}/km)"
+
+    # Anpassa tävlingsfart efter måltid (t.ex. 11:00 vs 12:00)
+    goal_parts = str(goal_time).split(":")
+    goal_hours = (int(goal_parts[0]) if len(goal_parts) > 0 and goal_parts[0].isdigit() else 12) + (
+        int(goal_parts[1]) / 60.0 if len(goal_parts) > 1 and goal_parts[1].isdigit() else 0.0
+    )
+    if goal_hours <= 11.25:
+        bike_if_low, bike_if_high = 0.70, 0.75
+        run_factor = 1.21
+    elif goal_hours <= 11.75:
+        bike_if_low, bike_if_high = 0.68, 0.72
+        run_factor = 1.25
+    else:
+        bike_if_low, bike_if_high = 0.65, 0.70
+        run_factor = 1.28
+
+    race_bike_low = round(ftp * bike_if_low)
+    race_bike_high = round(ftp * bike_if_high)
+    race_run_sec = round(lt_sec * run_factor)
 
     return {
         "race_date": race_str,
-        "goal_time": profile.get("goal_time", "12:00:00"),
+        "goal_time": goal_time,
         "weeks_left": weeks_left,
         "current_phase": current_phase,
         "faser_baklanges": [
@@ -217,14 +257,17 @@ def build_phase_roadmap(profile, zones):
         "delmal_6v": {
             "nasta_testdatum": next_checkpoint_date,
             "veckor_till_test": weeks_to_checkpoint,
-            "mal_ftp": f"{round(ftp + 8)} W (nuvarande {round(ftp)} W)",
-            "mal_troskelfart": f"{format_pace(max(210, lt_sec - 4))} (nuvarande {format_pace(lt_sec)})",
-            "mal_sim": "3 000 m sammanhängande frisim i jämn aerob fart",
+            "mal_ftp": f"{target_ftp_6w} W",
+            "status_ftp": ftp_status,
+            "mal_troskelfart": f"{target_lt_6w_str}/km",
+            "status_troskelfart": pace_status,
+            "mal_sim": f"{target_swim_6w} m sammanhängande frisim i jämn aerob fart",
         },
         "loppfart_och_nutrition": {
-            "cykel_watt": f"{race_bike_low}–{race_bike_high} W (65–70% av FTP)",
+            "mal_tid": f"Sub {goal_time}",
+            "cykel_watt": f"{race_bike_low}–{race_bike_high} W ({round(bike_if_low*100)}–{round(bike_if_high*100)}% av FTP)",
             "cykel_kolhydrater": "75–90 g kolhydrater/timme + 600–800 mg natrium/timme",
-            "lopning_tempo": f"{format_pace(race_run_sec)} – {format_pace(race_run_sec + 15)}",
+            "lopning_tempo": f"{format_pace(race_run_sec)} – {format_pace(race_run_sec + 12)}",
             "lopning_kolhydrater": "60–75 g kolhydrater/timme (gel + sportdryck)",
         },
     }
@@ -847,7 +890,7 @@ def get_garmin_client():
 
 
 def load_state():
-    """Läser in tillstånd, atletprofil, beslutsregler, passloggar och veckoplan."""
+    """Läser in tillstånd, atletprofil, mål, beslutsregler, passloggar och veckoplan."""
     today_str = now_local().date().isoformat()
     default_profile = {
         "ftp_watt": 225,
@@ -859,6 +902,9 @@ def load_state():
         "weight_kg": 82.5,
         "race_date": "2027-08-15",
         "goal_time": "12:00:00",
+        "goal_ftp_6w": 233,
+        "goal_lt_pace_6w": "4:32",
+        "goal_swim_m_6w": 3000,
         "vo2_run": None,
         "vo2_bike": None,
     }
@@ -930,6 +976,10 @@ def save_state(state):
         "lt_date": prof.get("lt_updated_at"),
         "weight_kg": prof.get("weight_kg"),
         "race_date": prof.get("race_date"),
+        "goal_time": prof.get("goal_time"),
+        "goal_ftp_6w": prof.get("goal_ftp_6w"),
+        "goal_lt_pace_6w": prof.get("goal_lt_pace_6w"),
+        "goal_swim_m_6w": prof.get("goal_swim_m_6w"),
         "vo2_run": prof.get("vo2_run"),
         "vo2_bike": prof.get("vo2_bike"),
     }
@@ -982,7 +1032,7 @@ def apply_rpe_to_workout(state, act_id, rpe_val, ts):
 
 
 def parse_profile_update(state, text, ts):
-    """Hanterar profil- och tröskeluppdateringar skickade från appen."""
+    """Hanterar profil-, mål- och tröskeluppdateringar skickade från appen."""
     if text.startswith("[REGLER]"):
         cfg = state.setdefault("decision_rules_config", {})
         s7 = re.search(r"SOMN7=([\d.]+)", text)
@@ -997,6 +1047,26 @@ def parse_profile_update(state, text, ts):
             cfg["body_battery_min"] = int(bb.group(1))
         if ac:
             cfg["acwr_max"] = float(ac.group(1))
+        return True
+
+    if text.startswith("[MÅL]") or text.startswith("[MAL]"):
+        prof = state.setdefault("athlete_profile", {})
+        rd_m = re.search(r"LOPP=(\d{4}-\d{2}-\d{2})", text)
+        if rd_m:
+            prof["race_date"] = rd_m.group(1)
+        gt_m = re.search(r"TID=(\d{1,2}:\d{2}(?::\d{2})?)", text)
+        if gt_m:
+            val = gt_m.group(1)
+            prof["goal_time"] = val if len(val.split(":")) == 3 else f"{val}:00"
+        gftp_m = re.search(r"DELFTP=(\d+)", text)
+        if gftp_m:
+            prof["goal_ftp_6w"] = int(gftp_m.group(1))
+        glt_m = re.search(r"DELLT=(\d+:\d{2})", text)
+        if glt_m:
+            prof["goal_lt_pace_6w"] = glt_m.group(1)
+        gsim_m = re.search(r"DELSIM=(\d+)", text)
+        if gsim_m:
+            prof["goal_swim_m_6w"] = int(gsim_m.group(1))
         return True
 
     if not text.startswith("[PROFIL]"):
@@ -1140,7 +1210,7 @@ def parse_and_store_feedback_entry(state, text, timestamp_str):
 
 
 def fetch_telegram_feedback(state):
-    """Hämtar RPE per pass, profiländringar, hälsostatus och kommentarer från Telegram."""
+    """Hämtar RPE per pass, profil-/måländringar, hälsostatus och kommentarer från Telegram."""
     url = f"{TELEGRAM_API_BASE}/bot{TELEGRAM_BOT_TOKEN}/getUpdates"
     offset = state.get("last_telegram_update_id", 0) + 1
     params = {"offset": offset, "timeout": 5}
@@ -1200,7 +1270,7 @@ def fetch_telegram_feedback(state):
 
                     if parse_profile_update(state, text, ts):
                         profile_changed = True
-                        new_entries.append({"tidpunkt": ts, "kommentar": text, "svar": "Profil/regler uppdaterade och zoner omräknade."})
+                        new_entries.append({"tidpunkt": ts, "kommentar": text, "svar": "Mål, profil och zoner uppdaterade."})
                         continue
 
                     is_health = parse_health_status_update(state, text, ts)
@@ -1253,10 +1323,10 @@ def get_long_term_goal_context(profile=None):
 
     return {
         "huvudmal": f"Fulldistans Ironman ({race_str}) – måltid under {prof.get('goal_time', '12:00:00')}",
-        "riktvarden_sub_12": {
-            "simning_3_8km": "1:10–1:15 (1:50–1:58/100m)",
-            "cykel_180km": "5:35–5:50 (31–32 km/h, NP ~0.68–0.72 IF)",
-            "lopning_42_2km": "4:25–4:45 (6:15–6:45 min/km)",
+        "delmal_6_veckor": {
+            "ftp_watt": prof.get("goal_ftp_6w", 233),
+            "troskelfart": prof.get("goal_lt_pace_6w", "4:32"),
+            "sim_meter": prof.get("goal_swim_m_6w", 3000),
         },
         "veckor_kvar_till_start": weeks_left,
         "aktuell_periodiseringsfas": phase,
