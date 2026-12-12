@@ -205,7 +205,7 @@
   </header>
 
   <main>
-    <!-- FLIK 1: IDAG (KONTEXTMEDVETEN START) -->
+    <!-- FLIK 1: IDAG -->
     <section id="tab-today" class="tab-content active">
       <div id="metrics-strip" class="metrics-strip">
         <div class="metric-box">
@@ -327,7 +327,6 @@
         <div id="plan-disclaimer" style="margin-top:10px; font-size:0.74rem; color:var(--muted);"></div>
       </div>
 
-      <!-- FASPLAN BAKLÄNGES & LOPPFART (UPPGIFT 5) -->
       <div class="card">
         <div class="card-title"><span>🗺️ Fasplan till Ironman & Loppfart</span></div>
         <div id="phase-roadmap-box" style="font-size:0.84rem; color:#cbd5e1;"></div>
@@ -383,8 +382,34 @@
       </div>
     </section>
 
-    <!-- FLIK 4: PROFIL, ZONER & BESLUTSREGLER -->
+    <!-- FLIK 4: PROFIL, MÅL, ZONER & BESLUTSREGLER -->
     <section id="tab-settings" class="tab-content">
+      <div class="card">
+        <div class="card-title"><span>🏁 Huvudmål & 6-veckors Delmål</span></div>
+        <div class="form-grid">
+          <div>
+            <label style="font-size:0.75rem; color:var(--muted);">Tävlingsdatum (ÅÅÅÅ-MM-DD)</label>
+            <input type="text" id="goal-race-date" placeholder="2027-08-15" />
+          </div>
+          <div>
+            <label style="font-size:0.75rem; color:var(--muted);">Måltid (TT:MM:SS)</label>
+            <input type="text" id="goal-time" placeholder="12:00:00" />
+          </div>
+          <div>
+            <label style="font-size:0.75rem; color:var(--muted);">Delmål 6v: FTP (W)</label>
+            <input type="number" id="goal-ftp-6w" placeholder="233" />
+          </div>
+          <div>
+            <label style="font-size:0.75rem; color:var(--muted);">Delmål 6v: Tröskelfart</label>
+            <input type="text" id="goal-lt-6w" placeholder="4:32" />
+          </div>
+        </div>
+        <label style="font-size:0.75rem; color:var(--muted);">Delmål 6v: Simdistans utan stopp (m)</label>
+        <input type="number" id="goal-swim-6w" placeholder="3000" />
+        <button class="primary" onclick="saveGoals()">Uppdatera mål & fasplan</button>
+        <div id="goals-status" class="status-msg"></div>
+      </div>
+
       <div class="card">
         <div class="card-title"><span>📊 Regelmotorns Zontabell</span></div>
         <div id="zone-meta" style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;"></div>
@@ -397,7 +422,7 @@
       </div>
 
       <div class="card">
-        <div class="card-title"><span>🎯 Profil & Tröskelvärden</span></div>
+        <div class="card-title"><span>🎯 Nuvarande Tröskelvärden</span></div>
         <div class="form-grid">
           <div>
             <label style="font-size:0.75rem; color:var(--muted);">Cykel FTP (W)</label>
@@ -416,9 +441,7 @@
             <input type="number" step="0.1" id="prof-weight" placeholder="82.5" />
           </div>
         </div>
-        <label style="font-size:0.75rem; color:var(--muted);">Tävlingsdatum (ÅÅÅÅ-MM-DD)</label>
-        <input type="text" id="prof-race" placeholder="2027-08-15" />
-        <button class="primary" onclick="saveProfileValues()">Uppdatera profil & räkna om zoner</button>
+        <button class="primary" onclick="saveProfileValues()">Uppdatera trösklar & räkna om zoner</button>
         <div id="profile-status" class="status-msg"></div>
       </div>
 
@@ -545,16 +568,16 @@
       const race = rm.loppfart_och_nutrition || {};
 
       document.getElementById('phase-roadmap-box').innerHTML = `
-        <div style="margin-bottom:10px; color:var(--accent); font-weight:700;">Aktiv fas: ${rm.current_phase} (${rm.weeks_left} v kvar)</div>
+        <div style="margin-bottom:10px; color:var(--accent); font-weight:700;">Aktiv fas: ${rm.current_phase} (${rm.weeks_left} v kvar till ${rm.race_date})</div>
         ${phasesHtml}
         <div style="margin-top:10px; padding-top:8px; border-top:1px solid #334155;">
-          <b>🎯 Nästa 6-veckors avstämning (${cp.nasta_testdatum}):</b><br>
-          • FTP-mål: ${cp.mal_ftp}<br>
-          • Tröskelfart: ${cp.mal_troskelfart}<br>
+          <b>🎯 Avstämning mot 6-veckors delmål (test ${cp.nasta_testdatum}):</b><br>
+          • FTP-mål ${cp.mal_ftp}: <span style="color:var(--accent);">${cp.status_ftp || ''}</span><br>
+          • Tröskelfart ${cp.mal_troskelfart}: <span style="color:var(--accent);">${cp.status_troskelfart || ''}</span><br>
           • Simtest: ${cp.mal_sim}
         </div>
         <div style="margin-top:10px; padding-top:8px; border-top:1px solid #334155;">
-          <b>🏁 Målfart & Nutrition på tävlingsdagen:</b><br>
+          <b>🏁 Målfart & Nutrition (${race.mal_tid || ''}):</b><br>
           • Cykel: ${race.cykel_watt} • ${race.cykel_kolhydrater}<br>
           • Löpning: ${race.lopning_tempo} • ${race.lopning_kolhydrater}
         </div>
@@ -689,19 +712,34 @@
       await sendTelegramPayload(`[RPE:${currentWorkoutId}] ${rpeVal}`, 'workout-rpe-msg');
     }
 
+    async function saveGoals() {
+      const rDate = document.getElementById('goal-race-date').value.trim();
+      const gTime = document.getElementById('goal-time').value.trim();
+      const gFtp = document.getElementById('goal-ftp-6w').value.trim();
+      const gLt = document.getElementById('goal-lt-6w').value.trim();
+      const gSwim = document.getElementById('goal-swim-6w').value.trim();
+
+      let parts = ['[MÅL]'];
+      if (rDate) parts.push(`LOPP=${rDate}`);
+      if (gTime) parts.push(`TID=${gTime}`);
+      if (gFtp) parts.push(`DELFTP=${gFtp}`);
+      if (gLt) parts.push(`DELLT=${gLt}`);
+      if (gSwim) parts.push(`DELSIM=${gSwim}`);
+
+      await sendTelegramPayload(parts.join(' '), 'goals-status');
+    }
+
     async function saveProfileValues() {
       const ftp = document.getElementById('prof-ftp').value.trim();
       const lt = document.getElementById('prof-lt').value.trim();
       const lthr = document.getElementById('prof-lthr').value.trim();
       const weight = document.getElementById('prof-weight').value.trim();
-      const race = document.getElementById('prof-race').value.trim();
 
       let parts = ['[PROFIL]'];
       if (ftp) parts.push(`FTP=${ftp}`);
       if (lt) parts.push(`LT=${lt}`);
       if (lthr) parts.push(`LTHR=${lthr}`);
       if (weight) parts.push(`VIKT=${weight}`);
-      if (race) parts.push(`LOPP=${race}`);
 
       const ok = await sendTelegramPayload(parts.join(' '), 'profile-status');
       if (ok && ftp) {
@@ -788,11 +826,16 @@
             document.getElementById('metrics-strip').classList.add('two-cols');
           }
 
+          document.getElementById('goal-race-date').value = t.race_date || '2027-08-15';
+          document.getElementById('goal-time').value = t.goal_time || '12:00:00';
+          document.getElementById('goal-ftp-6w').value = t.goal_ftp_6w || '';
+          document.getElementById('goal-lt-6w').value = (t.goal_lt_pace_6w || '').replace(' min/km', '');
+          document.getElementById('goal-swim-6w').value = t.goal_swim_m_6w || '';
+
           document.getElementById('prof-ftp').value = t.ftp_watt || '';
           document.getElementById('prof-lt').value = (t.lt_pace || '').replace(' min/km', '');
           document.getElementById('prof-lthr').value = t.lt_hr || '';
           document.getElementById('prof-weight').value = t.weight_kg || '';
-          document.getElementById('prof-race').value = t.race_date || '';
 
           renderZoneTable(t.ftp_watt || 225, t.lt_pace || '4:36 min/km', t.lt_hr || 172, t.ftp_date);
         }
