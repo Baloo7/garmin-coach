@@ -575,7 +575,9 @@
     "body_part": "",
     "updated_at": "2026-12-10 22:58"
   },
-  "last_scheduled_runs": {},
+  "last_scheduled_runs": {
+    "lunch_check": "2026-12-12"
+  },
   "raw_ai_weekly_plan": {
     "fokus_punkter": [
       "Jämn aerob bas och mitokondriell utveckling",
@@ -988,8 +990,8 @@
   },
   "daily_overview": {
     "date": "2026-12-12",
-    "updated_time": "10:59",
-    "meal_slot": 2,
+    "updated_time": "12:21",
+    "meal_slot": 3,
     "context_mode": "pre_workout",
     "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🟢 Frisk & Körklar",
@@ -1046,5 +1048,5 @@
     },
     "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nOnsdagens pass (Tidaholm Gång) avvek från schemats planerade styrka, men genomfördes klanderfritt som aktiv återhämtning. Durationen på 52 minuter (plan 45) och snittpulsen på 103 bpm (Z1) matchar perfekt målet för lågintensivt flöde utan belastning. Kadensen låg på stabila ~107 spm med en steglängd på ~90 cm. Aerobisk entydighet visar negativ pulsdrift (-17.8 %), vilket bekräftar att systemet var i viloläge och att hjärtat arbetade extremt effektivt utan trötthetsinducerad drift.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR-kvoten ligger lågt på 0.46, vilket indikerar en period med kontrollerad och låg belastning. HRV är stabilt inom den balanserade zonen (72 ms) och nattlig sömn (7.1 h, 85 poäng) stöder god återhämtning. Body Battery (nu 41, max 89) visar dock att gårdagens långa Zwift-pass (106 min) och daglig stress har kostat på. Ingen neuromuskulär skaderisk föreligger.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nResten av dagen kräver full fokus på fyllning av glykogendepåerna inför morgondagens aeroba distanslöpning. Inta en proteinrik måltid med kolhydrater enligt dagsplanen (429g kolhydrater / 140g protein). Prioritera tidig sänggång för att lyfta Body Battery över 70 till imorgon."
   },
-  "updated_at": "2026-12-12T10:59:57.731411+01:00"
+  "updated_at": "2026-12-12T12:21:53.977152+01:00"
 }
