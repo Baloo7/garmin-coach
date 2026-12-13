@@ -1,5 +1,5 @@
 {
-  "cached_at": "2026-12-05T14:56:58.175196+01:00",
+  "cached_at": "2026-12-13T04:09:13.587012+01:00",
   "studies": [
     {
       "pmid": "42828502",
@@ -18,6 +18,22 @@
       "lank": "https://pubmed.ncbi.nlm.nih.gov/42735207/"
     },
     {
+      "pmid": "42994369",
+      "titel": "Infrared thermography reveals differences in thigh skin-temperature trajectories during early recovery after four cycling protocols.",
+      "tidskrift": "Journal of thermal biology",
+      "ar": "2026",
+      "abstract": "Exercise intensity or mode alters metabolic heat production, blood-flow distribution, and heat dissipation, but the evolution of these thermal responses during early recovery remains unclear. In this randomized crossover study, 19 adults (10 men, 9 women) completed low-intensity continuous cycling (E1), moderate-intensity continuous cycling (E2), high-intensity intervals (E3), and all-out sprint intervals (E4). Infrared thermography measured average skin temperature (aTsk) in a standardized thigh region through 15 min of recovery. At 15 min, changes from each session's baseline were -0.12, +0.13, -1.19, and -1.86 °C after E1-E4, respectively. The condition-by-stage interaction was significant (F(5.45, 92.68) = 17.38, P < 0.001, partial η2 = 0.506). Absolute aTsk was lower after E3 and E4 than after E1 by 1.04 °C (95% confidence interval 0.68-1.39) and 1.36 °C (0.98-1.74), respectively (both Bonferroni-adjusted P < 0.001). None of the condition-adjusted Pearson correlations passed FDR correction, consistent with substantial between-condition contributions. Thermograms from one participant also illustrated local surface thermal contrast. Early-recovery thermography is a candidate mea",
+      "lank": "https://pubmed.ncbi.nlm.nih.gov/42994369/"
+    },
+    {
+      "pmid": "42932907",
+      "titel": "Effects of 24-h sleep deprivation on circulating irisin, BDNF, and soluble klotho responses during exercise in the heat in young and older males.",
+      "tidskrift": "American journal of physiology. Regulatory, integrative and comparative physiology",
+      "ar": "2026",
+      "abstract": "Sleep deprivation and heat stress commonly coexist in occupational, athletic, and environmental settings and may disproportionately increase physiological strain in older adults. We examined whether 24-h sleep deprivation alters circulating biomarkers linked to proposed roles in metabolic adaptation (irisin), neurophysiological regulation (BDNF), and cellular stress protection (soluble klotho) during exercise in the heat in young and older males. Ten young (23 ± 3 yr) and 10 older (61 ± 4 yr) males completed randomized crossover trials involving normal sleep and 24-h total sleep deprivation before three 30-min bouts of semirecumbent cycling in hot, dry conditions (40°C, ∼13% relative humidity). Blood samples were obtained before and at the end of exercise for measurement of irisin, BDNF, and soluble klotho (s-klotho). Older males exhibited lower circulating concentrations of all three biomarkers across conditions and time points than young males. Exercise in the heat increased irisin (mean change 522.7 pg/mL, 95% CI 310.6 to 734.8, P < 0.001, q < 0.001), whereas no statistically significant overall pre-to-end change was observed for BDNF or s-klotho. The irisin response appeared sm",
+      "lank": "https://pubmed.ncbi.nlm.nih.gov/42932907/"
+    },
+    {
       "pmid": "42599039",
       "titel": "The Interval Pattern, rather than High Intensity, Accounts for the Superior Effects of High-Intensity Interval Exercise on Glucose Tolerance.",
       "tidskrift": "Medicine and science in sports and exercise",
@@ -32,14 +48,6 @@
       "ar": "2026",
       "abstract": "Patients with acute respiratory failure (ARF) in intensive care units (ICUs) often experience immobility and limited nutritional intake, with long-lasting impairments. Evaluate whether combined in-bed cycling exercise and intravenous amino acid, initiated early in the ICU, improves physical functioning. This multicenter phase 2 trial randomly allocated patients 1:1 to protocolized in-bed cycling (45 min/d) plus intravenous amino acid (total protein intake: 2.0-2.5 g/kg/d) plus usual care vs usual care alone. Blinded assessment of 6-minute walk distance (6MWD) at hospital discharge was the primary outcome. Secondary outcomes included functional measures at ICU and hospital discharge, along with phone surveys at the 6-month follow-up. Patients were analyzed according to intention to treat. The planned sample size was 128 evaluable patients (64 per arm). In total, 115 patients (median age ∼55 years, 55% male, Acute Physiology and Chronic Health Evaluation II ∼24, >90% mechanically ventilated) were randomized (60 intervention; 55 control). Enrollment was stopped early due to slow recruitment, with no evidence of safety concerns. The mean duration of cycling was 40 ± 7 min/d (control: 0",
       "lank": "https://pubmed.ncbi.nlm.nih.gov/42438140/"
-    },
-    {
-      "pmid": "43074452",
-      "titel": "Acute morning vitamin C supplementation does not influence macrovascular, microvascular, or hemodynamic function in healthy middle-aged adults: Results from a pilot double-blind placebo-controlled crossover trial.",
-      "tidskrift": "Physiological reports",
-      "ar": "2026",
-      "abstract": "Endothelial dysfunction has been proposed as a mechanism underlying morning cardiovascular events. Vitamin C can improve endothelial function and acute exercise can impair vascular function, but whether vitamin C preserves endothelial function after mild-intensity morning exercise is unknown. We tested whether high-dose vitamin C prevents postexercise vascular impairment and reassessed whether flow-mediated dilation (FMD) declines upon awakening. Ten healthy midlife adults completed a double-blind, placebo-controlled, crossover trial with two overnight laboratory visits. Following awakening in dim light, participants received vitamin C or placebo before standardized cycling exercise. FMD, blood pressure, and heart rate were assessed before bedtime, at morning baseline, and throughout recovery. Vitamin C did not alter baseline diameter, FMD, shear-normalized FMD, systolic blood pressure, diastolic blood pressure, or heart rate (all p > 0.05). Consistent with our previous finding, no overnight reduction in FMD was observed (p = 0.73). Acute morning vitamin C supplementation did not improve macrovascular, microvascular, or hemodynamic function following mild exercise in midlife adults",
-      "lank": "https://pubmed.ncbi.nlm.nih.gov/43074452/"
     }
   ]
 }
