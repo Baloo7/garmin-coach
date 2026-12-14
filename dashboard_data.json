@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T19:15:04.168104+01:00",
+  "updated_at": "2026-12-14T09:09:00.680118+01:00",
   "goal_context": {
     "huvudmal": "Fulldistans Ironman (2027-08-15) – måltid under 12:00:00",
     "delmal_6_veckor": {
@@ -56,7 +56,7 @@
       }
     ],
     "delmal_6v": {
-      "nasta_testdatum": "2027-01-24",
+      "nasta_testdatum": "2027-01-25",
       "veckor_till_test": 6,
       "mal_ftp": "233 W",
       "status_ftp": "Efter (225 W mot mål 233 W)",
@@ -90,7 +90,7 @@
     "ftp_date": "2026-12-10",
     "lt_pace": "4:37 min/km",
     "lt_hr": 169,
-    "lt_date": "2026-12-13",
+    "lt_date": "2026-12-14",
     "weight_kg": 82.5,
     "race_date": "2027-08-15",
     "goal_time": "12:00:00",
@@ -104,7 +104,7 @@
     "baserad_pa_ftp_watt": 225,
     "ftp_datum": "2026-12-10",
     "baserad_pa_troskelfart": "4:37 min/km",
-    "troskelfart_datum": "2026-12-13",
+    "troskelfart_datum": "2026-12-14",
     "baserad_pa_lthr": 169,
     "cykel": {
       "Z1": {
@@ -178,306 +178,306 @@
   },
   "pmc_metrics": {
     "current": {
-      "date": "2026-12-13",
+      "date": "2026-12-14",
       "load": 0.0,
-      "ctl": 36.9,
-      "atl": 23.4,
-      "tsb": 13.5
+      "ctl": 35.7,
+      "atl": 20.0,
+      "tsb": 15.7
     },
     "series_42d": [
       {
-        "date": "2026-11-02",
-        "load": 0.0,
-        "ctl": 30.8,
-        "atl": 36.4,
-        "tsb": -5.6
-      },
-      {
         "date": "2026-11-03",
         "load": 0.0,
-        "ctl": 30.0,
+        "ctl": 29.3,
         "atl": 31.2,
-        "tsb": -1.1
+        "tsb": -1.9
       },
       {
         "date": "2026-11-04",
         "load": 155.4,
-        "ctl": 33.0,
+        "ctl": 32.3,
         "atl": 48.9,
-        "tsb": -15.9
+        "tsb": -16.6
       },
       {
         "date": "2026-11-05",
         "load": 0.0,
-        "ctl": 32.2,
+        "ctl": 31.5,
         "atl": 41.9,
-        "tsb": -9.7
+        "tsb": -10.4
       },
       {
         "date": "2026-11-06",
         "load": 0.0,
-        "ctl": 31.5,
+        "ctl": 30.8,
         "atl": 35.9,
-        "tsb": -4.5
+        "tsb": -5.2
       },
       {
         "date": "2026-11-07",
         "load": 78.6,
-        "ctl": 32.6,
+        "ctl": 31.9,
         "atl": 42.0,
-        "tsb": -9.4
+        "tsb": -10.1
       },
       {
         "date": "2026-11-08",
         "load": 96.0,
-        "ctl": 34.1,
+        "ctl": 33.4,
         "atl": 49.7,
-        "tsb": -15.7
+        "tsb": -16.3
       },
       {
         "date": "2026-11-09",
         "load": 8.5,
-        "ctl": 33.5,
-        "atl": 43.9,
-        "tsb": -10.4
+        "ctl": 32.8,
+        "atl": 43.8,
+        "tsb": -11.0
       },
       {
         "date": "2026-11-10",
         "load": 93.0,
-        "ctl": 34.9,
+        "ctl": 34.3,
         "atl": 50.9,
-        "tsb": -16.0
+        "tsb": -16.6
       },
       {
         "date": "2026-11-11",
         "load": 161.3,
-        "ctl": 37.9,
-        "atl": 66.7,
-        "tsb": -28.7
+        "ctl": 37.3,
+        "atl": 66.6,
+        "tsb": -29.4
       },
       {
         "date": "2026-11-12",
         "load": 53.5,
-        "ctl": 38.3,
+        "ctl": 37.7,
         "atl": 64.8,
-        "tsb": -26.5
+        "tsb": -27.1
       },
       {
         "date": "2026-11-13",
         "load": 0.0,
-        "ctl": 37.4,
+        "ctl": 36.8,
         "atl": 55.5,
-        "tsb": -18.2
+        "tsb": -18.7
       },
       {
         "date": "2026-11-14",
         "load": 48.8,
-        "ctl": 37.6,
+        "ctl": 37.1,
         "atl": 54.6,
-        "tsb": -16.9
+        "tsb": -17.5
       },
       {
         "date": "2026-11-15",
         "load": 147.0,
-        "ctl": 40.2,
+        "ctl": 39.7,
         "atl": 67.8,
-        "tsb": -27.5
+        "tsb": -28.1
       },
       {
         "date": "2026-11-16",
         "load": 0.0,
-        "ctl": 39.3,
+        "ctl": 38.7,
         "atl": 58.1,
-        "tsb": -18.8
+        "tsb": -19.4
       },
       {
         "date": "2026-11-17",
         "load": 0.0,
-        "ctl": 38.4,
+        "ctl": 37.8,
         "atl": 49.8,
-        "tsb": -11.4
+        "tsb": -12.0
       },
       {
         "date": "2026-11-18",
         "load": 0.0,
-        "ctl": 37.4,
+        "ctl": 36.9,
         "atl": 42.7,
-        "tsb": -5.2
+        "tsb": -5.8
       },
       {
         "date": "2026-11-19",
         "load": 0.0,
-        "ctl": 36.5,
+        "ctl": 36.0,
         "atl": 36.6,
-        "tsb": -0.0
+        "tsb": -0.5
       },
       {
         "date": "2026-11-20",
         "load": 0.0,
-        "ctl": 35.7,
+        "ctl": 35.2,
         "atl": 31.4,
-        "tsb": 4.3
+        "tsb": 3.8
       },
       {
         "date": "2026-11-21",
         "load": 89.1,
-        "ctl": 36.9,
+        "ctl": 36.5,
         "atl": 39.6,
-        "tsb": -2.7
+        "tsb": -3.1
       },
       {
         "date": "2026-11-22",
         "load": 206.9,
-        "ctl": 41.0,
+        "ctl": 40.5,
         "atl": 63.5,
-        "tsb": -22.5
+        "tsb": -23.0
       },
       {
         "date": "2026-11-23",
         "load": 0.0,
-        "ctl": 40.0,
+        "ctl": 39.5,
         "atl": 54.4,
-        "tsb": -14.4
+        "tsb": -14.9
       },
       {
         "date": "2026-11-24",
         "load": 19.9,
-        "ctl": 39.5,
+        "ctl": 39.1,
         "atl": 49.5,
-        "tsb": -10.0
+        "tsb": -10.4
       },
       {
         "date": "2026-11-25",
         "load": 117.8,
-        "ctl": 41.4,
+        "ctl": 41.0,
         "atl": 59.2,
-        "tsb": -17.8
+        "tsb": -18.3
       },
       {
         "date": "2026-11-26",
         "load": 31.2,
-        "ctl": 41.2,
+        "ctl": 40.7,
         "atl": 55.2,
-        "tsb": -14.1
+        "tsb": -14.5
       },
       {
         "date": "2026-11-27",
         "load": 0.0,
-        "ctl": 40.2,
+        "ctl": 39.8,
         "atl": 47.3,
-        "tsb": -7.2
+        "tsb": -7.6
       },
       {
         "date": "2026-11-28",
         "load": 6.1,
-        "ctl": 39.4,
+        "ctl": 39.0,
         "atl": 41.5,
-        "tsb": -2.1
+        "tsb": -2.5
       },
       {
         "date": "2026-11-29",
         "load": 142.6,
-        "ctl": 41.8,
+        "ctl": 41.4,
         "atl": 55.9,
-        "tsb": -14.1
+        "tsb": -14.5
       },
       {
         "date": "2026-11-30",
         "load": 96.7,
-        "ctl": 43.1,
+        "ctl": 42.7,
         "atl": 61.7,
-        "tsb": -18.6
+        "tsb": -19.0
       },
       {
         "date": "2026-12-01",
         "load": 0.0,
-        "ctl": 42.1,
+        "ctl": 41.7,
         "atl": 52.9,
-        "tsb": -10.8
+        "tsb": -11.2
       },
       {
         "date": "2026-12-02",
         "load": 104.7,
-        "ctl": 43.6,
+        "ctl": 43.2,
         "atl": 60.3,
-        "tsb": -16.7
+        "tsb": -17.1
       },
       {
         "date": "2026-12-03",
         "load": 0.0,
-        "ctl": 42.6,
+        "ctl": 42.2,
         "atl": 51.7,
-        "tsb": -9.1
+        "tsb": -9.5
       },
       {
         "date": "2026-12-04",
         "load": 0.0,
-        "ctl": 41.5,
+        "ctl": 41.2,
         "atl": 44.3,
-        "tsb": -2.8
+        "tsb": -3.1
       },
       {
         "date": "2026-12-05",
         "load": 0.0,
-        "ctl": 40.6,
+        "ctl": 40.2,
         "atl": 38.0,
-        "tsb": 2.6
+        "tsb": 2.2
       },
       {
         "date": "2026-12-06",
         "load": 0.0,
-        "ctl": 39.6,
+        "ctl": 39.2,
         "atl": 32.5,
-        "tsb": 7.0
+        "tsb": 6.7
       },
       {
         "date": "2026-12-07",
         "load": 0.0,
-        "ctl": 38.6,
+        "ctl": 38.3,
         "atl": 27.9,
-        "tsb": 10.7
+        "tsb": 10.4
       },
       {
         "date": "2026-12-08",
         "load": 96.9,
-        "ctl": 40.0,
+        "ctl": 39.7,
         "atl": 37.8,
-        "tsb": 2.3
+        "tsb": 2.0
       },
       {
         "date": "2026-12-09",
         "load": 0.0,
-        "ctl": 39.1,
+        "ctl": 38.8,
         "atl": 32.4,
-        "tsb": 6.7
+        "tsb": 6.4
       },
       {
         "date": "2026-12-10",
         "load": 49.9,
-        "ctl": 39.3,
+        "ctl": 39.0,
         "atl": 34.9,
-        "tsb": 4.5
+        "tsb": 4.2
       },
       {
         "date": "2026-12-11",
         "load": 13.6,
-        "ctl": 38.7,
+        "ctl": 38.4,
         "atl": 31.8,
-        "tsb": 6.9
+        "tsb": 6.6
       },
       {
         "date": "2026-12-12",
         "load": 0.0,
-        "ctl": 37.8,
+        "ctl": 37.5,
         "atl": 27.3,
-        "tsb": 10.5
+        "tsb": 10.2
       },
       {
         "date": "2026-12-13",
         "load": 0.0,
-        "ctl": 36.9,
+        "ctl": 36.6,
         "atl": 23.4,
-        "tsb": 13.5
+        "tsb": 13.2
+      },
+      {
+        "date": "2026-12-14",
+        "load": 0.0,
+        "ctl": 35.7,
+        "atl": 20.0,
+        "tsb": 15.7
       }
     ]
   },
@@ -917,30 +917,30 @@
     "ai_disclaimer": "AI-coacher (AI-Triathloncoach, AI-Fysioterapeut, AI-Nutritionist): Upplägget bygger på dina tröskelvärden och utgör inte medicinsk rådgivning."
   },
   "daily_overview": {
-    "date": "2026-12-13",
-    "updated_time": "19:15",
-    "meal_slot": 4,
+    "date": "2026-12-14",
+    "updated_time": "09:09",
+    "meal_slot": 2,
     "context_mode": "pre_workout",
     "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🟢 Frisk & Körklar",
     "rule_adjustments": [],
-    "training_short": "Styrka och bålstabilitet (45 min) • Styrka & bål/prehab (ej till utmattning)",
-    "training_detail": "Syfte: Skapa skadeförebyggande stabilitet i höfter och bål\nFunktionell styrketräning med fokus på chins, bålrotationer och höftstyrka.",
+    "training_short": "Simteknik och aerob grund (50 min) • Z2: Teknik & aerob uthållighet (ca 2100 m)",
+    "training_detail": "Syfte: Bygga vattenvana och effektivt frisim med låg belastning\nInled med 400m uppvärmning, följ upp med 1500m fokuserat frisim i jämnt tempo och avsluta med 200m avcirkulation.",
     "garmin_workout": {
-      "sport": "STYRKA",
-      "workoutName": "IM-Coach: Styrka och bålstabilitet",
+      "sport": "SIM",
+      "workoutName": "IM-Coach: Simteknik och aerob grund",
       "steps": [
         {
           "step": "Huvudpass",
-          "duration_min": 45,
-          "target": "Styrka & bål/prehab (ej till utmattning)"
+          "duration_min": 50,
+          "target": "Z2: Teknik & aerob uthållighet (ca 2100 m)"
         }
       ]
     },
-    "next_meal_title": "Nästa måltid: Middag & Kvällsmål",
-    "next_meal_short": "Kycklingfilé med ris, currysås och mangosallad (Dagsmål: 429g kolh / 140g prot)",
-    "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Fullkornsgröt med linfrön, äpple och lättmjölk\n• Lunch: Vegetarisk linsbiff med sötpotatispommes\n• Mellanmål: Kvarg med valnötter och honung\n• Middag: Kycklingfilé med ris, currysås och mangosallad",
-    "wise_insight": "Dagens pass (Skapa skadeförebyggande stabilitet i höfter och bål) bygger direkt mot ditt nästa 6-veckors delmål."
+    "next_meal_title": "Nästa måltid: Frukost",
+    "next_meal_short": "Morgonshot + havregrynsgröt med kikärtsprotein och bär (Dagsmål: 429g kolh / 140g prot)",
+    "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Morgonshot + havregrynsgröt med kikärtsprotein och bär\n• Lunch: Kycklingfilé med ris och wokade grönsaker\n• Mellanmål: Kvarg med skivad banan\n• Middag: Ugnsbakad lax med sötpotatispuré och sallad",
+    "wise_insight": "Dagens pass (Bygga vattenvana och effektivt frisim med låg belastning) bygger direkt mot ditt nästa 6-veckors delmål."
   },
   "latest_readiness": null,
   "latest_post_workout": {
