@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T09:09:00.680118+01:00",
+  "updated_at": "2026-12-15T06:30:53.156103+01:00",
   "goal_context": {
     "huvudmal": "Fulldistans Ironman (2027-08-15) – måltid under 12:00:00",
     "delmal_6_veckor": {
@@ -56,7 +56,7 @@
       }
     ],
     "delmal_6v": {
-      "nasta_testdatum": "2027-01-25",
+      "nasta_testdatum": "2027-01-26",
       "veckor_till_test": 6,
       "mal_ftp": "233 W",
       "status_ftp": "Efter (225 W mot mål 233 W)",
@@ -90,7 +90,7 @@
     "ftp_date": "2026-12-10",
     "lt_pace": "4:37 min/km",
     "lt_hr": 169,
-    "lt_date": "2026-12-14",
+    "lt_date": "2026-12-15",
     "weight_kg": 82.5,
     "race_date": "2027-08-15",
     "goal_time": "12:00:00",
@@ -104,7 +104,7 @@
     "baserad_pa_ftp_watt": 225,
     "ftp_datum": "2026-12-10",
     "baserad_pa_troskelfart": "4:37 min/km",
-    "troskelfart_datum": "2026-12-14",
+    "troskelfart_datum": "2026-12-15",
     "baserad_pa_lthr": 169,
     "cykel": {
       "Z1": {
@@ -178,20 +178,13 @@
   },
   "pmc_metrics": {
     "current": {
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "load": 0.0,
-      "ctl": 35.7,
-      "atl": 20.0,
-      "tsb": 15.7
+      "ctl": 35.6,
+      "atl": 20.8,
+      "tsb": 14.8
     },
     "series_42d": [
-      {
-        "date": "2026-11-03",
-        "load": 0.0,
-        "ctl": 29.3,
-        "atl": 31.2,
-        "tsb": -1.9
-      },
       {
         "date": "2026-11-04",
         "load": 155.4,
@@ -474,10 +467,17 @@
       },
       {
         "date": "2026-12-14",
+        "load": 29.5,
+        "ctl": 36.4,
+        "atl": 24.3,
+        "tsb": 12.2
+      },
+      {
+        "date": "2026-12-15",
         "load": 0.0,
-        "ctl": 35.7,
-        "atl": 20.0,
-        "tsb": 15.7
+        "ctl": 35.6,
+        "atl": 20.8,
+        "tsb": 14.8
       }
     ]
   },
@@ -619,6 +619,29 @@
         "actual_hr": "103 bpm"
       },
       "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nOnsdagens pass (Tidaholm Gång) avvek från schemats planerade styrka, men genomfördes klanderfritt som aktiv återhämtning. Durationen på 52 minuter (plan 45) och snittpulsen på 103 bpm (Z1) matchar perfekt målet för lågintensivt flöde utan belastning. Kadensen låg på stabila ~107 spm med en steglängd på ~90 cm. Aerobisk entydighet visar negativ pulsdrift (-17.8 %), vilket bekräftar att systemet var i viloläge och att hjärtat arbetade extremt effektivt utan trötthetsinducerad drift.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR-kvoten ligger lågt på 0.46, vilket indikerar en period med kontrollerad och låg belastning. HRV är stabilt inom den balanserade zonen (72 ms) och nattlig sömn (7.1 h, 85 poäng) stöder god återhämtning. Body Battery (nu 41, max 89) visar dock att gårdagens långa Zwift-pass (106 min) och daglig stress har kostat på. Ingen neuromuskulär skaderisk föreligger.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nResten av dagen kräver full fokus på fyllning av glykogendepåerna inför morgondagens aeroba distanslöpning. Inta en proteinrik måltid med kolhydrater enligt dagsplanen (429g kolhydrater / 140g protein). Prioritera tidig sänggång för att lyfta Body Battery över 70 till imorgon."
+    },
+    {
+      "activity_id": "25396048624",
+      "name": "Zwift - Volcano Circuit CCW in Watopia",
+      "sport": "virtual_ride",
+      "time": "2026-12-14 19:43:43",
+      "duration_min": 60.5,
+      "garmin_load": 29.5,
+      "rpe": null,
+      "srpe_load": null,
+      "comparison": {
+        "matched_day": "Onsdag",
+        "planned_title": "Styrketräning för kroppens bål och ben",
+        "planned_zone": "Z1",
+        "planned_min": 45,
+        "planned_target": "Styrka & bål/prehab (ej till utmattning)",
+        "planned_hr": "-",
+        "actual_min": 60.5,
+        "actual_power": "130 W (NP 130 W)",
+        "actual_pace": "-",
+        "actual_hr": "121 bpm"
+      },
+      "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nOnsdagens pass (utfört 14/12) avvek från schemat: planerad styrka byttes mot en virtuell cykelrunda på 60,5 min i Z2 (130 W NP, rakt i intervallet 126–169 W). Snittpulsen låg på låga 121 bpm och kadensen hölls på starka 98 rpm, vilket visar på god cirkulatorisk effektivitet och minimal neuromuskulär stress. \n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger nu på <b>1.81</b>, vilket är en röd flagg för för snabb belastningsökning. Även om biometrin visar toppnoteringar (98 i sömnpoäng, HRV 80 ms, Body Battery 100), innebär en ACWR nära 2.0 en markant förhöjd skaderisk vid ytterligare hårdträning.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nDagens återhämtningsbesked: <b>Total vila från högintensiv träning rekommenderas.</b> Prioritera rörlighet och strikt Z1-nivå framåt för att dämpa belastningskvoten. Följ upp med växtbaserat protein för att optimera återhämtningen."
     }
   ],
   "structured_weekly_plan": {
@@ -917,54 +940,67 @@
     "ai_disclaimer": "AI-coacher (AI-Triathloncoach, AI-Fysioterapeut, AI-Nutritionist): Upplägget bygger på dina tröskelvärden och utgör inte medicinsk rådgivning."
   },
   "daily_overview": {
-    "date": "2026-12-14",
-    "updated_time": "09:09",
-    "meal_slot": 2,
+    "date": "2026-12-15",
+    "updated_time": "06:30",
+    "meal_slot": 1,
     "context_mode": "pre_workout",
     "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🟢 Frisk & Körklar",
     "rule_adjustments": [],
-    "training_short": "Simteknik och aerob grund (50 min) • Z2: Teknik & aerob uthållighet (ca 2100 m)",
-    "training_detail": "Syfte: Bygga vattenvana och effektivt frisim med låg belastning\nInled med 400m uppvärmning, följ upp med 1500m fokuserat frisim i jämnt tempo och avsluta med 200m avcirkulation.",
+    "training_short": "Uthållighetspass på cykel (120 min) • Z2 (Uthållighet): 126-169 W",
+    "training_detail": "Syfte: Utveckla mitokondriell täthet och fettoxidation\nLångt och stabilt pass i fastställande z2 med fokus på jämn kadens och god sittställning.",
     "garmin_workout": {
-      "sport": "SIM",
-      "workoutName": "IM-Coach: Simteknik och aerob grund",
+      "sport": "CYCLING",
+      "workoutName": "IM-Coach: Uthållighetspass på cykel",
       "steps": [
         {
-          "step": "Huvudpass",
-          "duration_min": 50,
-          "target": "Z2: Teknik & aerob uthållighet (ca 2100 m)"
+          "step": "Uppvärmning",
+          "duration_min": 15,
+          "target": "Z1 (<125 W)"
+        },
+        {
+          "step": "Huvudblock (Z2)",
+          "duration_min": 95,
+          "target": "126-169 W (56-75% FTP)"
+        },
+        {
+          "step": "Nedvarvning",
+          "duration_min": 10,
+          "target": "Z1 (<125 W)"
         }
       ]
     },
     "next_meal_title": "Nästa måltid: Frukost",
-    "next_meal_short": "Morgonshot + havregrynsgröt med kikärtsprotein och bär (Dagsmål: 429g kolh / 140g prot)",
-    "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Morgonshot + havregrynsgröt med kikärtsprotein och bär\n• Lunch: Kycklingfilé med ris och wokade grönsaker\n• Mellanmål: Kvarg med skivad banan\n• Middag: Ugnsbakad lax med sötpotatispuré och sallad",
-    "wise_insight": "Dagens pass (Bygga vattenvana och effektivt frisim med låg belastning) bygger direkt mot ditt nästa 6-veckors delmål."
+    "next_meal_short": "Äggröra på 3 ägg med fullkornsrostad macka och avokado (Dagsmål: 594g kolh / 157g prot)",
+    "full_day_nutrition": "Dagens mål: 594 g kolhydrater / 157 g protein\n• Frukost: Äggröra på 3 ägg med fullkornsrostad macka och avokado\n• Lunch: Fullkornspasta med nötfärssås och riven parmesan\n• Mellanmål: Grekisk yoghurt med honung och nötter\n• Middag: Magert nötkött med ugnsrostade rotfrukter och äpplen",
+    "wise_insight": "Dagens pass (Utveckla mitokondriell täthet och fettoxidation) bygger direkt mot ditt nästa 6-veckors delmål."
   },
-  "latest_readiness": null,
+  "latest_readiness": {
+    "date": "2026-12-15",
+    "html": "<b>🟢 Frisk & Körklar</b>\n\n<b>🎯 Dagens träning:</b> Uthållighetspass på cykel (120 min) • Z2 (Uthållighet): 126-169 W\n<b>🍽️ Frukost & bränsle:</b> Äggröra på 3 ägg med fullkornsrostad macka och avokado (Dagsmål: 594g kolh / 157g prot)\n<b>💡 Dagens kloka insikt:</b> Dagens pass (Utveckla mitokondriell täthet och fettoxidation) bygger direkt mot ditt nästa 6-veckors delmål."
+  },
   "latest_post_workout": {
-    "activity_id": "25363521287",
-    "name": "Tidaholm Gång",
-    "sport": "walking",
-    "time": "2026-12-11 15:20:51",
-    "duration_min": 52.0,
-    "garmin_load": 13.6,
+    "activity_id": "25396048624",
+    "name": "Zwift - Volcano Circuit CCW in Watopia",
+    "sport": "virtual_ride",
+    "time": "2026-12-14 19:43:43",
+    "duration_min": 60.5,
+    "garmin_load": 29.5,
     "rpe": null,
     "srpe_load": null,
     "comparison": {
       "matched_day": "Onsdag",
-      "planned_title": "Funktionell styrka och bål",
+      "planned_title": "Styrketräning för kroppens bål och ben",
       "planned_zone": "Z1",
       "planned_min": 45,
       "planned_target": "Styrka & bål/prehab (ej till utmattning)",
       "planned_hr": "-",
-      "actual_min": 52.0,
-      "actual_power": "-",
+      "actual_min": 60.5,
+      "actual_power": "130 W (NP 130 W)",
       "actual_pace": "-",
-      "actual_hr": "103 bpm"
+      "actual_hr": "121 bpm"
     },
-    "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nOnsdagens pass (Tidaholm Gång) avvek från schemats planerade styrka, men genomfördes klanderfritt som aktiv återhämtning. Durationen på 52 minuter (plan 45) och snittpulsen på 103 bpm (Z1) matchar perfekt målet för lågintensivt flöde utan belastning. Kadensen låg på stabila ~107 spm med en steglängd på ~90 cm. Aerobisk entydighet visar negativ pulsdrift (-17.8 %), vilket bekräftar att systemet var i viloläge och att hjärtat arbetade extremt effektivt utan trötthetsinducerad drift.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR-kvoten ligger lågt på 0.46, vilket indikerar en period med kontrollerad och låg belastning. HRV är stabilt inom den balanserade zonen (72 ms) och nattlig sömn (7.1 h, 85 poäng) stöder god återhämtning. Body Battery (nu 41, max 89) visar dock att gårdagens långa Zwift-pass (106 min) och daglig stress har kostat på. Ingen neuromuskulär skaderisk föreligger.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nResten av dagen kräver full fokus på fyllning av glykogendepåerna inför morgondagens aeroba distanslöpning. Inta en proteinrik måltid med kolhydrater enligt dagsplanen (429g kolhydrater / 140g protein). Prioritera tidig sänggång för att lyfta Body Battery över 70 till imorgon."
+    "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nOnsdagens pass (utfört 14/12) avvek från schemat: planerad styrka byttes mot en virtuell cykelrunda på 60,5 min i Z2 (130 W NP, rakt i intervallet 126–169 W). Snittpulsen låg på låga 121 bpm och kadensen hölls på starka 98 rpm, vilket visar på god cirkulatorisk effektivitet och minimal neuromuskulär stress. \n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger nu på <b>1.81</b>, vilket är en röd flagg för för snabb belastningsökning. Även om biometrin visar toppnoteringar (98 i sömnpoäng, HRV 80 ms, Body Battery 100), innebär en ACWR nära 2.0 en markant förhöjd skaderisk vid ytterligare hårdträning.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nDagens återhämtningsbesked: <b>Total vila från högintensiv träning rekommenderas.</b> Prioritera rörlighet och strikt Z1-nivå framåt för att dämpa belastningskvoten. Följ upp med växtbaserat protein för att optimera återhämtningen."
   },
   "weekly_council_plan": {
     "created_at": "2026-12-13T19:15:03.725703+01:00",
