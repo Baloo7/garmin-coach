@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T14:23:25.547617+01:00",
+  "updated_at": "2026-12-16T22:53:18.865752+01:00",
   "goal_context": {
     "huvudmal": "Fulldistans Ironman (2027-08-15) – måltid under 12:00:00",
     "delmal_6_veckor": {
@@ -941,13 +941,13 @@
   },
   "daily_overview": {
     "date": "2026-12-16",
-    "updated_time": "14:23",
-    "meal_slot": 3,
-    "context_mode": "pre_workout",
-    "mode_label": "⚡ Före pass – Dagens uppladdning",
+    "updated_time": "22:53",
+    "meal_slot": 5,
+    "context_mode": "evening",
+    "mode_label": "🌙 Kvällsläge – Förberedelse inför morgondagen",
     "readiness_badge": "🟢 Frisk & Körklar",
     "rule_adjustments": [],
-    "training_short": "Styrketräning för kroppens bål och ben (45 min) • Styrka & bål/prehab (ej till utmattning)",
+    "training_short": "Imorgon (Torsdag): Aerobt distanspass löpning (60 min) • Rekommenderad sängtid: 22:15",
     "training_detail": "Syfte: Stärka upp leder och muskulatur inför den höga volymen\nFokus på basövningar såsom knäböj, rumänska marklyft samt core-stabilisering.",
     "garmin_workout": {
       "sport": "STYRKA",
@@ -960,10 +960,10 @@
         }
       ]
     },
-    "next_meal_title": "Nästa måltid: Mellanmål / Pre-pass",
-    "next_meal_short": "Keso med ananas (Dagsmål: 429g kolh / 140g prot)",
+    "next_meal_title": "Nästa måltid: Middag & Kvällsmål",
+    "next_meal_short": "Kycklinggryta med ris och broccoli samt 2 kiwi till efterrätt (Dagsmål: 429g kolh / 140g prot)",
     "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Smoothie med bär, spenat, kikärtsprotein och havregryn\n• Lunch: Quinoasallad med fetaost, kyckling och olivolja\n• Mellanmål: Keso med ananas\n• Middag: Kycklinggryta med ris och broccoli samt 2 kiwi till efterrätt",
-    "wise_insight": "Dagens pass (Stärka upp leder och muskulatur inför den höga volymen) bygger direkt mot ditt nästa 6-veckors delmål."
+    "wise_insight": "Lägg fram träningskläder och blanda morgondagens sportdryck ikväll så blir morgonstarten friktionsfri."
   },
   "latest_readiness": {
     "date": "2026-12-15",
