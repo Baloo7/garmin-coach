@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T02:58:32.096917+01:00",
+  "updated_at": "2026-12-16T14:23:25.547617+01:00",
   "goal_context": {
     "huvudmal": "Fulldistans Ironman (2027-08-15) – måltid under 12:00:00",
     "delmal_6_veckor": {
@@ -941,8 +941,8 @@
   },
   "daily_overview": {
     "date": "2026-12-16",
-    "updated_time": "02:58",
-    "meal_slot": 0,
+    "updated_time": "14:23",
+    "meal_slot": 3,
     "context_mode": "pre_workout",
     "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🟢 Frisk & Körklar",
@@ -960,8 +960,8 @@
         }
       ]
     },
-    "next_meal_title": "Nästa måltid: Frukost",
-    "next_meal_short": "Smoothie med bär, spenat, kikärtsprotein och havregryn (Dagsmål: 429g kolh / 140g prot)",
+    "next_meal_title": "Nästa måltid: Mellanmål / Pre-pass",
+    "next_meal_short": "Keso med ananas (Dagsmål: 429g kolh / 140g prot)",
     "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Smoothie med bär, spenat, kikärtsprotein och havregryn\n• Lunch: Quinoasallad med fetaost, kyckling och olivolja\n• Mellanmål: Keso med ananas\n• Middag: Kycklinggryta med ris och broccoli samt 2 kiwi till efterrätt",
     "wise_insight": "Dagens pass (Stärka upp leder och muskulatur inför den höga volymen) bygger direkt mot ditt nästa 6-veckors delmål."
   },
