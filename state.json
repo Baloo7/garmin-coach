@@ -6,7 +6,8 @@
     "25352529206",
     "25356554722",
     "25363521287",
-    "25396048624"
+    "25396048624",
+    "25420749879"
   ],
   "last_telegram_update_id": 0,
   "athlete_feedback": [],
@@ -171,6 +172,29 @@
         "actual_hr": "121 bpm"
       },
       "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nOnsdagens pass (utfört 14/12) avvek från schemat: planerad styrka byttes mot en virtuell cykelrunda på 60,5 min i Z2 (130 W NP, rakt i intervallet 126–169 W). Snittpulsen låg på låga 121 bpm och kadensen hölls på starka 98 rpm, vilket visar på god cirkulatorisk effektivitet och minimal neuromuskulär stress. \n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger nu på <b>1.81</b>, vilket är en röd flagg för för snabb belastningsökning. Även om biometrin visar toppnoteringar (98 i sömnpoäng, HRV 80 ms, Body Battery 100), innebär en ACWR nära 2.0 en markant förhöjd skaderisk vid ytterligare hårdträning.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nDagens återhämtningsbesked: <b>Total vila från högintensiv träning rekommenderas.</b> Prioritera rörlighet och strikt Z1-nivå framåt för att dämpa belastningskvoten. Följ upp med växtbaserat protein för att optimera återhämtningen."
+    },
+    {
+      "activity_id": "25420749879",
+      "name": "Zwift - New Workout",
+      "sport": "virtual_ride",
+      "time": "2026-12-17 05:36:33",
+      "duration_min": 60.2,
+      "garmin_load": 112.7,
+      "rpe": null,
+      "srpe_load": null,
+      "comparison": {
+        "matched_day": "Onsdag",
+        "planned_title": "Styrketräning för kroppens bål och ben",
+        "planned_zone": "Z1",
+        "planned_min": 45,
+        "planned_target": "Styrka & bål/prehab (ej till utmattning)",
+        "planned_hr": "-",
+        "actual_min": 60.2,
+        "actual_power": "180 W (NP 201 W)",
+        "actual_pace": "-",
+        "actual_hr": "144 bpm"
+      },
+      "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nDagens planerade onsdagspass var specifierat som styrka och bål (Z1), men genomfördes som ett intensivt virtuellt cykelpass på 60 minuter med snitteffekt 180 W (NP 201 W) och snittpuls på 144 bpm. Passet pressades upp i Z3 (Tempo) med intervaller upp till 229 W, vilket bryter helt mot schemat. Den höga pulsdriften på 13,2 % och en maxpuls på 169 bpm (exakt på laktattröskeln) avslöjar en betydande kardiovaskulär stress. Kadensen låg stabilt på 84 rpm, men passet var felkategoriserat gentemot dagens restitutionstyp.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nDin ACWR-kvot ligger alldeles för högt på <b>2.12</b> till följd av snabbt ökad träningsbelastning (205.7 AU senaste 7 dagarna mot föregående 96.9 AU). Trots god nattsömn (87 p) och en stabil HRV-status (78 ms, BALANCED) skapade detta oplanerade tröskelpass onödig belastning. Den akuta skaderisken ökar vid denna typ av oplanerade intensitetsökningar, särskilt inför kommande långpass.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nAvbryt alla tankar på mer intensitet idag. Resten av dagen kräver <i>strikt aktiv vila</i> och fokus på påfyllnad av glykogen samt vätska. Prioritera växtbaserat protein (exempelvis kikärtsprotein) för att dämpa inflammationsmarkörer. Planerat torsdagspass (aerobt distanspass löpning, Z2) bör hållas strikt i zon 2 utan avsteg – tillåt inga kompromisser med intensiteten."
     }
   ],
   "macro_log": [],
@@ -290,10 +314,10 @@
   "pmc_metrics": {
     "current": {
       "date": "2026-12-17",
-      "load": 0.0,
-      "ctl": 33.6,
-      "atl": 15.3,
-      "tsb": 18.3
+      "load": 112.7,
+      "ctl": 36.2,
+      "atl": 31.4,
+      "tsb": 4.9
     },
     "series_42d": [
       {
@@ -585,10 +609,10 @@
       },
       {
         "date": "2026-12-17",
-        "load": 0.0,
-        "ctl": 33.6,
-        "atl": 15.3,
-        "tsb": 18.3
+        "load": 112.7,
+        "ctl": 36.2,
+        "atl": 31.4,
+        "tsb": 4.9
       }
     ]
   },
@@ -1026,8 +1050,8 @@
   },
   "daily_overview": {
     "date": "2026-12-17",
-    "updated_time": "03:04",
-    "meal_slot": 0,
+    "updated_time": "09:44",
+    "meal_slot": 2,
     "context_mode": "pre_workout",
     "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🟢 Frisk & Körklar",
@@ -1065,12 +1089,12 @@
     "html": "<b>🟢 Frisk & Körklar</b>\n\n<b>🎯 Dagens träning:</b> Uthållighetspass på cykel (120 min) • Z2 (Uthållighet): 126-169 W\n<b>🍽️ Frukost & bränsle:</b> Äggröra på 3 ägg med fullkornsrostad macka och avokado (Dagsmål: 594g kolh / 157g prot)\n<b>💡 Dagens kloka insikt:</b> Dagens pass (Utveckla mitokondriell täthet och fettoxidation) bygger direkt mot ditt nästa 6-veckors delmål."
   },
   "latest_post_workout": {
-    "activity_id": "25396048624",
-    "name": "Zwift - Volcano Circuit CCW in Watopia",
+    "activity_id": "25420749879",
+    "name": "Zwift - New Workout",
     "sport": "virtual_ride",
-    "time": "2026-12-14 19:43:43",
-    "duration_min": 60.5,
-    "garmin_load": 29.5,
+    "time": "2026-12-17 05:36:33",
+    "duration_min": 60.2,
+    "garmin_load": 112.7,
     "rpe": null,
     "srpe_load": null,
     "comparison": {
@@ -1080,12 +1104,12 @@
       "planned_min": 45,
       "planned_target": "Styrka & bål/prehab (ej till utmattning)",
       "planned_hr": "-",
-      "actual_min": 60.5,
-      "actual_power": "130 W (NP 130 W)",
+      "actual_min": 60.2,
+      "actual_power": "180 W (NP 201 W)",
       "actual_pace": "-",
-      "actual_hr": "121 bpm"
+      "actual_hr": "144 bpm"
     },
-    "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nOnsdagens pass (utfört 14/12) avvek från schemat: planerad styrka byttes mot en virtuell cykelrunda på 60,5 min i Z2 (130 W NP, rakt i intervallet 126–169 W). Snittpulsen låg på låga 121 bpm och kadensen hölls på starka 98 rpm, vilket visar på god cirkulatorisk effektivitet och minimal neuromuskulär stress. \n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger nu på <b>1.81</b>, vilket är en röd flagg för för snabb belastningsökning. Även om biometrin visar toppnoteringar (98 i sömnpoäng, HRV 80 ms, Body Battery 100), innebär en ACWR nära 2.0 en markant förhöjd skaderisk vid ytterligare hårdträning.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nDagens återhämtningsbesked: <b>Total vila från högintensiv träning rekommenderas.</b> Prioritera rörlighet och strikt Z1-nivå framåt för att dämpa belastningskvoten. Följ upp med växtbaserat protein för att optimera återhämtningen."
+    "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nDagens planerade onsdagspass var specifierat som styrka och bål (Z1), men genomfördes som ett intensivt virtuellt cykelpass på 60 minuter med snitteffekt 180 W (NP 201 W) och snittpuls på 144 bpm. Passet pressades upp i Z3 (Tempo) med intervaller upp till 229 W, vilket bryter helt mot schemat. Den höga pulsdriften på 13,2 % och en maxpuls på 169 bpm (exakt på laktattröskeln) avslöjar en betydande kardiovaskulär stress. Kadensen låg stabilt på 84 rpm, men passet var felkategoriserat gentemot dagens restitutionstyp.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nDin ACWR-kvot ligger alldeles för högt på <b>2.12</b> till följd av snabbt ökad träningsbelastning (205.7 AU senaste 7 dagarna mot föregående 96.9 AU). Trots god nattsömn (87 p) och en stabil HRV-status (78 ms, BALANCED) skapade detta oplanerade tröskelpass onödig belastning. Den akuta skaderisken ökar vid denna typ av oplanerade intensitetsökningar, särskilt inför kommande långpass.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nAvbryt alla tankar på mer intensitet idag. Resten av dagen kräver <i>strikt aktiv vila</i> och fokus på påfyllnad av glykogen samt vätska. Prioritera växtbaserat protein (exempelvis kikärtsprotein) för att dämpa inflammationsmarkörer. Planerat torsdagspass (aerobt distanspass löpning, Z2) bör hållas strikt i zon 2 utan avsteg – tillåt inga kompromisser med intensiteten."
   },
-  "updated_at": "2026-12-17T03:04:12.188982+01:00"
+  "updated_at": "2026-12-17T09:44:37.552670+01:00"
 }
