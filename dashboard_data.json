@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T09:44:37.552670+01:00",
+  "updated_at": "2026-12-17T16:39:43.399972+01:00",
   "goal_context": {
     "huvudmal": "Fulldistans Ironman (2027-08-15) – måltid under 12:00:00",
     "delmal_6_veckor": {
@@ -964,13 +964,13 @@
   },
   "daily_overview": {
     "date": "2026-12-17",
-    "updated_time": "09:44",
-    "meal_slot": 2,
-    "context_mode": "pre_workout",
-    "mode_label": "⚡ Före pass – Dagens uppladdning",
+    "updated_time": "16:39",
+    "meal_slot": 4,
+    "context_mode": "post_workout",
+    "mode_label": "✅ Pass genomfört – Återhämtningsläge",
     "readiness_badge": "🟢 Frisk & Körklar",
     "rule_adjustments": [],
-    "training_short": "Aerobt distanspass löpning (60 min) • Z2 (Uthållighet): 5:15-5:55 min/km",
+    "training_short": "Klar med Zwift - New Workout (60.2 min). Fokus nu: återhämtning & kolhydratpåfyllning.",
     "training_detail": "Syfte: Förbättra löpekonomi och syreupptag utan slitage\nLugnt distanslöp i obruten zon 2 med fokus på avslappnat steg och god hållning.",
     "garmin_workout": {
       "sport": "RUNNING",
@@ -993,8 +993,8 @@
         }
       ]
     },
-    "next_meal_title": "Nästa måltid: Frukost",
-    "next_meal_short": "Havregrynsgröt med äpple, kanel och proteinpulver (Dagsmål: 429g kolh / 140g prot)",
+    "next_meal_title": "Nästa måltid: Mellanmål / Pre-pass",
+    "next_meal_short": "Riskakor med jordnötssmör (Dagsmål: 429g kolh / 140g prot)",
     "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Havregrynsgröt med äpple, kanel och proteinpulver\n• Lunch: Linssoppa med grovt bröd och kokt ägg\n• Mellanmål: Riskakor med jordnötssmör\n• Middag: Torskrygg med kokt potatis, äggsås och ärtor",
     "wise_insight": "Dagens pass (Förbättra löpekonomi och syreupptag utan slitage) bygger direkt mot ditt nästa 6-veckors delmål."
   },
