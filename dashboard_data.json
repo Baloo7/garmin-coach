@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T21:21:01.533407+01:00",
+  "updated_at": "2026-12-18T00:46:27.846167+01:00",
   "goal_context": {
     "huvudmal": "Fulldistans Ironman (2027-08-15) – måltid under 12:00:00",
     "delmal_6_veckor": {
@@ -56,7 +56,7 @@
       }
     ],
     "delmal_6v": {
-      "nasta_testdatum": "2027-01-28",
+      "nasta_testdatum": "2027-01-29",
       "veckor_till_test": 6,
       "mal_ftp": "233 W",
       "status_ftp": "Efter (225 W mot mål 233 W)",
@@ -90,7 +90,7 @@
     "ftp_date": "2026-12-10",
     "lt_pace": "4:37 min/km",
     "lt_hr": 169,
-    "lt_date": "2026-12-17",
+    "lt_date": "2026-12-18",
     "weight_kg": 82.5,
     "race_date": "2027-08-15",
     "goal_time": "12:00:00",
@@ -104,7 +104,7 @@
     "baserad_pa_ftp_watt": 225,
     "ftp_datum": "2026-12-10",
     "baserad_pa_troskelfart": "4:37 min/km",
-    "troskelfart_datum": "2026-12-17",
+    "troskelfart_datum": "2026-12-18",
     "baserad_pa_lthr": 169,
     "cykel": {
       "Z1": {
@@ -178,26 +178,19 @@
   },
   "pmc_metrics": {
     "current": {
-      "date": "2026-12-17",
-      "load": 118.2,
-      "ctl": 36.4,
-      "atl": 32.2,
-      "tsb": 4.2
+      "date": "2026-12-18",
+      "load": 0.0,
+      "ctl": 35.5,
+      "atl": 27.6,
+      "tsb": 7.9
     },
     "series_42d": [
-      {
-        "date": "2026-11-06",
-        "load": 0.0,
-        "ctl": 29.8,
-        "atl": 35.9,
-        "tsb": -6.1
-      },
       {
         "date": "2026-11-07",
         "load": 78.6,
         "ctl": 31.0,
         "atl": 42.0,
-        "tsb": -11.0
+        "tsb": -11.1
       },
       {
         "date": "2026-11-08",
@@ -209,7 +202,7 @@
       {
         "date": "2026-11-09",
         "load": 8.5,
-        "ctl": 32.0,
+        "ctl": 31.9,
         "atl": 43.8,
         "tsb": -11.9
       },
@@ -218,19 +211,19 @@
         "load": 93.0,
         "ctl": 33.4,
         "atl": 50.9,
-        "tsb": -17.4
+        "tsb": -17.5
       },
       {
         "date": "2026-11-11",
         "load": 161.3,
-        "ctl": 36.5,
+        "ctl": 36.4,
         "atl": 66.6,
         "tsb": -30.2
       },
       {
         "date": "2026-11-12",
         "load": 53.5,
-        "ctl": 36.9,
+        "ctl": 36.8,
         "atl": 64.8,
         "tsb": -27.9
       },
@@ -239,7 +232,7 @@
         "load": 0.0,
         "ctl": 36.0,
         "atl": 55.5,
-        "tsb": -19.5
+        "tsb": -19.6
       },
       {
         "date": "2026-11-14",
@@ -253,7 +246,7 @@
         "load": 147.0,
         "ctl": 38.9,
         "atl": 67.8,
-        "tsb": -28.8
+        "tsb": -28.9
       },
       {
         "date": "2026-11-16",
@@ -279,7 +272,7 @@
       {
         "date": "2026-11-19",
         "load": 0.0,
-        "ctl": 35.4,
+        "ctl": 35.3,
         "atl": 36.6,
         "tsb": -1.2
       },
@@ -288,7 +281,7 @@
         "load": 0.0,
         "ctl": 34.5,
         "atl": 31.3,
-        "tsb": 3.2
+        "tsb": 3.1
       },
       {
         "date": "2026-11-21",
@@ -321,14 +314,14 @@
       {
         "date": "2026-11-25",
         "load": 117.8,
-        "ctl": 40.4,
+        "ctl": 40.3,
         "atl": 59.2,
         "tsb": -18.9
       },
       {
         "date": "2026-11-26",
         "load": 31.2,
-        "ctl": 40.2,
+        "ctl": 40.1,
         "atl": 55.2,
         "tsb": -15.1
       },
@@ -344,7 +337,7 @@
         "load": 6.1,
         "ctl": 38.4,
         "atl": 41.5,
-        "tsb": -3.0
+        "tsb": -3.1
       },
       {
         "date": "2026-11-29",
@@ -428,7 +421,7 @@
         "load": 49.9,
         "ctl": 38.6,
         "atl": 34.9,
-        "tsb": 3.8
+        "tsb": 3.7
       },
       {
         "date": "2026-12-11",
@@ -470,7 +463,7 @@
         "load": 0.0,
         "ctl": 34.4,
         "atl": 17.8,
-        "tsb": 16.6
+        "tsb": 16.5
       },
       {
         "date": "2026-12-17",
@@ -478,6 +471,13 @@
         "ctl": 36.4,
         "atl": 32.2,
         "tsb": 4.2
+      },
+      {
+        "date": "2026-12-18",
+        "load": 0.0,
+        "ctl": 35.5,
+        "atl": 27.6,
+        "tsb": 7.9
       }
     ]
   },
@@ -963,40 +963,30 @@
     "ai_disclaimer": "AI-coacher (AI-Triathloncoach, AI-Fysioterapeut, AI-Nutritionist): Upplägget bygger på dina tröskelvärden och utgör inte medicinsk rådgivning."
   },
   "daily_overview": {
-    "date": "2026-12-17",
-    "updated_time": "21:20",
-    "meal_slot": 5,
-    "context_mode": "evening",
-    "mode_label": "🌙 Kvällsläge – Förberedelse inför morgondagen",
+    "date": "2026-12-18",
+    "updated_time": "00:46",
+    "meal_slot": 0,
+    "context_mode": "pre_workout",
+    "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🟢 Frisk & Körklar",
     "rule_adjustments": [],
-    "training_short": "Imorgon (Fredag): Simning med fokus på uthållighet (50 min) • Rekommenderad sängtid: 22:15",
-    "training_detail": "Syfte: Förbättra löpekonomi och syreupptag utan slitage\nLugnt distanslöp i obruten zon 2 med fokus på avslappnat steg och god hållning.",
+    "training_short": "Simning med fokus på uthållighet (50 min) • Z2: Teknik & aerob uthållighet (ca 2100 m)",
+    "training_detail": "Syfte: Effektivisera armtag och bibehålla vattenläge\nUppvärmning följt av serier med korta vilopauser och fokus på hög högt armbågsläge.",
     "garmin_workout": {
-      "sport": "RUNNING",
-      "workoutName": "IM-Coach: Aerobt distanspass löpning",
+      "sport": "SIM",
+      "workoutName": "IM-Coach: Simning med fokus på uthållighet",
       "steps": [
         {
-          "step": "Uppvärmning",
-          "duration_min": 12,
-          "target": "Z1 (>5:55 min/km)"
-        },
-        {
-          "step": "Huvudblock (Z2)",
-          "duration_min": 39,
-          "target": "5:15-5:55 min/km (137-150 bpm)"
-        },
-        {
-          "step": "Nedvarvning",
-          "duration_min": 9,
-          "target": "Z1 (>5:55 min/km)"
+          "step": "Huvudpass",
+          "duration_min": 50,
+          "target": "Z2: Teknik & aerob uthållighet (ca 2100 m)"
         }
       ]
     },
-    "next_meal_title": "Nästa måltid: Middag & Kvällsmål",
-    "next_meal_short": "Torskrygg med kokt potatis, äggsås och ärtor (Dagsmål: 429g kolh / 140g prot)",
-    "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Havregrynsgröt med äpple, kanel och proteinpulver\n• Lunch: Linssoppa med grovt bröd och kokt ägg\n• Mellanmål: Riskakor med jordnötssmör\n• Middag: Torskrygg med kokt potatis, äggsås och ärtor",
-    "wise_insight": "Lägg fram träningskläder och blanda morgondagens sportdryck ikväll så blir morgonstarten friktionsfri."
+    "next_meal_title": "Nästa måltid: Frukost",
+    "next_meal_short": "Omelett med svamp och spenat samt ett glas apelsinjuice (Dagsmål: 429g kolh / 140g prot)",
+    "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Omelett med svamp och spenat samt ett glas apelsinjuice\n• Lunch: Kycklingwrap med fullkornstortilla och avokadoröra\n• Mellanmål: Kvarg med bär\n• Middag: Flankstek med ugnspotatis och grön sparris",
+    "wise_insight": "Dagens pass (Effektivisera armtag och bibehålla vattenläge) bygger direkt mot ditt nästa 6-veckors delmål."
   },
   "latest_readiness": {
     "date": "2026-12-15",
