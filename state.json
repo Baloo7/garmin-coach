@@ -1099,13 +1099,13 @@
   },
   "daily_overview": {
     "date": "2026-12-18",
-    "updated_time": "17:38",
-    "meal_slot": 4,
-    "context_mode": "pre_workout",
-    "mode_label": "⚡ Före pass – Dagens uppladdning",
+    "updated_time": "21:57",
+    "meal_slot": 5,
+    "context_mode": "evening",
+    "mode_label": "🌙 Kvällsläge – Förberedelse inför morgondagen",
     "readiness_badge": "🟢 Frisk & Körklar",
     "rule_adjustments": [],
-    "training_short": "Simning med fokus på uthållighet (50 min) • Z2: Teknik & aerob uthållighet (ca 2100 m)",
+    "training_short": "Imorgon (Lördag): Långpass löpning (105 min) • Rekommenderad sängtid: 21:45",
     "training_detail": "Syfte: Effektivisera armtag och bibehålla vattenläge\nUppvärmning följt av serier med korta vilopauser och fokus på hög högt armbågsläge.",
     "garmin_workout": {
       "sport": "SIM",
@@ -1121,7 +1121,7 @@
     "next_meal_title": "Nästa måltid: Middag & Kvällsmål",
     "next_meal_short": "Flankstek med ugnspotatis och grön sparris (Dagsmål: 429g kolh / 140g prot)",
     "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Omelett med svamp och spenat samt ett glas apelsinjuice\n• Lunch: Kycklingwrap med fullkornstortilla och avokadoröra\n• Mellanmål: Kvarg med bär\n• Middag: Flankstek med ugnspotatis och grön sparris",
-    "wise_insight": "Dagens pass (Effektivisera armtag och bibehålla vattenläge) bygger direkt mot ditt nästa 6-veckors delmål."
+    "wise_insight": "Lägg fram träningskläder och blanda morgondagens sportdryck ikväll så blir morgonstarten friktionsfri."
   },
   "latest_readiness": {
     "date": "2026-12-15",
@@ -1150,5 +1150,5 @@
     },
     "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nOnsdagens schemalagda 45-minuters styrkepass genomfördes som två separata block: 34 minuter styrka följt av 23,8 minuters promenad (\"Tidaholm Gång\"). Gångpasset hölls perfekt i Z1 med en snittpuls på 78 bpm. Kadensen låg på låga ~88 spm, vilket är helt normalt för lugn återhämtningsgång. Dagens totala träningsvolym är dock extremt hög med tre pass samma dag (morgoncykel 60 min, kvällsstyrka och kvällsgång).\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nDin ACWR ligger på 1.1, vilket indikerar en kontrollerad belastningsökning, men dagens biometri skriker akut överbelastning. Med ett Body Battery på fatala 26 (efter att ha nått 100) och en maxstress på 99 under dygnet är det centrala nervsystemet hårt pressat. Kombinerat med dubbla pass sent på kvällen (avslut i princip kl 20:30) riskerar detta att störa nattsömnen och försämra det starka HRV-värdet (78). \n\n<b>🥗 Återhämtning & Nästa Steg</b>\n<i>Total vilja från all träning resten av dagen och kvällen.</i> Gå i säng tidigt för att rädda återhämtningen. Prioritera vätska och växtbaserat protein (för att stötta muskelreparationen efter dubbelpassen). Torsdagens planerade aeroba distanspass på cykel eller löpning måste utvärderas noggrant i morgon bitti utifrån dagsfärsk vilopuls och HRV."
   },
-  "updated_at": "2026-12-18T17:38:05.071906+01:00"
+  "updated_at": "2026-12-18T21:57:09.441376+01:00"
 }
