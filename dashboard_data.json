@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T01:12:12.556301+01:00",
+  "updated_at": "2026-12-19T06:36:56.193097+01:00",
   "goal_context": {
     "huvudmal": "Fulldistans Ironman (2027-08-15) – måltid under 12:00:00",
     "delmal_6_veckor": {
@@ -964,8 +964,8 @@
   },
   "daily_overview": {
     "date": "2026-12-19",
-    "updated_time": "01:12",
-    "meal_slot": 0,
+    "updated_time": "06:36",
+    "meal_slot": 1,
     "context_mode": "pre_workout",
     "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🟢 Frisk & Körklar",
@@ -999,8 +999,8 @@
     "wise_insight": "Dagens pass (Träna muskulär uthållighet och fettförbränning över tid) bygger direkt mot ditt nästa 6-veckors delmål."
   },
   "latest_readiness": {
-    "date": "2026-12-15",
-    "html": "<b>🟢 Frisk & Körklar</b>\n\n<b>🎯 Dagens träning:</b> Uthållighetspass på cykel (120 min) • Z2 (Uthållighet): 126-169 W\n<b>🍽️ Frukost & bränsle:</b> Äggröra på 3 ägg med fullkornsrostad macka och avokado (Dagsmål: 594g kolh / 157g prot)\n<b>💡 Dagens kloka insikt:</b> Dagens pass (Utveckla mitokondriell täthet och fettoxidation) bygger direkt mot ditt nästa 6-veckors delmål."
+    "date": "2026-12-19",
+    "html": "<b>🟢 Frisk & Körklar</b>\n\n<b>🎯 Dagens träning:</b> Långpass löpning (105 min) • Z2 (Uthållighet): 5:15-5:55 min/km\n<b>🍽️ Frukost & bränsle:</b> Pannkakor på havre och ägg med färska bär (Dagsmål: 594g kolh / 157g prot)\n<b>💡 Dagens kloka insikt:</b> Dagens pass (Träna muskulär uthållighet och fettförbränning över tid) bygger direkt mot ditt nästa 6-veckors delmål."
   },
   "latest_post_workout": {
     "activity_id": "25427528734",
