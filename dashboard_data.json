@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T21:03:19.561018+01:00",
+  "updated_at": "2026-12-20T00:18:16.448155+01:00",
   "goal_context": {
     "huvudmal": "Fulldistans Ironman (2027-08-15) – måltid under 12:00:00",
     "delmal_6_veckor": {
@@ -7,7 +7,7 @@
       "troskelfart": "4:32",
       "sim_meter": 3000
     },
-    "veckor_kvar_till_start": 34,
+    "veckor_kvar_till_start": 33,
     "aktuell_periodiseringsfas": "Grundträning (Base): Jämn aerob bas, mitokondriell täthet, styrka och teknik/kadens.",
     "atletens_nuvarande_niva_och_struktur": {
       "fysisk_profil": "31-årig man, ca 82.5 kg, hög träningsvana och god grundkondition.",
@@ -31,7 +31,7 @@
   "phase_roadmap": {
     "race_date": "2027-08-15",
     "goal_time": "12:00:00",
-    "weeks_left": 34,
+    "weeks_left": 33,
     "current_phase": "Grundträning (Base)",
     "faser_baklanges": [
       {
@@ -56,8 +56,8 @@
       }
     ],
     "delmal_6v": {
-      "nasta_testdatum": "2027-01-30",
-      "veckor_till_test": 6,
+      "nasta_testdatum": "2027-01-24",
+      "veckor_till_test": 5,
       "mal_ftp": "233 W",
       "status_ftp": "Efter (225 W mot mål 233 W)",
       "mal_troskelfart": "4:32/km",
@@ -90,7 +90,7 @@
     "ftp_date": "2026-12-10",
     "lt_pace": "4:37 min/km",
     "lt_hr": 169,
-    "lt_date": "2026-12-19",
+    "lt_date": "2026-12-20",
     "weight_kg": 82.5,
     "race_date": "2027-08-15",
     "goal_time": "12:00:00",
@@ -104,7 +104,7 @@
     "baserad_pa_ftp_watt": 225,
     "ftp_datum": "2026-12-10",
     "baserad_pa_troskelfart": "4:37 min/km",
-    "troskelfart_datum": "2026-12-19",
+    "troskelfart_datum": "2026-12-20",
     "baserad_pa_lthr": 169,
     "cykel": {
       "Z1": {
@@ -178,20 +178,13 @@
   },
   "pmc_metrics": {
     "current": {
-      "date": "2026-12-19",
-      "load": 2.6,
-      "ctl": 33.5,
-      "atl": 24.0,
-      "tsb": 9.5
+      "date": "2026-12-20",
+      "load": 0.0,
+      "ctl": 32.7,
+      "atl": 20.8,
+      "tsb": 11.9
     },
     "series_42d": [
-      {
-        "date": "2026-11-08",
-        "load": 96.0,
-        "ctl": 29.2,
-        "atl": 49.6,
-        "tsb": -20.4
-      },
       {
         "date": "2026-11-09",
         "load": 8.5,
@@ -225,7 +218,7 @@
         "load": 0.0,
         "ctl": 33.0,
         "atl": 55.5,
-        "tsb": -22.4
+        "tsb": -22.5
       },
       {
         "date": "2026-11-14",
@@ -244,7 +237,7 @@
       {
         "date": "2026-11-16",
         "load": 0.0,
-        "ctl": 35.3,
+        "ctl": 35.2,
         "atl": 58.1,
         "tsb": -22.8
       },
@@ -253,7 +246,7 @@
         "load": 0.0,
         "ctl": 34.4,
         "atl": 49.8,
-        "tsb": -15.3
+        "tsb": -15.4
       },
       {
         "date": "2026-11-18",
@@ -316,7 +309,7 @@
         "load": 31.2,
         "ctl": 38.0,
         "atl": 55.2,
-        "tsb": -17.2
+        "tsb": -17.3
       },
       {
         "date": "2026-11-27",
@@ -342,7 +335,7 @@
       {
         "date": "2026-11-30",
         "load": 96.7,
-        "ctl": 40.3,
+        "ctl": 40.2,
         "atl": 61.7,
         "tsb": -21.5
       },
@@ -356,9 +349,9 @@
       {
         "date": "2026-12-02",
         "load": 104.7,
-        "ctl": 40.9,
+        "ctl": 40.8,
         "atl": 60.3,
-        "tsb": -19.4
+        "tsb": -19.5
       },
       {
         "date": "2026-12-03",
@@ -386,7 +379,7 @@
         "load": 0.0,
         "ctl": 37.1,
         "atl": 32.5,
-        "tsb": 4.6
+        "tsb": 4.5
       },
       {
         "date": "2026-12-07",
@@ -474,37 +467,21 @@
       },
       {
         "date": "2026-12-19",
-        "load": 2.6,
+        "load": 4.8,
         "ctl": 33.5,
-        "atl": 24.0,
-        "tsb": 9.5
+        "atl": 24.3,
+        "tsb": 9.2
+      },
+      {
+        "date": "2026-12-20",
+        "load": 0.0,
+        "ctl": 32.7,
+        "atl": 20.8,
+        "tsb": 11.9
       }
     ]
   },
   "workout_logs": [
-    {
-      "activity_id": "25352529206",
-      "name": "Tidaholm Gång",
-      "sport": "walking",
-      "time": "2026-12-10 14:00:41",
-      "duration_min": 21.4,
-      "garmin_load": 4.6,
-      "rpe": null,
-      "srpe_load": null,
-      "comparison": {
-        "matched_day": "Onsdag",
-        "planned_title": "Funktionell styrka och bål",
-        "planned_zone": "Z1",
-        "planned_min": 45,
-        "planned_target": "Styrka & bål/prehab (ej till utmattning)",
-        "planned_hr": "-",
-        "actual_min": 21.4,
-        "actual_power": "-",
-        "actual_pace": "-",
-        "actual_hr": "88 bpm"
-      },
-      "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nDagens pass avvek markant från planen. Istället för 45 minuters funktionell styrka och bål genomfördes endast 21.4 minuters promenad (snittpuls 88 bpm). Dock avslöjar historiken ett massivt <i>Zwift-pass på 106 minuter</i> samma dag. Gångpasset fungerade enbart som en kort avkokning. Kadensen på ~102 spm och steglängden på ~95 cm ligger helt i linje med lågintensiv förflyttning.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nMed dubbla pass under onsdagen (total träningsbelastning sköt i höjden) är kroppen pressad. Sömnen låg på svaga 5.6 h (poäng 68) och Body Battery är nere på kritiska 16. Trots att HRV-status är <i>BALANCED</i> (51 ms) indikerar den låga energinivåer och hög ackumulerad trötthet. ACWR ligger lågt på 0.42, men den akuta dagsbelastningen kräver omedelbar respekt för att undvika överträning.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nStrikt vila resten av dagen. Inga fler påhittade pass. Prioritera kolhydratpåfyllning och vätska för att återställa glykogendepåerna efter de drygt 2 timmarna på cykeln. Gå i säng tidigt för att säkra minst 8 timmars sömn inatt."
-    },
     {
       "activity_id": "25356554722",
       "name": "Zwift - Beach Island Loop in Watopia",
@@ -665,11 +642,34 @@
         "actual_hr": "85 bpm"
       },
       "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nOnsdagens styrkepass genomfördes på 29 minuter mot planerat 45 minuter, med en snittpuls på låga 85 bpm. Passet hölls strikt i Z1 vilket helt följer intentionen (\"ej till utmattning\"). Den korta durationen kompenserar dock för det lågintensiva upplägget, men volymen nådde inte全 target. Inga avvikelser i biomekanik då det rör sig om ren styrka/prehab sent på kvällen.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger tryggt på 0.94 och biometrin visar stark återhämtning med 8.7 timmars sömn (95 poäng) och stabil HRV (69, status BALANCED). Den neuromuskulära belastningen från styrketräningen är hanterbar tack vare låg träningsbelastning (Load 2.6). Ingen överhängande skaderisk, men sen träningsstart (kl 20:17) kan störa dygnsrytmen något.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nDirekt återhämtning: Prioritera protein och vätskeersättning efter kvällspasset. Resten av dagen innebär full vila för att ladda om inför torsdagens aeroba distanspass i löpning (60 min Z2). Sova i tid för att optimera morgondagens insats."
+    },
+    {
+      "activity_id": "25447296179",
+      "name": "Tidaholm Gång",
+      "sport": "walking",
+      "time": "2026-12-19 21:08:32",
+      "duration_min": 23.4,
+      "garmin_load": 2.2,
+      "rpe": null,
+      "srpe_load": null,
+      "comparison": {
+        "matched_day": "Onsdag",
+        "planned_title": "Styrketräning för kroppens bål och ben",
+        "planned_zone": "Z1",
+        "planned_min": 45,
+        "planned_target": "Styrka & bål/prehab (ej till utmattning)",
+        "planned_hr": "-",
+        "actual_min": 23.4,
+        "actual_power": "-",
+        "actual_pace": "-",
+        "actual_hr": "68 bpm"
+      },
+      "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nGårdagens onsdagspass (styrka + kvällspromenad) avvek kraftigt från planerad volym: 23 minuter i stället för 45 minuter. Intensiteten var dock korrekt i Z1 (snittpuls 68 bpm). Biomekaniskt såg vi en lägre kadens initialt (73 spm) som ökade till 96 spm under andra halvan, vilket tyder på en forcerad avslutning i mörker snarare än ett kontrollerat återhämtningsflöde.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger på trygga 0.95 och status är 🟢 Frisk & Körklar. Du har dock staplat sex pass senaste 7 dagarna, inklusive tung styrka kvällen innan gångpasset. Den ackumulerade neuromuskulära tröttheten i ben och bål är påtaglig. Risken är att du tullar på kvaliteten i kommande nyckelpass om inte vila prioriteras.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nTräna INTE mer i dag. Fokusera på fullständig vila från hård träning, adekvat vätskeintag och kolhydratpåfyllning enligt plan. Sov ut och prioritera proteiner för att accelerera den neuromuskulära återhämtningen."
     }
   ],
   "structured_weekly_plan": {
     "created_at": "2026-12-13T19:15:03.725703+01:00",
-    "weeks_left": 34,
+    "weeks_left": 33,
     "phase": "Grundträning (Base): Jämn aerob bas, mitokondriell täthet, styrka och teknik/kadens.",
     "ftp_watt": 225,
     "ftp_date": "2026-12-10",
@@ -963,52 +963,42 @@
     "ai_disclaimer": "AI-coacher (AI-Triathloncoach, AI-Fysioterapeut, AI-Nutritionist): Upplägget bygger på dina tröskelvärden och utgör inte medicinsk rådgivning."
   },
   "daily_overview": {
-    "date": "2026-12-19",
-    "updated_time": "21:03",
-    "meal_slot": 5,
-    "context_mode": "evening",
-    "mode_label": "🌙 Kvällsläge – Förberedelse inför morgondagen",
+    "date": "2026-12-20",
+    "updated_time": "00:18",
+    "meal_slot": 0,
+    "context_mode": "pre_workout",
+    "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🟢 Frisk & Körklar",
     "rule_adjustments": [],
-    "training_short": "Imorgon (Söndag): Styrka och bålstabilitet (45 min) • Rekommenderad sängtid: 22:15",
-    "training_detail": "Syfte: Träna muskulär uthållighet och fettförbränning över tid\nLängre pass i kontrollerad zon 2. Fokusera på vätske- och energintag under passet.",
+    "training_short": "Styrka och bålstabilitet (45 min) • Styrka & bål/prehab (ej till utmattning)",
+    "training_detail": "Syfte: Skapa skadeförebyggande stabilitet i höfter och bål\nFunktionell styrketräning med fokus på chins, bålrotationer och höftstyrka.",
     "garmin_workout": {
-      "sport": "RUNNING",
-      "workoutName": "IM-Coach: Långpass löpning",
+      "sport": "STYRKA",
+      "workoutName": "IM-Coach: Styrka och bålstabilitet",
       "steps": [
         {
-          "step": "Uppvärmning",
-          "duration_min": 15,
-          "target": "Z1 (>5:55 min/km)"
-        },
-        {
-          "step": "Huvudblock (Z2)",
-          "duration_min": 80,
-          "target": "5:15-5:55 min/km (137-150 bpm)"
-        },
-        {
-          "step": "Nedvarvning",
-          "duration_min": 10,
-          "target": "Z1 (>5:55 min/km)"
+          "step": "Huvudpass",
+          "duration_min": 45,
+          "target": "Styrka & bål/prehab (ej till utmattning)"
         }
       ]
     },
-    "next_meal_title": "Nästa måltid: Middag & Kvällsmål",
-    "next_meal_short": "Fläskfilé med ugnsrostad potatis och rödvinssås samt kiwi (Dagsmål: 594g kolh / 157g prot)",
-    "full_day_nutrition": "Dagens mål: 594 g kolhydrater / 157 g protein\n• Frukost: Pannkakor på havre och ägg med färska bär\n• Lunch: Ugnsbakad lax med quinoa och tzatziki\n• Mellanmål: Proteindryck och en banan\n• Middag: Fläskfilé med ugnsrostad potatis och rödvinssås samt kiwi",
-    "wise_insight": "Lägg fram träningskläder och blanda morgondagens sportdryck ikväll så blir morgonstarten friktionsfri."
+    "next_meal_title": "Nästa måltid: Frukost",
+    "next_meal_short": "Fullkornsgröt med linfrön, äpple och lättmjölk (Dagsmål: 429g kolh / 140g prot)",
+    "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Fullkornsgröt med linfrön, äpple och lättmjölk\n• Lunch: Vegetarisk linsbiff med sötpotatispommes\n• Mellanmål: Kvarg med valnötter och honung\n• Middag: Kycklingfilé med ris, currysås och mangosallad",
+    "wise_insight": "Dagens pass (Skapa skadeförebyggande stabilitet i höfter och bål) bygger direkt mot ditt nästa 6-veckors delmål."
   },
   "latest_readiness": {
     "date": "2026-12-19",
     "html": "<b>🟢 Frisk & Körklar</b>\n\n<b>🎯 Dagens träning:</b> Långpass löpning (105 min) • Z2 (Uthållighet): 5:15-5:55 min/km\n<b>🍽️ Frukost & bränsle:</b> Pannkakor på havre och ägg med färska bär (Dagsmål: 594g kolh / 157g prot)\n<b>💡 Dagens kloka insikt:</b> Dagens pass (Träna muskulär uthållighet och fettförbränning över tid) bygger direkt mot ditt nästa 6-veckors delmål."
   },
   "latest_post_workout": {
-    "activity_id": "25447034165",
-    "name": "Styrka",
-    "sport": "strength_training",
-    "time": "2026-12-19 20:17:12",
-    "duration_min": 29.1,
-    "garmin_load": 2.6,
+    "activity_id": "25447296179",
+    "name": "Tidaholm Gång",
+    "sport": "walking",
+    "time": "2026-12-19 21:08:32",
+    "duration_min": 23.4,
+    "garmin_load": 2.2,
     "rpe": null,
     "srpe_load": null,
     "comparison": {
@@ -1018,16 +1008,16 @@
       "planned_min": 45,
       "planned_target": "Styrka & bål/prehab (ej till utmattning)",
       "planned_hr": "-",
-      "actual_min": 29.1,
+      "actual_min": 23.4,
       "actual_power": "-",
       "actual_pace": "-",
-      "actual_hr": "85 bpm"
+      "actual_hr": "68 bpm"
     },
-    "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nOnsdagens styrkepass genomfördes på 29 minuter mot planerat 45 minuter, med en snittpuls på låga 85 bpm. Passet hölls strikt i Z1 vilket helt följer intentionen (\"ej till utmattning\"). Den korta durationen kompenserar dock för det lågintensiva upplägget, men volymen nådde inte全 target. Inga avvikelser i biomekanik då det rör sig om ren styrka/prehab sent på kvällen.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger tryggt på 0.94 och biometrin visar stark återhämtning med 8.7 timmars sömn (95 poäng) och stabil HRV (69, status BALANCED). Den neuromuskulära belastningen från styrketräningen är hanterbar tack vare låg träningsbelastning (Load 2.6). Ingen överhängande skaderisk, men sen träningsstart (kl 20:17) kan störa dygnsrytmen något.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nDirekt återhämtning: Prioritera protein och vätskeersättning efter kvällspasset. Resten av dagen innebär full vila för att ladda om inför torsdagens aeroba distanspass i löpning (60 min Z2). Sova i tid för att optimera morgondagens insats."
+    "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nGårdagens onsdagspass (styrka + kvällspromenad) avvek kraftigt från planerad volym: 23 minuter i stället för 45 minuter. Intensiteten var dock korrekt i Z1 (snittpuls 68 bpm). Biomekaniskt såg vi en lägre kadens initialt (73 spm) som ökade till 96 spm under andra halvan, vilket tyder på en forcerad avslutning i mörker snarare än ett kontrollerat återhämtningsflöde.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger på trygga 0.95 och status är 🟢 Frisk & Körklar. Du har dock staplat sex pass senaste 7 dagarna, inklusive tung styrka kvällen innan gångpasset. Den ackumulerade neuromuskulära tröttheten i ben och bål är påtaglig. Risken är att du tullar på kvaliteten i kommande nyckelpass om inte vila prioriteras.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nTräna INTE mer i dag. Fokusera på fullständig vila från hård träning, adekvat vätskeintag och kolhydratpåfyllning enligt plan. Sov ut och prioritera proteiner för att accelerera den neuromuskulära återhämtningen."
   },
   "weekly_council_plan": {
     "created_at": "2026-12-13T19:15:03.725703+01:00",
-    "summary_html": "<b>🏛️ AI-Expertrådets Veckoplan (34 veckor kvar till IM)</b>\n<i>Baserad på FTP 225 W (2026-12-10) & tröskelfart 4:37 min/km</i>\n<i>Total volym: 7.9 h (Cykel 2.0h, Löp 2.8h, Sim 1.7h, Styrka 1.5h)</i>\n\n<b>🎯 Veckans Fokus</b>\n• Jämn och stabil aerob bas utan överbelastning\n• Optimerad återhämtning med växtbaserat protein\n• Balanserad fördelning mellan simning, cykel och löpning\n\n<b>📅 Träningsschema (Mån–Sön)</b>\n• <b>Måndag:</b> Simteknik och aerob grund (50 min) – Z2: Teknik & aerob uthållighet (ca 2100 m) <i>[429g kolh / 140g prot]</i>\n• <b>Tisdag:</b> Uthållighetspass på cykel (120 min) – Z2 (Uthållighet): 126-169 W <i>[594g kolh / 157g prot]</i>\n• <b>Onsdag:</b> Styrketräning för kroppens bål och ben (45 min) – Styrka & bål/prehab (ej till utmattning) <i>[429g kolh / 140g prot]</i>\n• <b>Torsdag:</b> Aerobt distanspass löpning (60 min) – Z2 (Uthållighet): 5:15-5:55 min/km <i>[429g kolh / 140g prot]</i>\n• <b>Fredag:</b> Simning med fokus på uthållighet (50 min) – Z2: Teknik & aerob uthållighet (ca 2100 m) <i>[429g kolh / 140g prot]</i>\n• <b>Lördag:</b> Långpass löpning (105 min) – Z2 (Uthållighet): 5:15-5:55 min/km <i>[594g kolh / 157g prot]</i>\n• <b>Söndag:</b> Styrka och bålstabilitet (45 min) – Styrka & bål/prehab (ej till utmattning) <i>[429g kolh / 140g prot]</i>\n\n<b>🔬 Veckans Forskningsinsikt</b>\nTillskott av kikärtsproteinhydrolysat efter träning kan bidra till att dämpa markörer för muskelskada och inflammation (som LDH och CRP) hos uthållighetsidrottare. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/42828502/\">PubMed 42828502</a>)"
+    "summary_html": "<b>🏛️ AI-Expertrådets Veckoplan (33 veckor kvar till IM)</b>\n<i>Baserad på FTP 225 W (2026-12-10) & tröskelfart 4:37 min/km</i>\n<i>Total volym: 7.9 h (Cykel 2.0h, Löp 2.8h, Sim 1.7h, Styrka 1.5h)</i>\n\n<b>🎯 Veckans Fokus</b>\n• Jämn och stabil aerob bas utan överbelastning\n• Optimerad återhämtning med växtbaserat protein\n• Balanserad fördelning mellan simning, cykel och löpning\n\n<b>📅 Träningsschema (Mån–Sön)</b>\n• <b>Måndag:</b> Simteknik och aerob grund (50 min) – Z2: Teknik & aerob uthållighet (ca 2100 m) <i>[429g kolh / 140g prot]</i>\n• <b>Tisdag:</b> Uthållighetspass på cykel (120 min) – Z2 (Uthållighet): 126-169 W <i>[594g kolh / 157g prot]</i>\n• <b>Onsdag:</b> Styrketräning för kroppens bål och ben (45 min) – Styrka & bål/prehab (ej till utmattning) <i>[429g kolh / 140g prot]</i>\n• <b>Torsdag:</b> Aerobt distanspass löpning (60 min) – Z2 (Uthållighet): 5:15-5:55 min/km <i>[429g kolh / 140g prot]</i>\n• <b>Fredag:</b> Simning med fokus på uthållighet (50 min) – Z2: Teknik & aerob uthållighet (ca 2100 m) <i>[429g kolh / 140g prot]</i>\n• <b>Lördag:</b> Långpass löpning (105 min) – Z2 (Uthållighet): 5:15-5:55 min/km <i>[594g kolh / 157g prot]</i>\n• <b>Söndag:</b> Styrka och bålstabilitet (45 min) – Styrka & bål/prehab (ej till utmattning) <i>[429g kolh / 140g prot]</i>\n\n<b>🔬 Veckans Forskningsinsikt</b>\nTillskott av kikärtsproteinhydrolysat efter träning kan bidra till att dämpa markörer för muskelskada och inflammation (som LDH och CRP) hos uthållighetsidrottare. (<a href=\"https://pubmed.ncbi.nlm.nih.gov/42828502/\">PubMed 42828502</a>)"
   },
   "athlete_feedback": [],
   "macro_log": []
