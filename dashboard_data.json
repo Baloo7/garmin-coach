@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T12:35:05.200115+01:00",
+  "updated_at": "2026-12-19T17:37:06.567486+01:00",
   "goal_context": {
     "huvudmal": "Fulldistans Ironman (2027-08-15) – måltid under 12:00:00",
     "delmal_6_veckor": {
@@ -964,8 +964,8 @@
   },
   "daily_overview": {
     "date": "2026-12-19",
-    "updated_time": "12:35",
-    "meal_slot": 3,
+    "updated_time": "17:37",
+    "meal_slot": 4,
     "context_mode": "pre_workout",
     "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🟢 Frisk & Körklar",
@@ -993,8 +993,8 @@
         }
       ]
     },
-    "next_meal_title": "Nästa måltid: Lunch",
-    "next_meal_short": "Ugnsbakad lax med quinoa och tzatziki (Dagsmål: 594g kolh / 157g prot)",
+    "next_meal_title": "Nästa måltid: Middag & Kvällsmål",
+    "next_meal_short": "Fläskfilé med ugnsrostad potatis och rödvinssås samt kiwi (Dagsmål: 594g kolh / 157g prot)",
     "full_day_nutrition": "Dagens mål: 594 g kolhydrater / 157 g protein\n• Frukost: Pannkakor på havre och ägg med färska bär\n• Lunch: Ugnsbakad lax med quinoa och tzatziki\n• Mellanmål: Proteindryck och en banan\n• Middag: Fläskfilé med ugnsrostad potatis och rödvinssås samt kiwi",
     "wise_insight": "Dagens pass (Träna muskulär uthållighet och fettförbränning över tid) bygger direkt mot ditt nästa 6-veckors delmål."
   },
