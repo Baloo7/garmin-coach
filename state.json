@@ -672,7 +672,7 @@
     "updated_at": "2026-12-10 22:58"
   },
   "last_scheduled_runs": {
-    "lunch_check": "2026-12-18",
+    "lunch_check": "2026-12-19",
     "sunday_council": "2026-12-13",
     "morning_brief": "2026-12-19",
     "after_work": "2026-12-18"
@@ -1099,8 +1099,8 @@
   },
   "daily_overview": {
     "date": "2026-12-19",
-    "updated_time": "06:36",
-    "meal_slot": 1,
+    "updated_time": "12:35",
+    "meal_slot": 3,
     "context_mode": "pre_workout",
     "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🟢 Frisk & Körklar",
@@ -1128,8 +1128,8 @@
         }
       ]
     },
-    "next_meal_title": "Nästa måltid: Frukost",
-    "next_meal_short": "Pannkakor på havre och ägg med färska bär (Dagsmål: 594g kolh / 157g prot)",
+    "next_meal_title": "Nästa måltid: Lunch",
+    "next_meal_short": "Ugnsbakad lax med quinoa och tzatziki (Dagsmål: 594g kolh / 157g prot)",
     "full_day_nutrition": "Dagens mål: 594 g kolhydrater / 157 g protein\n• Frukost: Pannkakor på havre och ägg med färska bär\n• Lunch: Ugnsbakad lax med quinoa och tzatziki\n• Mellanmål: Proteindryck och en banan\n• Middag: Fläskfilé med ugnsrostad potatis och rödvinssås samt kiwi",
     "wise_insight": "Dagens pass (Träna muskulär uthållighet och fettförbränning över tid) bygger direkt mot ditt nästa 6-veckors delmål."
   },
@@ -1160,5 +1160,5 @@
     },
     "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nOnsdagens schemalagda 45-minuters styrkepass genomfördes som två separata block: 34 minuter styrka följt av 23,8 minuters promenad (\"Tidaholm Gång\"). Gångpasset hölls perfekt i Z1 med en snittpuls på 78 bpm. Kadensen låg på låga ~88 spm, vilket är helt normalt för lugn återhämtningsgång. Dagens totala träningsvolym är dock extremt hög med tre pass samma dag (morgoncykel 60 min, kvällsstyrka och kvällsgång).\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nDin ACWR ligger på 1.1, vilket indikerar en kontrollerad belastningsökning, men dagens biometri skriker akut överbelastning. Med ett Body Battery på fatala 26 (efter att ha nått 100) och en maxstress på 99 under dygnet är det centrala nervsystemet hårt pressat. Kombinerat med dubbla pass sent på kvällen (avslut i princip kl 20:30) riskerar detta att störa nattsömnen och försämra det starka HRV-värdet (78). \n\n<b>🥗 Återhämtning & Nästa Steg</b>\n<i>Total vilja från all träning resten av dagen och kvällen.</i> Gå i säng tidigt för att rädda återhämtningen. Prioritera vätska och växtbaserat protein (för att stötta muskelreparationen efter dubbelpassen). Torsdagens planerade aeroba distanspass på cykel eller löpning måste utvärderas noggrant i morgon bitti utifrån dagsfärsk vilopuls och HRV."
   },
-  "updated_at": "2026-12-19T06:36:56.193097+01:00"
+  "updated_at": "2026-12-19T12:35:05.200115+01:00"
 }
