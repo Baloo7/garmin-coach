@@ -1,5 +1,5 @@
 {
-  "cached_at": "2026-12-13T04:09:13.587012+01:00",
+  "cached_at": "2026-12-20T09:37:14.297820+01:00",
   "studies": [
     {
       "pmid": "42828502",
@@ -10,12 +10,12 @@
       "lank": "https://pubmed.ncbi.nlm.nih.gov/42828502/"
     },
     {
-      "pmid": "42735207",
-      "titel": "Resistance versus concurrent training with three assigned protein targets in middle-aged and older women: a randomized 2 × 3 factorial trial.",
-      "tidskrift": "Journal of the International Society of Sports Nutrition",
+      "pmid": "43194899",
+      "titel": "Longer versus shorter interset rest for strength adaptation during resistance training: a systematic review and meta-analysis of randomized trials.",
+      "tidskrift": "Frontiers in physiology",
       "ar": "2026",
-      "abstract": "Evidence is limited regarding whether assigned protein targets modify responses to resistance training (RT) alone or to the same RT program plus cycling (concurrent training [CT]) in middle-aged and older women. This randomized 2 × 3 factorial trial examined bioelectrical impedance analysis (BIA)-derived skeletal muscle mass (SMM; primary outcome), other body composition outcomes, muscular and functional performance, and cycle-derived estimated VO₂max. In this randomized 2 × 3 factorial trial, 108 women aged 40-77 years were assigned to 12 weeks of supervised RT or CT (identical RT followed by cycling) and protein targets of 0.8, 1.6, or 2.2 g·kg-1·d-1. Baseline-adjusted ANCOVA tested training × protein interactions and marginal training and protein effects. Complete-case analyses included 83 participants. For SMM, no training-condition × protein-target interaction (p = 0.856), marginal protein-target effect (p = 0.726), or marginal training-condition effect (p = 0.273) was detected. CT had a lower baseline-adjusted week-12 BFP than RT (adjusted difference, -2.04 percentage points; 95% CI, -2.94 to -1.14; p < 0.001). RT had a higher baseline-adjusted week-12 leg-press estimated 1-R",
-      "lank": "https://pubmed.ncbi.nlm.nih.gov/42735207/"
+      "abstract": "Additional recovery between sets may preserve resistance exercise performance, but its contribution to long-term strength adaptation remains uncertain. This review compared longer versus shorter interset rest in healthy adults, considering how training volume was managed. Methods: PubMed, Web of Science, Scopus, MEDLINE, and SPORTDiscus were searched on September 8, 2026, supplemented by citation searching. Randomized trials comparing prescribed rest intervals during at least four weeks of resistance training were eligible. Two reviewers independently screened studies and extracted data. Risk of bias and evidence certainty were assessed using RoB 2 and GRADE. Random-effects models pooled between-group changes, accounting for dependent estimates where applicable. Primary outcomes were upper- and lower-body one-repetition maximum (1RM). Complementary findings were synthesized under common training prescriptions or active volume matching. Twenty-one trials were included; 10 contributed to at least one multi-study meta-analysis, including exploratory or sensitivity analyses. Under common training prescriptions, no clear differences were found for upper-body 1RM (four trials, 88 partici",
+      "lank": "https://pubmed.ncbi.nlm.nih.gov/43194899/"
     },
     {
       "pmid": "42994369",
@@ -34,20 +34,20 @@
       "lank": "https://pubmed.ncbi.nlm.nih.gov/42932907/"
     },
     {
-      "pmid": "42599039",
-      "titel": "The Interval Pattern, rather than High Intensity, Accounts for the Superior Effects of High-Intensity Interval Exercise on Glucose Tolerance.",
-      "tidskrift": "Medicine and science in sports and exercise",
+      "pmid": "42927488",
+      "titel": "Heart rate variability and cortisol responses to acute low- and moderate-intensity exercise in stress-related exhaustion.",
+      "tidskrift": "European journal of applied physiology",
       "ar": "2026",
-      "abstract": "Some data suggest that high-intensity interval exercise improves glycemic control more than continuous exercise. We aimed to identify the factor(s) that enhance insulin sensitivity during an oral glucose tolerance test after exercise. Ten healthy, physically active individuals (including three females) completed three work-matched 50-min exercise trials that differed in workload distribution. Using a randomized crossover design, participants completed: (1) a moderate-intensity continuous exercise (MICE) trial, (2) a high-intensity interval exercise (HIIE) trial, (3) a high-intensity continuous exercise (HICE) trial, and (4) a no-exercise control (CONT) trial. After exercise, insulin sensitivity (IS MATSUDA ) was measured during the oral glucose tolerance test. Plasma glucose kinetics and oxidation rates were measured by infusion of isotopically labeled [U- 13 C] glucose. Glycogen oxidation was calculated as the difference between total carbohydrate oxidation (assessed by indirect calorimetry) and plasma glucose oxidation. Total carbohydrate oxidation, plasma glucose oxidation, calculated glycogen oxidation, and plasma lactate accumulation during exercise were similar between HIIE a",
-      "lank": "https://pubmed.ncbi.nlm.nih.gov/42599039/"
+      "abstract": "Exercise is commonly recommended to support stress regulation and mental health, yet it remains unclear whether these benefits translate to conditions characterized by prolonged stress and fatigue. The aims were to examine whether autonomic and hypothalamic-pituitary-adrenal (HPA) axis responses to a single exercise bout differ between individuals with stress-related exhaustion and healthy controls, and whether responses vary by exercise intensity. In a randomized, counterbalanced crossover design, 30 individuals with stress-related exhaustion (93.3% women; age 46.3 ± 5.89) and 29 healthy controls with a comparable age and sex distribution (93.1% women; age 45.5 ± 5.47) completed two 22-min cycling sessions at workloads corresponding to 40% (low intensity) and 55% (moderate intensity) of estimated maximal oxygen uptake (V̇O₂max) on separate occasions. Heart rate variability (HRV; RMSSD, SD2/SD1, LF/HF) and salivary cortisol were assessed pre-exercise, post-exercise, and 30 min post-exercise, with HRV also assessed during exercise. Compared with controls, individuals with stress-related exhaustion showed lower RMSSD overall, with the most apparent between-group differences observed ",
+      "lank": "https://pubmed.ncbi.nlm.nih.gov/42927488/"
     },
     {
-      "pmid": "42438140",
-      "titel": "Nutrition and Exercise in Critical Illness (NEXIS) trial: randomized trial of combined in-bed cycling and intravenous amino acid plus usual care.",
-      "tidskrift": "American journal of respiratory and critical care medicine",
+      "pmid": "42859187",
+      "titel": "Bone biomarker and inflammatory cytokine responses to short-term low energy availability with and without preserved protein intake: a randomized, controlled, multi-period, cross-over trial.",
+      "tidskrift": "European journal of applied physiology",
       "ar": "2026",
-      "abstract": "Patients with acute respiratory failure (ARF) in intensive care units (ICUs) often experience immobility and limited nutritional intake, with long-lasting impairments. Evaluate whether combined in-bed cycling exercise and intravenous amino acid, initiated early in the ICU, improves physical functioning. This multicenter phase 2 trial randomly allocated patients 1:1 to protocolized in-bed cycling (45 min/d) plus intravenous amino acid (total protein intake: 2.0-2.5 g/kg/d) plus usual care vs usual care alone. Blinded assessment of 6-minute walk distance (6MWD) at hospital discharge was the primary outcome. Secondary outcomes included functional measures at ICU and hospital discharge, along with phone surveys at the 6-month follow-up. Patients were analyzed according to intention to treat. The planned sample size was 128 evaluable patients (64 per arm). In total, 115 patients (median age ∼55 years, 55% male, Acute Physiology and Chronic Health Evaluation II ∼24, >90% mechanically ventilated) were randomized (60 intervention; 55 control). Enrollment was stopped early due to slow recruitment, with no evidence of safety concerns. The mean duration of cycling was 40 ± 7 min/d (control: 0",
-      "lank": "https://pubmed.ncbi.nlm.nih.gov/42438140/"
+      "abstract": "Bone appears sensitive to low energy availability (LEA), with prolonged exposure linked to compromised bone health. Causality, however, along with underlying mechanisms, and the role of macronutrient availability remain unclear. To investigate the influence of short-term energy and protein manipulation on bone biomarker and inflammatory cytokine responses to acute exercise. Nineteen healthy, active young adults (9 females, 10 males) completed three 5-day dietary conditions in a randomized crossover design: adequate energy availability (AEA; 45 kcal·kgFFM·day-1), LEA (15 kcal·kgFFM·day-1) and LEA with protein matched to AEA (LEA-P). On days 1 and 5, participants completed a standardized exercise protocol comprising 45 min of cycling at 65% of pre-defined peak power output followed by a Wingate test, with blood samples collected at prespecified time-points to assess fasted and post-exercise bone biomarker and inflammatory cytokine responses. Fasted P1NP was lower following both energy-restricted trials compared with AEA, and remained lower during post-exercise recovery following LEA-P. CTX-1 was higher in the post-exercise recovery period following LEA-P only. Multiple inflammatory c",
+      "lank": "https://pubmed.ncbi.nlm.nih.gov/42859187/"
     }
   ]
 }
