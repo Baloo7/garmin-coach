@@ -1219,7 +1219,7 @@
   },
   "daily_overview": {
     "date": "2026-12-20",
-    "updated_time": "20:28",
+    "updated_time": "23:43",
     "meal_slot": 5,
     "context_mode": "evening",
     "mode_label": "🌙 Kvällsläge – Förberedelse inför morgondagen",
@@ -1280,5 +1280,5 @@
     },
     "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nDagens pass avvek helt från planerat upplägg. Istället för styrka (Z1) har du under samma dag avverkat fotboll, ett extremt långt löppass på nästan 2 timmar (78.5 i load) samt en återhämtningsgång på 45 minuter med snittpuls på 93 bpm. Kadensen på gångpasset pendlade kraftigt (86–113 spm) och en aerobic decoupling på 6.2% visar på betydande kardiovaskulär trötthet i slutskedet.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nHär ringer alla varningsklockor! ACWR-kvoten ligger nu på kritiska <b>1.56</b> efter en enorm volymökning senaste 7 dagarna (250.2 i belastning mot föregående 160.4). Kombinationen av fotboll och hård löpning under de senaste 48 timmarna skapar en massiv neuromuskulär belastning. Trots god sömndepå (96 poäng) är Body Battery nere på 39, vilket speglar att det autonoma nervsystemet är pressat. Skaderisken för överbelastningsskador (särskilt i vader och benhinnor) är akut förhöjd.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nIngen mer träning i dag! Omedelbar och total vila rekommenderas. Prioritera att fylla på glykogendepåerna och vätska ordentligt. Imorgon krävs ett absolut träningsuppehåll eller mycket lätt återhämtning för att undvika överträning och skada. Lyssna på kroppen – marginalerna är helt uttömda."
   },
-  "updated_at": "2026-12-20T20:28:51.526730+01:00"
+  "updated_at": "2026-12-20T23:43:13.923798+01:00"
 }
