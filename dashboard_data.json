@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T09:37:14.299200+01:00",
+  "updated_at": "2026-12-20T16:05:18.349422+01:00",
   "goal_context": {
     "huvudmal": "Fulldistans Ironman (2027-08-15) – måltid under 12:00:00",
     "delmal_6_veckor": {
@@ -97,7 +97,7 @@
     "goal_ftp_6w": 233,
     "goal_lt_pace_6w": "4:32",
     "goal_swim_m_6w": 3000,
-    "vo2_run": 53.9,
+    "vo2_run": 53.4,
     "vo2_bike": 52.0
   },
   "zone_tables": {
@@ -179,10 +179,10 @@
   "pmc_metrics": {
     "current": {
       "date": "2026-12-20",
-      "load": 0.0,
-      "ctl": 32.7,
-      "atl": 20.8,
-      "tsb": 11.9
+      "load": 89.4,
+      "ctl": 34.9,
+      "atl": 33.6,
+      "tsb": 1.3
     },
     "series_42d": [
       {
@@ -474,60 +474,14 @@
       },
       {
         "date": "2026-12-20",
-        "load": 0.0,
-        "ctl": 32.7,
-        "atl": 20.8,
-        "tsb": 11.9
+        "load": 89.4,
+        "ctl": 34.9,
+        "atl": 33.6,
+        "tsb": 1.3
       }
     ]
   },
   "workout_logs": [
-    {
-      "activity_id": "25356554722",
-      "name": "Zwift - Beach Island Loop in Watopia",
-      "sport": "virtual_ride",
-      "time": "2026-12-10 19:47:40",
-      "duration_min": 106.7,
-      "garmin_load": 45.3,
-      "rpe": null,
-      "srpe_load": null,
-      "comparison": {
-        "matched_day": "Onsdag",
-        "planned_title": "Funktionell styrka och bål",
-        "planned_zone": "Z1",
-        "planned_min": 45,
-        "planned_target": "Styrka & bål/prehab (ej till utmattning)",
-        "planned_hr": "-",
-        "actual_min": 106.7,
-        "actual_power": "123 W (NP 124 W)",
-        "actual_pace": "-",
-        "actual_hr": "115 bpm"
-      },
-      "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nOnsdagens plan föreskrev funktionell styrka och bål (45 min i Z1). Du bytte dock ut passet mot ett virtuellt cykelpass på 106,7 min med en snitteffekt på 123 W (NP 124 W) och en snittpuls på 115 bpm. Effektivt höll du dig strikt inom cykelns Z1 (<125 W), men volymen överskred planerad tid med över 130%. Kadensen låg på stabila 76 rpm, vilket är godkänt för Z1-tröska, men att dubbla passets tidsrymd dränerar det anaeroba systemets buffertar i onödan inför kommande nyckelpass.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nDin ACWR-kvot ligger på låga 0,42, men nattens biometri signalerar akut slitage: sömnen är bristfällig (5,6 timmar, 68 poäng), HRV har kraschat till 51 ms (under <i>balanced low</i> på 65) och ditt Body Battery är nere på kritiska 16 efter en topp på 67. Det utökade cykelpasset har tömt kroppens reserver trots låg intensitet. Skaderisken är förhöjd på grund av kumulativ central trötthet och bristande återhämtning.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nIngen mer träning resten av dagen! Prioritera omedelbar fyllning av glykogendepåerna med snabba kolhydrater och adekvat protein. Sov tidigt och sikta på minst 8–9 timmars djupsömn för att få upp HRV mot baslinjen. Ställ in dig på strikt vila eller mycket lätt återhämtning tills din autonoma balans (HRV) återvänder till normalläge."
-    },
-    {
-      "activity_id": "25363521287",
-      "name": "Tidaholm Gång",
-      "sport": "walking",
-      "time": "2026-12-11 15:20:51",
-      "duration_min": 52.0,
-      "garmin_load": 13.6,
-      "rpe": null,
-      "srpe_load": null,
-      "comparison": {
-        "matched_day": "Onsdag",
-        "planned_title": "Funktionell styrka och bål",
-        "planned_zone": "Z1",
-        "planned_min": 45,
-        "planned_target": "Styrka & bål/prehab (ej till utmattning)",
-        "planned_hr": "-",
-        "actual_min": 52.0,
-        "actual_power": "-",
-        "actual_pace": "-",
-        "actual_hr": "103 bpm"
-      },
-      "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nOnsdagens pass (Tidaholm Gång) avvek från schemats planerade styrka, men genomfördes klanderfritt som aktiv återhämtning. Durationen på 52 minuter (plan 45) och snittpulsen på 103 bpm (Z1) matchar perfekt målet för lågintensivt flöde utan belastning. Kadensen låg på stabila ~107 spm med en steglängd på ~90 cm. Aerobisk entydighet visar negativ pulsdrift (-17.8 %), vilket bekräftar att systemet var i viloläge och att hjärtat arbetade extremt effektivt utan trötthetsinducerad drift.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR-kvoten ligger lågt på 0.46, vilket indikerar en period med kontrollerad och låg belastning. HRV är stabilt inom den balanserade zonen (72 ms) och nattlig sömn (7.1 h, 85 poäng) stöder god återhämtning. Body Battery (nu 41, max 89) visar dock att gårdagens långa Zwift-pass (106 min) och daglig stress har kostat på. Ingen neuromuskulär skaderisk föreligger.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nResten av dagen kräver full fokus på fyllning av glykogendepåerna inför morgondagens aeroba distanslöpning. Inta en proteinrik måltid med kolhydrater enligt dagsplanen (429g kolhydrater / 140g protein). Prioritera tidig sänggång för att lyfta Body Battery över 70 till imorgon."
-    },
     {
       "activity_id": "25396048624",
       "name": "Zwift - Volcano Circuit CCW in Watopia",
@@ -665,6 +619,52 @@
         "actual_hr": "68 bpm"
       },
       "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nGårdagens onsdagspass (styrka + kvällspromenad) avvek kraftigt från planerad volym: 23 minuter i stället för 45 minuter. Intensiteten var dock korrekt i Z1 (snittpuls 68 bpm). Biomekaniskt såg vi en lägre kadens initialt (73 spm) som ökade till 96 spm under andra halvan, vilket tyder på en forcerad avslutning i mörker snarare än ett kontrollerat återhämtningsflöde.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger på trygga 0.95 och status är 🟢 Frisk & Körklar. Du har dock staplat sex pass senaste 7 dagarna, inklusive tung styrka kvällen innan gångpasset. Den ackumulerade neuromuskulära tröttheten i ben och bål är påtaglig. Risken är att du tullar på kvaliteten i kommande nyckelpass om inte vila prioriteras.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nTräna INTE mer i dag. Fokusera på fullständig vila från hård träning, adekvat vätskeintag och kolhydratpåfyllning enligt plan. Sov ut och prioritera proteiner för att accelerera den neuromuskulära återhämtningen."
+    },
+    {
+      "activity_id": "25451780850",
+      "name": "Fotboll",
+      "sport": "soccer",
+      "time": "2026-12-20 11:11:58",
+      "duration_min": 54.9,
+      "garmin_load": 10.8,
+      "rpe": null,
+      "srpe_load": null,
+      "comparison": {
+        "matched_day": "Söndag",
+        "planned_title": "Styrka och bålstabilitet",
+        "planned_zone": "Z1",
+        "planned_min": 45,
+        "planned_target": "Styrka & bål/prehab (ej till utmattning)",
+        "planned_hr": "-",
+        "actual_min": 54.9,
+        "actual_power": "-",
+        "actual_pace": "-",
+        "actual_hr": "103 bpm"
+      },
+      "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nDagens pass avvek radikalt från schemat. Istället för planerad styrka/bål (45 min Z1) genomfördes fotboll (55 min) följt direkt av ett massivt löppass på nästan 2 timmar. Snittpulsen på fotbollen låg på låga 103 bpm, men den explosiva karaktären medför hög neuromuskulär belastning. Dubbelpasset samma dag bryter mot balanserad belastningsstyrning.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger nu på rödnotering <b>1.51</b>, vilket indikerar en brant ökning av skaderisken. Kombinationen av gårdagens styrka, dagens fotboll och det långa löppasset skapar en akut överbelastningsvarning. Central trötthet återspeglas i maxstress på 92 trots god sömn (8.9h) och balanserat HRV (80). \n\n<b>🥗 Återhämtning & Nästa Steg</b>\nAbsolut vila resten av dagen. Inga fler träningsstimuli. Prioritera vätska, elektrolyter och kolhydrater för att fylla glykogendepåerna efter den dubbla ansträngningen, och addera växtbaserat protein (t.ex. kikärtsprotein) för att dämpa inflammationsmarkörer. Planera in ett strikt återhämtningsdygn imorgon."
+    },
+    {
+      "activity_id": "25453320555",
+      "name": "Tidaholm Löpning",
+      "sport": "running",
+      "time": "2026-12-20 12:15:36",
+      "duration_min": 119.0,
+      "garmin_load": 78.5,
+      "rpe": 40,
+      "srpe_load": 4760,
+      "comparison": {
+        "matched_day": "Torsdag",
+        "planned_title": "Aerobt distanspass löpning",
+        "planned_zone": "Z2",
+        "planned_min": 60,
+        "planned_target": "Z2 (Uthållighet): 5:15-5:55 min/km",
+        "planned_hr": "137-150 bpm",
+        "actual_min": 119.0,
+        "actual_power": "284 W (NP 303 W)",
+        "actual_pace": "7:19 min/km",
+        "actual_hr": "125 bpm"
+      },
+      "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nPlanerat: 60 min Z2. Utfört: 119 min i 7:19-tempo med snittpuls 125 bpm. Du dubblerade volymen och dök ner under zonen i tempo, samtidigt som fotboll och styrka körts tätt inpå. Kadensen på 152 spm och markkontakttiden på 294 ms vittnar om mekaniskt slitage, lågt driv och tungt steg efter föregående dygns belastning.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger på höga 1.51 och kroppen har pressats med både fotboll och tung löpning inom 48 timmar. Dagens maximala stresstopp (92) och dubbla träningspass skapar en akut risk för överbelastningsskador i senor och leder om inte bromsen dras nu.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nStrikt vila resten av dagen. Inga extra promenader eller spontanpass. Fyll på med kolhydrater och växtbaserat protein (gärna med fokus på antiinflammatorisk återhämtning) samt drick minst 2 liter vätska för att kompensera för svettförlusten på nästan 1,9 liter."
     }
   ],
   "structured_weekly_plan": {
@@ -964,8 +964,8 @@
   },
   "daily_overview": {
     "date": "2026-12-20",
-    "updated_time": "09:37",
-    "meal_slot": 2,
+    "updated_time": "16:05",
+    "meal_slot": 4,
     "context_mode": "pre_workout",
     "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🟢 Frisk & Körklar",
@@ -983,8 +983,8 @@
         }
       ]
     },
-    "next_meal_title": "Nästa måltid: Frukost",
-    "next_meal_short": "Fullkornsgröt med linfrön, äpple och lättmjölk (Dagsmål: 429g kolh / 140g prot)",
+    "next_meal_title": "Nästa måltid: Mellanmål / Pre-pass",
+    "next_meal_short": "Kvarg med valnötter och honung (Dagsmål: 429g kolh / 140g prot)",
     "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Fullkornsgröt med linfrön, äpple och lättmjölk\n• Lunch: Vegetarisk linsbiff med sötpotatispommes\n• Mellanmål: Kvarg med valnötter och honung\n• Middag: Kycklingfilé med ris, currysås och mangosallad",
     "wise_insight": "Dagens pass (Skapa skadeförebyggande stabilitet i höfter och bål) bygger direkt mot ditt nästa 6-veckors delmål."
   },
@@ -993,27 +993,27 @@
     "html": "<b>🟢 Frisk & Körklar</b>\n\n<b>🎯 Dagens träning:</b> Långpass löpning (105 min) • Z2 (Uthållighet): 5:15-5:55 min/km\n<b>🍽️ Frukost & bränsle:</b> Pannkakor på havre och ägg med färska bär (Dagsmål: 594g kolh / 157g prot)\n<b>💡 Dagens kloka insikt:</b> Dagens pass (Träna muskulär uthållighet och fettförbränning över tid) bygger direkt mot ditt nästa 6-veckors delmål."
   },
   "latest_post_workout": {
-    "activity_id": "25447296179",
-    "name": "Tidaholm Gång",
-    "sport": "walking",
-    "time": "2026-12-19 21:08:32",
-    "duration_min": 23.4,
-    "garmin_load": 2.2,
-    "rpe": null,
-    "srpe_load": null,
+    "activity_id": "25453320555",
+    "name": "Tidaholm Löpning",
+    "sport": "running",
+    "time": "2026-12-20 12:15:36",
+    "duration_min": 119.0,
+    "garmin_load": 78.5,
+    "rpe": 40,
+    "srpe_load": 4760,
     "comparison": {
-      "matched_day": "Onsdag",
-      "planned_title": "Styrketräning för kroppens bål och ben",
-      "planned_zone": "Z1",
-      "planned_min": 45,
-      "planned_target": "Styrka & bål/prehab (ej till utmattning)",
-      "planned_hr": "-",
-      "actual_min": 23.4,
-      "actual_power": "-",
-      "actual_pace": "-",
-      "actual_hr": "68 bpm"
+      "matched_day": "Torsdag",
+      "planned_title": "Aerobt distanspass löpning",
+      "planned_zone": "Z2",
+      "planned_min": 60,
+      "planned_target": "Z2 (Uthållighet): 5:15-5:55 min/km",
+      "planned_hr": "137-150 bpm",
+      "actual_min": 119.0,
+      "actual_power": "284 W (NP 303 W)",
+      "actual_pace": "7:19 min/km",
+      "actual_hr": "125 bpm"
     },
-    "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nGårdagens onsdagspass (styrka + kvällspromenad) avvek kraftigt från planerad volym: 23 minuter i stället för 45 minuter. Intensiteten var dock korrekt i Z1 (snittpuls 68 bpm). Biomekaniskt såg vi en lägre kadens initialt (73 spm) som ökade till 96 spm under andra halvan, vilket tyder på en forcerad avslutning i mörker snarare än ett kontrollerat återhämtningsflöde.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger på trygga 0.95 och status är 🟢 Frisk & Körklar. Du har dock staplat sex pass senaste 7 dagarna, inklusive tung styrka kvällen innan gångpasset. Den ackumulerade neuromuskulära tröttheten i ben och bål är påtaglig. Risken är att du tullar på kvaliteten i kommande nyckelpass om inte vila prioriteras.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nTräna INTE mer i dag. Fokusera på fullständig vila från hård träning, adekvat vätskeintag och kolhydratpåfyllning enligt plan. Sov ut och prioritera proteiner för att accelerera den neuromuskulära återhämtningen."
+    "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nPlanerat: 60 min Z2. Utfört: 119 min i 7:19-tempo med snittpuls 125 bpm. Du dubblerade volymen och dök ner under zonen i tempo, samtidigt som fotboll och styrka körts tätt inpå. Kadensen på 152 spm och markkontakttiden på 294 ms vittnar om mekaniskt slitage, lågt driv och tungt steg efter föregående dygns belastning.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger på höga 1.51 och kroppen har pressats med både fotboll och tung löpning inom 48 timmar. Dagens maximala stresstopp (92) och dubbla träningspass skapar en akut risk för överbelastningsskador i senor och leder om inte bromsen dras nu.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nStrikt vila resten av dagen. Inga extra promenader eller spontanpass. Fyll på med kolhydrater och växtbaserat protein (gärna med fokus på antiinflammatorisk återhämtning) samt drick minst 2 liter vätska för att kompensera för svettförlusten på nästan 1,9 liter."
   },
   "weekly_council_plan": {
     "created_at": "2026-12-13T19:15:03.725703+01:00",
