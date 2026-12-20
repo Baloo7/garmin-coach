@@ -1147,7 +1147,7 @@
   },
   "daily_overview": {
     "date": "2026-12-20",
-    "updated_time": "00:18",
+    "updated_time": "03:09",
     "meal_slot": 0,
     "context_mode": "pre_workout",
     "mode_label": "⚡ Före pass – Dagens uppladdning",
@@ -1198,5 +1198,5 @@
     },
     "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nGårdagens onsdagspass (styrka + kvällspromenad) avvek kraftigt från planerad volym: 23 minuter i stället för 45 minuter. Intensiteten var dock korrekt i Z1 (snittpuls 68 bpm). Biomekaniskt såg vi en lägre kadens initialt (73 spm) som ökade till 96 spm under andra halvan, vilket tyder på en forcerad avslutning i mörker snarare än ett kontrollerat återhämtningsflöde.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger på trygga 0.95 och status är 🟢 Frisk & Körklar. Du har dock staplat sex pass senaste 7 dagarna, inklusive tung styrka kvällen innan gångpasset. Den ackumulerade neuromuskulära tröttheten i ben och bål är påtaglig. Risken är att du tullar på kvaliteten i kommande nyckelpass om inte vila prioriteras.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nTräna INTE mer i dag. Fokusera på fullständig vila från hård träning, adekvat vätskeintag och kolhydratpåfyllning enligt plan. Sov ut och prioritera proteiner för att accelerera den neuromuskulära återhämtningen."
   },
-  "updated_at": "2026-12-20T00:18:16.448155+01:00"
+  "updated_at": "2026-12-20T03:09:48.578092+01:00"
 }
