@@ -1219,8 +1219,8 @@
   },
   "daily_overview": {
     "date": "2026-12-21",
-    "updated_time": "09:29",
-    "meal_slot": 2,
+    "updated_time": "19:09",
+    "meal_slot": 4,
     "context_mode": "pre_workout",
     "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🟢 Frisk & Körklar",
@@ -1228,8 +1228,8 @@
     "training_short": "Fullständig vila & återhämtning – fokus på återhämtning och sömn.",
     "training_detail": "Syfte: Aktiv vila och återhämtning efter helgens höga belastning\nIngen träning. Fokus på rörlighet, kost och god sömn.",
     "garmin_workout": null,
-    "next_meal_title": "Nästa måltid: Frukost",
-    "next_meal_short": "Havregrynsgröt med ägg och bär (Dagsmål: 289g kolh / 124g prot)",
+    "next_meal_title": "Nästa måltid: Middag & Kvällsmål",
+    "next_meal_short": "Lax med ugnspotatis och spenat (Dagsmål: 289g kolh / 124g prot)",
     "full_day_nutrition": "Dagens mål: 289 g kolhydrater / 124 g protein\n• Frukost: Havregrynsgröt med ägg och bär\n• Lunch: Kycklingfilé med ris och broccoli\n• Mellanmål: Keso med banan\n• Middag: Lax med ugnspotatis och spenat",
     "wise_insight": "Dagens pass (Aktiv vila och återhämtning efter helgens höga belastning) bygger direkt mot ditt nästa 6-veckors delmål."
   },
@@ -1260,5 +1260,5 @@
     },
     "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nDagens pass avvek helt från planerat upplägg. Istället för styrka (Z1) har du under samma dag avverkat fotboll, ett extremt långt löppass på nästan 2 timmar (78.5 i load) samt en återhämtningsgång på 45 minuter med snittpuls på 93 bpm. Kadensen på gångpasset pendlade kraftigt (86–113 spm) och en aerobic decoupling på 6.2% visar på betydande kardiovaskulär trötthet i slutskedet.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nHär ringer alla varningsklockor! ACWR-kvoten ligger nu på kritiska <b>1.56</b> efter en enorm volymökning senaste 7 dagarna (250.2 i belastning mot föregående 160.4). Kombinationen av fotboll och hård löpning under de senaste 48 timmarna skapar en massiv neuromuskulär belastning. Trots god sömndepå (96 poäng) är Body Battery nere på 39, vilket speglar att det autonoma nervsystemet är pressat. Skaderisken för överbelastningsskador (särskilt i vader och benhinnor) är akut förhöjd.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nIngen mer träning i dag! Omedelbar och total vila rekommenderas. Prioritera att fylla på glykogendepåerna och vätska ordentligt. Imorgon krävs ett absolut träningsuppehåll eller mycket lätt återhämtning för att undvika överträning och skada. Lyssna på kroppen – marginalerna är helt uttömda."
   },
-  "updated_at": "2026-12-21T09:29:15.857785+01:00"
+  "updated_at": "2026-12-21T19:09:40.104042+01:00"
 }
