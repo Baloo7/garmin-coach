@@ -1219,13 +1219,13 @@
   },
   "daily_overview": {
     "date": "2026-12-22",
-    "updated_time": "16:15",
-    "meal_slot": 4,
-    "context_mode": "pre_workout",
-    "mode_label": "⚡ Före pass – Dagens uppladdning",
+    "updated_time": "21:58",
+    "meal_slot": 5,
+    "context_mode": "evening",
+    "mode_label": "🌙 Kvällsläge – Förberedelse inför morgondagen",
     "readiness_badge": "🟢 Frisk & Körklar",
     "rule_adjustments": [],
-    "training_short": "Simteknik och aerob bas (50 min) • Z2: Teknik & aerob uthållighet (ca 2100 m)",
+    "training_short": "Imorgon (Onsdag): Aerob uthållighet på cykel (90 min) • Rekommenderad sängtid: 21:45",
     "training_detail": "Syfte: Effektivitet i vattnet och uthållighet\nUppvärmning 400m + teknikövningar + 1200m lugnt frisim.",
     "garmin_workout": {
       "sport": "SIM",
@@ -1238,10 +1238,10 @@
         }
       ]
     },
-    "next_meal_title": "Nästa måltid: Mellanmål / Pre-pass",
-    "next_meal_short": "Kvarg med bär och mandlar (Dagsmål: 429g kolh / 140g prot)",
+    "next_meal_title": "Nästa måltid: Middag & Kvällsmål",
+    "next_meal_short": "Torsk med kokt potatis och äggsås (Dagsmål: 429g kolh / 140g prot)",
     "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Äggröra med rostat bröd och apelsin\n• Lunch: Köttfärssås med fullkornspasta och sallad\n• Mellanmål: Kvarg med bär och mandlar\n• Middag: Torsk med kokt potatis och äggsås",
-    "wise_insight": "Dagens pass (Effektivitet i vattnet och uthållighet) bygger direkt mot ditt nästa 6-veckors delmål."
+    "wise_insight": "Lägg fram träningskläder och blanda morgondagens sportdryck ikväll så blir morgonstarten friktionsfri."
   },
   "latest_readiness": {
     "date": "2026-12-22",
@@ -1270,5 +1270,5 @@
     },
     "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nDagens pass avvek helt från planerat upplägg. Istället för styrka (Z1) har du under samma dag avverkat fotboll, ett extremt långt löppass på nästan 2 timmar (78.5 i load) samt en återhämtningsgång på 45 minuter med snittpuls på 93 bpm. Kadensen på gångpasset pendlade kraftigt (86–113 spm) och en aerobic decoupling på 6.2% visar på betydande kardiovaskulär trötthet i slutskedet.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nHär ringer alla varningsklockor! ACWR-kvoten ligger nu på kritiska <b>1.56</b> efter en enorm volymökning senaste 7 dagarna (250.2 i belastning mot föregående 160.4). Kombinationen av fotboll och hård löpning under de senaste 48 timmarna skapar en massiv neuromuskulär belastning. Trots god sömndepå (96 poäng) är Body Battery nere på 39, vilket speglar att det autonoma nervsystemet är pressat. Skaderisken för överbelastningsskador (särskilt i vader och benhinnor) är akut förhöjd.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nIngen mer träning i dag! Omedelbar och total vila rekommenderas. Prioritera att fylla på glykogendepåerna och vätska ordentligt. Imorgon krävs ett absolut träningsuppehåll eller mycket lätt återhämtning för att undvika överträning och skada. Lyssna på kroppen – marginalerna är helt uttömda."
   },
-  "updated_at": "2026-12-22T16:15:07.290296+01:00"
+  "updated_at": "2026-12-22T21:58:56.920644+01:00"
 }
