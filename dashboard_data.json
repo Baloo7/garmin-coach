@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T19:09:40.104042+01:00",
+  "updated_at": "2026-12-22T01:57:30.806833+01:00",
   "goal_context": {
     "huvudmal": "Fulldistans Ironman (2027-08-15) – måltid under 12:00:00",
     "delmal_6_veckor": {
@@ -56,7 +56,7 @@
       }
     ],
     "delmal_6v": {
-      "nasta_testdatum": "2027-01-25",
+      "nasta_testdatum": "2027-01-26",
       "veckor_till_test": 5,
       "mal_ftp": "233 W",
       "status_ftp": "Efter (225 W mot mål 233 W)",
@@ -90,7 +90,7 @@
     "ftp_date": "2026-12-10",
     "lt_pace": "4:37 min/km",
     "lt_hr": 169,
-    "lt_date": "2026-12-21",
+    "lt_date": "2026-12-22",
     "weight_kg": 82.5,
     "race_date": "2027-08-15",
     "goal_time": "12:00:00",
@@ -104,7 +104,7 @@
     "baserad_pa_ftp_watt": 225,
     "ftp_datum": "2026-12-10",
     "baserad_pa_troskelfart": "4:37 min/km",
-    "troskelfart_datum": "2026-12-21",
+    "troskelfart_datum": "2026-12-22",
     "baserad_pa_lthr": 169,
     "cykel": {
       "Z1": {
@@ -178,20 +178,13 @@
   },
   "pmc_metrics": {
     "current": {
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "load": 0.0,
-      "ctl": 34.1,
-      "atl": 29.8,
-      "tsb": 4.3
+      "ctl": 33.3,
+      "atl": 25.6,
+      "tsb": 7.7
     },
     "series_42d": [
-      {
-        "date": "2026-11-10",
-        "load": 93.0,
-        "ctl": 30.0,
-        "atl": 50.8,
-        "tsb": -20.8
-      },
       {
         "date": "2026-11-11",
         "load": 161.3,
@@ -478,6 +471,13 @@
         "ctl": 34.1,
         "atl": 29.8,
         "tsb": 4.3
+      },
+      {
+        "date": "2026-12-22",
+        "load": 0.0,
+        "ctl": 33.3,
+        "atl": 25.6,
+        "tsb": 7.7
       }
     ]
   },
@@ -963,20 +963,30 @@
     "ai_disclaimer": "AI-coacher (AI-Triathloncoach, AI-Fysioterapeut, AI-Nutritionist): Upplägget bygger på dina tröskelvärden och utgör inte medicinsk rådgivning."
   },
   "daily_overview": {
-    "date": "2026-12-21",
-    "updated_time": "19:09",
-    "meal_slot": 4,
+    "date": "2026-12-22",
+    "updated_time": "01:57",
+    "meal_slot": 0,
     "context_mode": "pre_workout",
     "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🟢 Frisk & Körklar",
     "rule_adjustments": [],
-    "training_short": "Fullständig vila & återhämtning – fokus på återhämtning och sömn.",
-    "training_detail": "Syfte: Aktiv vila och återhämtning efter helgens höga belastning\nIngen träning. Fokus på rörlighet, kost och god sömn.",
-    "garmin_workout": null,
-    "next_meal_title": "Nästa måltid: Middag & Kvällsmål",
-    "next_meal_short": "Lax med ugnspotatis och spenat (Dagsmål: 289g kolh / 124g prot)",
-    "full_day_nutrition": "Dagens mål: 289 g kolhydrater / 124 g protein\n• Frukost: Havregrynsgröt med ägg och bär\n• Lunch: Kycklingfilé med ris och broccoli\n• Mellanmål: Keso med banan\n• Middag: Lax med ugnspotatis och spenat",
-    "wise_insight": "Dagens pass (Aktiv vila och återhämtning efter helgens höga belastning) bygger direkt mot ditt nästa 6-veckors delmål."
+    "training_short": "Simteknik och aerob bas (50 min) • Z2: Teknik & aerob uthållighet (ca 2100 m)",
+    "training_detail": "Syfte: Effektivitet i vattnet och uthållighet\nUppvärmning 400m + teknikövningar + 1200m lugnt frisim.",
+    "garmin_workout": {
+      "sport": "SIM",
+      "workoutName": "IM-Coach: Simteknik och aerob bas",
+      "steps": [
+        {
+          "step": "Huvudpass",
+          "duration_min": 50,
+          "target": "Z2: Teknik & aerob uthållighet (ca 2100 m)"
+        }
+      ]
+    },
+    "next_meal_title": "Nästa måltid: Frukost",
+    "next_meal_short": "Äggröra med rostat bröd och apelsin (Dagsmål: 429g kolh / 140g prot)",
+    "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Äggröra med rostat bröd och apelsin\n• Lunch: Köttfärssås med fullkornspasta och sallad\n• Mellanmål: Kvarg med bär och mandlar\n• Middag: Torsk med kokt potatis och äggsås",
+    "wise_insight": "Dagens pass (Effektivitet i vattnet och uthållighet) bygger direkt mot ditt nästa 6-veckors delmål."
   },
   "latest_readiness": {
     "date": "2026-12-19",
