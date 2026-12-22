@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T08:26:25.813507+01:00",
+  "updated_at": "2026-12-22T16:15:07.290296+01:00",
   "goal_context": {
     "huvudmal": "Fulldistans Ironman (2027-08-15) – måltid under 12:00:00",
     "delmal_6_veckor": {
@@ -964,8 +964,8 @@
   },
   "daily_overview": {
     "date": "2026-12-22",
-    "updated_time": "08:26",
-    "meal_slot": 2,
+    "updated_time": "16:15",
+    "meal_slot": 4,
     "context_mode": "pre_workout",
     "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🟢 Frisk & Körklar",
@@ -983,8 +983,8 @@
         }
       ]
     },
-    "next_meal_title": "Nästa måltid: Frukost",
-    "next_meal_short": "Äggröra med rostat bröd och apelsin (Dagsmål: 429g kolh / 140g prot)",
+    "next_meal_title": "Nästa måltid: Mellanmål / Pre-pass",
+    "next_meal_short": "Kvarg med bär och mandlar (Dagsmål: 429g kolh / 140g prot)",
     "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Äggröra med rostat bröd och apelsin\n• Lunch: Köttfärssås med fullkornspasta och sallad\n• Mellanmål: Kvarg med bär och mandlar\n• Middag: Torsk med kokt potatis och äggsås",
     "wise_insight": "Dagens pass (Effektivitet i vattnet och uthållighet) bygger direkt mot ditt nästa 6-veckors delmål."
   },
