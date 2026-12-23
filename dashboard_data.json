@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T02:14:13.494051+01:00",
+  "updated_at": "2026-12-23T08:41:04.947012+01:00",
   "goal_context": {
     "huvudmal": "Fulldistans Ironman (2027-08-15) – måltid under 12:00:00",
     "delmal_6_veckor": {
@@ -964,8 +964,8 @@
   },
   "daily_overview": {
     "date": "2026-12-23",
-    "updated_time": "02:14",
-    "meal_slot": 0,
+    "updated_time": "08:41",
+    "meal_slot": 2,
     "context_mode": "pre_workout",
     "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🟢 Frisk & Körklar",
@@ -999,8 +999,8 @@
     "wise_insight": "Dagens pass (Utveckla mitokondriell täthet och fettoxidation) bygger direkt mot ditt nästa 6-veckors delmål."
   },
   "latest_readiness": {
-    "date": "2026-12-22",
-    "html": "<b>🟢 Frisk & Körklar</b>\n\n<b>🎯 Dagens träning:</b> Simteknik och aerob bas (50 min) • Z2: Teknik & aerob uthållighet (ca 2100 m)\n<b>🍽️ Frukost & bränsle:</b> Äggröra med rostat bröd och apelsin (Dagsmål: 429g kolh / 140g prot)\n<b>💡 Dagens kloka insikt:</b> Dagens pass (Effektivitet i vattnet och uthållighet) bygger direkt mot ditt nästa 6-veckors delmål."
+    "date": "2026-12-23",
+    "html": "<b>🟢 Frisk & Körklar</b>\n\n<b>🎯 Dagens träning:</b> Aerob uthållighet på cykel (90 min) • Z2 (Uthållighet): 126-169 W\n<b>🍽️ Frukost & bränsle:</b> Smoothie med banan, spenat och proteinpulver (Dagsmål: 594g kolh / 157g prot)\n<b>💡 Dagens kloka insikt:</b> Dagens pass (Utveckla mitokondriell täthet och fettoxidation) bygger direkt mot ditt nästa 6-veckors delmål."
   },
   "latest_post_workout": {
     "activity_id": "25454593503",
