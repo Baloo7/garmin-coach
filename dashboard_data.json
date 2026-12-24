@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T02:42:40.825291+01:00",
+  "updated_at": "2026-12-24T09:22:57.550816+01:00",
   "goal_context": {
     "huvudmal": "Fulldistans Ironman (2027-08-15) – måltid under 12:00:00",
     "delmal_6_veckor": {
@@ -680,9 +680,7 @@
       "Optimera återhämtning efter tung helgbelastning",
       "Fokusera på simteknik och bilateral andning"
     ],
-    "rule_adjustments": [
-      "Torsdags Styrketräning för bål och ben (45 min, Z1) kortades till 45 min Z2: Body Battery 27 på morgonen."
-    ],
+    "rule_adjustments": [],
     "summering": {
       "total_timmar": 8.1,
       "timmar_per_gren": {
@@ -796,9 +794,9 @@
         "gren": "styrka",
         "zon": "Z1",
         "minuter": 45,
-        "titel": "Kort styrka Z2",
+        "titel": "Styrketräning för bål och ben",
         "syfte": "Skadeförebyggande styrka och bålstabilitet",
-        "detaljer": "Kortare pass i max Z2 p.g.a. låg morgon-Body Battery (27).",
+        "detaljer": "Fokus på basövningar med god kontroll och längre set-vilor.",
         "maltider": {
           "frukost": "Havregrynsgröt med chiafrön och ägg",
           "lunch": "Lax med matiga gryn och rotsaker",
@@ -813,7 +811,7 @@
         },
         "garmin_workout": {
           "sport": "STYRKA",
-          "workoutName": "IM-Coach: Kort styrka Z2",
+          "workoutName": "IM-Coach: Styrketräning för bål och ben",
           "steps": [
             {
               "step": "Huvudpass",
@@ -966,19 +964,17 @@
   },
   "daily_overview": {
     "date": "2026-12-24",
-    "updated_time": "02:42",
-    "meal_slot": 0,
+    "updated_time": "09:22",
+    "meal_slot": 2,
     "context_mode": "pre_workout",
     "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🟢 Frisk & Körklar",
-    "rule_adjustments": [
-      "Torsdags Styrketräning för bål och ben (45 min, Z1) kortades till 45 min Z2: Body Battery 27 på morgonen."
-    ],
-    "training_short": "Kort styrka Z2 (45 min) • Styrka & bål/prehab (ej till utmattning)",
-    "training_detail": "Syfte: Skadeförebyggande styrka och bålstabilitet\nKortare pass i max Z2 p.g.a. låg morgon-Body Battery (27).",
+    "rule_adjustments": [],
+    "training_short": "Styrketräning för bål och ben (45 min) • Styrka & bål/prehab (ej till utmattning)",
+    "training_detail": "Syfte: Skadeförebyggande styrka och bålstabilitet\nFokus på basövningar med god kontroll och längre set-vilor.",
     "garmin_workout": {
       "sport": "STYRKA",
-      "workoutName": "IM-Coach: Kort styrka Z2",
+      "workoutName": "IM-Coach: Styrketräning för bål och ben",
       "steps": [
         {
           "step": "Huvudpass",
@@ -990,7 +986,7 @@
     "next_meal_title": "Nästa måltid: Frukost",
     "next_meal_short": "Havregrynsgröt med chiafrön och ägg (Dagsmål: 429g kolh / 140g prot)",
     "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Havregrynsgröt med chiafrön och ägg\n• Lunch: Lax med matiga gryn och rotsaker\n• Mellanmål: Grekisk yoghurt med bär\n• Middag: Kalkonbröst med sötpotatis och sparris",
-    "wise_insight": "Torsdags Styrketräning för bål och ben (45 min, Z1) kortades till 45 min Z2: Body Battery 27 på morgonen."
+    "wise_insight": "Dagens pass (Skadeförebyggande styrka och bålstabilitet) bygger direkt mot ditt nästa 6-veckors delmål."
   },
   "latest_readiness": {
     "date": "2026-12-23",
@@ -1021,7 +1017,7 @@
   },
   "weekly_council_plan": {
     "created_at": "2026-12-20T20:28:46.750168+01:00",
-    "summary_html": "<b>🏛️ AI-Expertrådets Veckoplan (33 veckor kvar till IM)</b>\n<i>Baserad på FTP 225 W (2026-12-10) & tröskelfart 4:37 min/km</i>\n<i>Total volym: 8.1 h (Cykel 4.0h, Löp 2.5h, Sim 0.8h, Styrka 0.8h)</i>\n\n<b>🛡️ Automatiska regeljusteringar</b>\n• Torsdags Styrketräning för bål och ben (45 min, Z1) kortades till 45 min Z2: Body Battery 27 på morgonen.\n\n<b>🎯 Veckans Fokus</b>\n• Bygg aerob bas med kontrollerad intensitet\n• Optimera återhämtning efter tung helgbelastning\n• Fokusera på simteknik och bilateral andning\n\n<b>📅 Träningsschema (Mån–Sön)</b>\n• <b>Måndag:</b> Vila & återhämtning (289g kolh / 124g prot)\n• <b>Tisdag:</b> Simteknik och aerob bas (50 min) – Z2: Teknik & aerob uthållighet (ca 2100 m) <i>[429g kolh / 140g prot]</i>\n• <b>Onsdag:</b> Aerob uthållighet på cykel (90 min) – Z2 (Uthållighet): 126-169 W <i>[594g kolh / 157g prot]</i>\n• <b>Torsdag:</b> Kort styrka Z2 (45 min) – Styrka & bål/prehab (ej till utmattning) <i>[429g kolh / 140g prot]</i>\n• <b>Fredag:</b> Lugnt distanspass löpning (60 min) – Z2 (Uthållighet): 5:15-5:55 min/km <i>[429g kolh / 140g prot]</i>\n• <b>Lördag:</b> Långpass cykel (150 min) – Z2 (Uthållighet): 126-169 W <i>[594g kolh / 157g prot]</i>\n• <b>Söndag:</b> Långpass löpning (90 min) – Z2 (Uthållighet): 5:15-5:55 min/km <i>[594g kolh / 157g prot]</i>\n\n<b>🔬 Veckans Forskningsinsikt</b>\nEtt dagligt tillskott av kikärtsproteinhydrolysat kan signifikant dämpa träningsinducerad muskelinflammation och markörer för muskelskada (PMID: 42828502). (<a href=\"https://pubmed.ncbi.nlm.nih.gov/42828502/\">PubMed 42828502</a>)"
+    "summary_html": "<b>🏛️ AI-Expertrådets Veckoplan (33 veckor kvar till IM)</b>\n<i>Baserad på FTP 225 W (2026-12-10) & tröskelfart 4:37 min/km</i>\n<i>Total volym: 8.1 h (Cykel 4.0h, Löp 2.5h, Sim 0.8h, Styrka 0.8h)</i>\n\n<b>🎯 Veckans Fokus</b>\n• Bygg aerob bas med kontrollerad intensitet\n• Optimera återhämtning efter tung helgbelastning\n• Fokusera på simteknik och bilateral andning\n\n<b>📅 Träningsschema (Mån–Sön)</b>\n• <b>Måndag:</b> Vila & återhämtning (289g kolh / 124g prot)\n• <b>Tisdag:</b> Simteknik och aerob bas (50 min) – Z2: Teknik & aerob uthållighet (ca 2100 m) <i>[429g kolh / 140g prot]</i>\n• <b>Onsdag:</b> Aerob uthållighet på cykel (90 min) – Z2 (Uthållighet): 126-169 W <i>[594g kolh / 157g prot]</i>\n• <b>Torsdag:</b> Styrketräning för bål och ben (45 min) – Styrka & bål/prehab (ej till utmattning) <i>[429g kolh / 140g prot]</i>\n• <b>Fredag:</b> Lugnt distanspass löpning (60 min) – Z2 (Uthållighet): 5:15-5:55 min/km <i>[429g kolh / 140g prot]</i>\n• <b>Lördag:</b> Långpass cykel (150 min) – Z2 (Uthållighet): 126-169 W <i>[594g kolh / 157g prot]</i>\n• <b>Söndag:</b> Långpass löpning (90 min) – Z2 (Uthållighet): 5:15-5:55 min/km <i>[594g kolh / 157g prot]</i>\n\n<b>🔬 Veckans Forskningsinsikt</b>\nEtt dagligt tillskott av kikärtsproteinhydrolysat kan signifikant dämpa träningsinducerad muskelinflammation och markörer för muskelskada (PMID: 42828502). (<a href=\"https://pubmed.ncbi.nlm.nih.gov/42828502/\">PubMed 42828502</a>)"
   },
   "athlete_feedback": [],
   "macro_log": []
