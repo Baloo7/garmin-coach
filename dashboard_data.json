@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T22:06:44.138327+01:00",
+  "updated_at": "2026-12-24T02:42:40.825291+01:00",
   "goal_context": {
     "huvudmal": "Fulldistans Ironman (2027-08-15) – måltid under 12:00:00",
     "delmal_6_veckor": {
@@ -56,7 +56,7 @@
       }
     ],
     "delmal_6v": {
-      "nasta_testdatum": "2027-01-27",
+      "nasta_testdatum": "2027-01-28",
       "veckor_till_test": 5,
       "mal_ftp": "233 W",
       "status_ftp": "Efter (225 W mot mål 233 W)",
@@ -90,7 +90,7 @@
     "ftp_date": "2026-12-10",
     "lt_pace": "4:37 min/km",
     "lt_hr": 169,
-    "lt_date": "2026-12-23",
+    "lt_date": "2026-12-24",
     "weight_kg": 82.5,
     "race_date": "2027-08-15",
     "goal_time": "12:00:00",
@@ -104,7 +104,7 @@
     "baserad_pa_ftp_watt": 225,
     "ftp_datum": "2026-12-10",
     "baserad_pa_troskelfart": "4:37 min/km",
-    "troskelfart_datum": "2026-12-23",
+    "troskelfart_datum": "2026-12-24",
     "baserad_pa_lthr": 169,
     "cykel": {
       "Z1": {
@@ -178,306 +178,306 @@
   },
   "pmc_metrics": {
     "current": {
-      "date": "2026-12-23",
-      "load": 91.5,
-      "ctl": 34.7,
-      "atl": 35.0,
-      "tsb": -0.3
+      "date": "2026-12-24",
+      "load": 0.0,
+      "ctl": 33.4,
+      "atl": 30.0,
+      "tsb": 3.4
     },
     "series_42d": [
       {
-        "date": "2026-11-12",
-        "load": 53.5,
-        "ctl": 33.5,
-        "atl": 64.7,
-        "tsb": -31.2
-      },
-      {
         "date": "2026-11-13",
         "load": 0.0,
-        "ctl": 32.7,
-        "atl": 55.5,
-        "tsb": -22.7
+        "ctl": 31.6,
+        "atl": 55.4,
+        "tsb": -23.8
       },
       {
         "date": "2026-11-14",
         "load": 48.8,
-        "ctl": 33.1,
+        "ctl": 32.0,
         "atl": 54.5,
-        "tsb": -21.4
+        "tsb": -22.5
       },
       {
         "date": "2026-11-15",
         "load": 147.0,
-        "ctl": 35.8,
+        "ctl": 34.8,
         "atl": 67.7,
-        "tsb": -31.9
+        "tsb": -32.9
       },
       {
         "date": "2026-11-16",
         "load": 0.0,
-        "ctl": 35.0,
-        "atl": 58.1,
-        "tsb": -23.1
+        "ctl": 33.9,
+        "atl": 58.0,
+        "tsb": -24.1
       },
       {
         "date": "2026-11-17",
         "load": 0.0,
-        "ctl": 34.1,
-        "atl": 49.8,
-        "tsb": -15.6
+        "ctl": 33.1,
+        "atl": 49.7,
+        "tsb": -16.6
       },
       {
         "date": "2026-11-18",
         "load": 0.0,
-        "ctl": 33.3,
-        "atl": 42.7,
-        "tsb": -9.3
+        "ctl": 32.3,
+        "atl": 42.6,
+        "tsb": -10.3
       },
       {
         "date": "2026-11-19",
         "load": 0.0,
-        "ctl": 32.5,
-        "atl": 36.6,
-        "tsb": -4.0
+        "ctl": 31.6,
+        "atl": 36.5,
+        "tsb": -5.0
       },
       {
         "date": "2026-11-20",
         "load": 0.0,
-        "ctl": 31.8,
+        "ctl": 30.8,
         "atl": 31.3,
-        "tsb": 0.4
+        "tsb": -0.5
       },
       {
         "date": "2026-11-21",
         "load": 89.1,
-        "ctl": 33.1,
+        "ctl": 32.2,
         "atl": 39.6,
-        "tsb": -6.5
+        "tsb": -7.4
       },
       {
         "date": "2026-11-22",
         "load": 206.9,
-        "ctl": 37.3,
+        "ctl": 36.4,
         "atl": 63.5,
-        "tsb": -26.2
+        "tsb": -27.1
       },
       {
         "date": "2026-11-23",
         "load": 0.0,
-        "ctl": 36.4,
+        "ctl": 35.5,
         "atl": 54.4,
-        "tsb": -18.0
+        "tsb": -18.9
       },
       {
         "date": "2026-11-24",
         "load": 19.9,
-        "ctl": 36.0,
+        "ctl": 35.1,
         "atl": 49.5,
-        "tsb": -13.5
+        "tsb": -14.4
       },
       {
         "date": "2026-11-25",
         "load": 117.8,
-        "ctl": 37.9,
+        "ctl": 37.1,
         "atl": 59.2,
-        "tsb": -21.3
+        "tsb": -22.1
       },
       {
         "date": "2026-11-26",
         "load": 31.2,
-        "ctl": 37.8,
+        "ctl": 37.0,
         "atl": 55.2,
-        "tsb": -17.5
+        "tsb": -18.3
       },
       {
         "date": "2026-11-27",
         "load": 0.0,
-        "ctl": 36.9,
+        "ctl": 36.1,
         "atl": 47.3,
-        "tsb": -10.5
+        "tsb": -11.3
       },
       {
         "date": "2026-11-28",
         "load": 6.1,
-        "ctl": 36.1,
+        "ctl": 35.4,
         "atl": 41.4,
-        "tsb": -5.3
+        "tsb": -6.1
       },
       {
         "date": "2026-11-29",
         "load": 142.6,
-        "ctl": 38.7,
+        "ctl": 37.9,
         "atl": 55.9,
-        "tsb": -17.2
+        "tsb": -18.0
       },
       {
         "date": "2026-11-30",
         "load": 96.7,
-        "ctl": 40.1,
+        "ctl": 39.3,
         "atl": 61.7,
-        "tsb": -21.7
+        "tsb": -22.4
       },
       {
         "date": "2026-12-01",
         "load": 0.0,
-        "ctl": 39.1,
+        "ctl": 38.4,
         "atl": 52.9,
-        "tsb": -13.8
+        "tsb": -14.5
       },
       {
         "date": "2026-12-02",
         "load": 104.7,
-        "ctl": 40.7,
+        "ctl": 40.0,
         "atl": 60.3,
-        "tsb": -19.6
+        "tsb": -20.3
       },
       {
         "date": "2026-12-03",
         "load": 0.0,
-        "ctl": 39.7,
+        "ctl": 39.0,
         "atl": 51.7,
-        "tsb": -12.0
+        "tsb": -12.7
       },
       {
         "date": "2026-12-04",
         "load": 0.0,
-        "ctl": 38.7,
+        "ctl": 38.1,
         "atl": 44.3,
-        "tsb": -5.6
+        "tsb": -6.2
       },
       {
         "date": "2026-12-05",
         "load": 0.0,
-        "ctl": 37.8,
+        "ctl": 37.2,
         "atl": 38.0,
-        "tsb": -0.1
+        "tsb": -0.8
       },
       {
         "date": "2026-12-06",
         "load": 0.0,
-        "ctl": 36.9,
+        "ctl": 36.3,
         "atl": 32.5,
-        "tsb": 4.4
+        "tsb": 3.7
       },
       {
         "date": "2026-12-07",
         "load": 0.0,
-        "ctl": 36.0,
+        "ctl": 35.4,
         "atl": 27.9,
-        "tsb": 8.1
+        "tsb": 7.5
       },
       {
         "date": "2026-12-08",
         "load": 96.9,
-        "ctl": 37.5,
-        "atl": 37.8,
-        "tsb": -0.3
+        "ctl": 36.9,
+        "atl": 37.7,
+        "tsb": -0.9
       },
       {
         "date": "2026-12-09",
         "load": 0.0,
-        "ctl": 36.6,
+        "ctl": 36.0,
         "atl": 32.4,
-        "tsb": 4.2
+        "tsb": 3.6
       },
       {
         "date": "2026-12-10",
         "load": 49.9,
-        "ctl": 36.9,
+        "ctl": 36.3,
         "atl": 34.9,
-        "tsb": 2.1
+        "tsb": 1.5
       },
       {
         "date": "2026-12-11",
         "load": 13.6,
-        "ctl": 36.4,
+        "ctl": 35.8,
         "atl": 31.8,
-        "tsb": 4.5
+        "tsb": 4.0
       },
       {
         "date": "2026-12-12",
         "load": 0.0,
-        "ctl": 35.5,
+        "ctl": 34.9,
         "atl": 27.3,
-        "tsb": 8.2
+        "tsb": 7.7
       },
       {
         "date": "2026-12-13",
         "load": 0.0,
-        "ctl": 34.7,
+        "ctl": 34.1,
         "atl": 23.4,
-        "tsb": 11.3
+        "tsb": 10.7
       },
       {
         "date": "2026-12-14",
         "load": 29.5,
-        "ctl": 34.5,
+        "ctl": 34.0,
         "atl": 24.3,
-        "tsb": 10.3
+        "tsb": 9.7
       },
       {
         "date": "2026-12-15",
         "load": 0.0,
-        "ctl": 33.7,
+        "ctl": 33.2,
         "atl": 20.8,
-        "tsb": 12.9
+        "tsb": 12.4
       },
       {
         "date": "2026-12-16",
         "load": 0.0,
-        "ctl": 32.9,
+        "ctl": 32.4,
         "atl": 17.8,
-        "tsb": 15.1
+        "tsb": 14.6
       },
       {
         "date": "2026-12-17",
         "load": 118.2,
-        "ctl": 34.9,
+        "ctl": 34.4,
         "atl": 32.2,
-        "tsb": 2.8
+        "tsb": 2.3
       },
       {
         "date": "2026-12-18",
         "load": 0.0,
-        "ctl": 34.1,
+        "ctl": 33.6,
         "atl": 27.6,
-        "tsb": 6.5
+        "tsb": 6.1
       },
       {
         "date": "2026-12-19",
         "load": 4.8,
-        "ctl": 33.4,
+        "ctl": 32.9,
         "atl": 24.3,
-        "tsb": 9.1
+        "tsb": 8.6
       },
       {
         "date": "2026-12-20",
         "load": 97.8,
-        "ctl": 34.9,
+        "ctl": 34.5,
         "atl": 34.8,
-        "tsb": 0.1
+        "tsb": -0.3
       },
       {
         "date": "2026-12-21",
         "load": 0.0,
-        "ctl": 34.1,
+        "ctl": 33.7,
         "atl": 29.8,
-        "tsb": 4.3
+        "tsb": 3.8
       },
       {
         "date": "2026-12-22",
         "load": 0.0,
-        "ctl": 33.3,
+        "ctl": 32.9,
         "atl": 25.6,
-        "tsb": 7.7
+        "tsb": 7.3
       },
       {
         "date": "2026-12-23",
         "load": 91.5,
-        "ctl": 34.7,
+        "ctl": 34.3,
         "atl": 35.0,
-        "tsb": -0.3
+        "tsb": -0.7
+      },
+      {
+        "date": "2026-12-24",
+        "load": 0.0,
+        "ctl": 33.4,
+        "atl": 30.0,
+        "tsb": 3.4
       }
     ]
   },
@@ -680,7 +680,9 @@
       "Optimera återhämtning efter tung helgbelastning",
       "Fokusera på simteknik och bilateral andning"
     ],
-    "rule_adjustments": [],
+    "rule_adjustments": [
+      "Torsdags Styrketräning för bål och ben (45 min, Z1) kortades till 45 min Z2: Body Battery 27 på morgonen."
+    ],
     "summering": {
       "total_timmar": 8.1,
       "timmar_per_gren": {
@@ -794,9 +796,9 @@
         "gren": "styrka",
         "zon": "Z1",
         "minuter": 45,
-        "titel": "Styrketräning för bål och ben",
+        "titel": "Kort styrka Z2",
         "syfte": "Skadeförebyggande styrka och bålstabilitet",
-        "detaljer": "Fokus på basövningar med god kontroll och längre set-vilor.",
+        "detaljer": "Kortare pass i max Z2 p.g.a. låg morgon-Body Battery (27).",
         "maltider": {
           "frukost": "Havregrynsgröt med chiafrön och ägg",
           "lunch": "Lax med matiga gryn och rotsaker",
@@ -811,7 +813,7 @@
         },
         "garmin_workout": {
           "sport": "STYRKA",
-          "workoutName": "IM-Coach: Styrketräning för bål och ben",
+          "workoutName": "IM-Coach: Kort styrka Z2",
           "steps": [
             {
               "step": "Huvudpass",
@@ -963,40 +965,32 @@
     "ai_disclaimer": "AI-coacher (AI-Triathloncoach, AI-Fysioterapeut, AI-Nutritionist): Upplägget bygger på dina tröskelvärden och utgör inte medicinsk rådgivning."
   },
   "daily_overview": {
-    "date": "2026-12-23",
-    "updated_time": "22:06",
-    "meal_slot": 5,
-    "context_mode": "evening",
-    "mode_label": "🌙 Kvällsläge – Förberedelse inför morgondagen",
+    "date": "2026-12-24",
+    "updated_time": "02:42",
+    "meal_slot": 0,
+    "context_mode": "pre_workout",
+    "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🟢 Frisk & Körklar",
-    "rule_adjustments": [],
-    "training_short": "Imorgon (Torsdag): Styrketräning för bål och ben (45 min) • Rekommenderad sängtid: 22:15",
-    "training_detail": "Syfte: Utveckla mitokondriell täthet och fettoxidation\nJämn och kontrollerad trampsession i z2.",
+    "rule_adjustments": [
+      "Torsdags Styrketräning för bål och ben (45 min, Z1) kortades till 45 min Z2: Body Battery 27 på morgonen."
+    ],
+    "training_short": "Kort styrka Z2 (45 min) • Styrka & bål/prehab (ej till utmattning)",
+    "training_detail": "Syfte: Skadeförebyggande styrka och bålstabilitet\nKortare pass i max Z2 p.g.a. låg morgon-Body Battery (27).",
     "garmin_workout": {
-      "sport": "CYCLING",
-      "workoutName": "IM-Coach: Aerob uthållighet på cykel",
+      "sport": "STYRKA",
+      "workoutName": "IM-Coach: Kort styrka Z2",
       "steps": [
         {
-          "step": "Uppvärmning",
-          "duration_min": 15,
-          "target": "Z1 (<125 W)"
-        },
-        {
-          "step": "Huvudblock (Z2)",
-          "duration_min": 65,
-          "target": "126-169 W (56-75% FTP)"
-        },
-        {
-          "step": "Nedvarvning",
-          "duration_min": 10,
-          "target": "Z1 (<125 W)"
+          "step": "Huvudpass",
+          "duration_min": 45,
+          "target": "Styrka & bål/prehab (ej till utmattning)"
         }
       ]
     },
-    "next_meal_title": "Nästa måltid: Middag & Kvällsmål",
-    "next_meal_short": "Nötköttgryta med ris och grönsaker (Dagsmål: 594g kolh / 157g prot)",
-    "full_day_nutrition": "Dagens mål: 594 g kolhydrater / 157 g protein\n• Frukost: Smoothie med banan, spenat och proteinpulver\n• Lunch: Kycklingsallad med quinoa och avokado\n• Mellanmål: Riskakor med jordnötssmör\n• Middag: Nötköttgryta med ris och grönsaker",
-    "wise_insight": "Lägg fram träningskläder och blanda morgondagens sportdryck ikväll så blir morgonstarten friktionsfri."
+    "next_meal_title": "Nästa måltid: Frukost",
+    "next_meal_short": "Havregrynsgröt med chiafrön och ägg (Dagsmål: 429g kolh / 140g prot)",
+    "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Havregrynsgröt med chiafrön och ägg\n• Lunch: Lax med matiga gryn och rotsaker\n• Mellanmål: Grekisk yoghurt med bär\n• Middag: Kalkonbröst med sötpotatis och sparris",
+    "wise_insight": "Torsdags Styrketräning för bål och ben (45 min, Z1) kortades till 45 min Z2: Body Battery 27 på morgonen."
   },
   "latest_readiness": {
     "date": "2026-12-23",
@@ -1027,7 +1021,7 @@
   },
   "weekly_council_plan": {
     "created_at": "2026-12-20T20:28:46.750168+01:00",
-    "summary_html": "<b>🏛️ AI-Expertrådets Veckoplan (33 veckor kvar till IM)</b>\n<i>Baserad på FTP 225 W (2026-12-10) & tröskelfart 4:37 min/km</i>\n<i>Total volym: 8.1 h (Cykel 4.0h, Löp 2.5h, Sim 0.8h, Styrka 0.8h)</i>\n\n<b>🎯 Veckans Fokus</b>\n• Bygg aerob bas med kontrollerad intensitet\n• Optimera återhämtning efter tung helgbelastning\n• Fokusera på simteknik och bilateral andning\n\n<b>📅 Träningsschema (Mån–Sön)</b>\n• <b>Måndag:</b> Vila & återhämtning (289g kolh / 124g prot)\n• <b>Tisdag:</b> Simteknik och aerob bas (50 min) – Z2: Teknik & aerob uthållighet (ca 2100 m) <i>[429g kolh / 140g prot]</i>\n• <b>Onsdag:</b> Aerob uthållighet på cykel (90 min) – Z2 (Uthållighet): 126-169 W <i>[594g kolh / 157g prot]</i>\n• <b>Torsdag:</b> Styrketräning för bål och ben (45 min) – Styrka & bål/prehab (ej till utmattning) <i>[429g kolh / 140g prot]</i>\n• <b>Fredag:</b> Lugnt distanspass löpning (60 min) – Z2 (Uthållighet): 5:15-5:55 min/km <i>[429g kolh / 140g prot]</i>\n• <b>Lördag:</b> Långpass cykel (150 min) – Z2 (Uthållighet): 126-169 W <i>[594g kolh / 157g prot]</i>\n• <b>Söndag:</b> Långpass löpning (90 min) – Z2 (Uthållighet): 5:15-5:55 min/km <i>[594g kolh / 157g prot]</i>\n\n<b>🔬 Veckans Forskningsinsikt</b>\nEtt dagligt tillskott av kikärtsproteinhydrolysat kan signifikant dämpa träningsinducerad muskelinflammation och markörer för muskelskada (PMID: 42828502). (<a href=\"https://pubmed.ncbi.nlm.nih.gov/42828502/\">PubMed 42828502</a>)"
+    "summary_html": "<b>🏛️ AI-Expertrådets Veckoplan (33 veckor kvar till IM)</b>\n<i>Baserad på FTP 225 W (2026-12-10) & tröskelfart 4:37 min/km</i>\n<i>Total volym: 8.1 h (Cykel 4.0h, Löp 2.5h, Sim 0.8h, Styrka 0.8h)</i>\n\n<b>🛡️ Automatiska regeljusteringar</b>\n• Torsdags Styrketräning för bål och ben (45 min, Z1) kortades till 45 min Z2: Body Battery 27 på morgonen.\n\n<b>🎯 Veckans Fokus</b>\n• Bygg aerob bas med kontrollerad intensitet\n• Optimera återhämtning efter tung helgbelastning\n• Fokusera på simteknik och bilateral andning\n\n<b>📅 Träningsschema (Mån–Sön)</b>\n• <b>Måndag:</b> Vila & återhämtning (289g kolh / 124g prot)\n• <b>Tisdag:</b> Simteknik och aerob bas (50 min) – Z2: Teknik & aerob uthållighet (ca 2100 m) <i>[429g kolh / 140g prot]</i>\n• <b>Onsdag:</b> Aerob uthållighet på cykel (90 min) – Z2 (Uthållighet): 126-169 W <i>[594g kolh / 157g prot]</i>\n• <b>Torsdag:</b> Kort styrka Z2 (45 min) – Styrka & bål/prehab (ej till utmattning) <i>[429g kolh / 140g prot]</i>\n• <b>Fredag:</b> Lugnt distanspass löpning (60 min) – Z2 (Uthållighet): 5:15-5:55 min/km <i>[429g kolh / 140g prot]</i>\n• <b>Lördag:</b> Långpass cykel (150 min) – Z2 (Uthållighet): 126-169 W <i>[594g kolh / 157g prot]</i>\n• <b>Söndag:</b> Långpass löpning (90 min) – Z2 (Uthållighet): 5:15-5:55 min/km <i>[594g kolh / 157g prot]</i>\n\n<b>🔬 Veckans Forskningsinsikt</b>\nEtt dagligt tillskott av kikärtsproteinhydrolysat kan signifikant dämpa träningsinducerad muskelinflammation och markörer för muskelskada (PMID: 42828502). (<a href=\"https://pubmed.ncbi.nlm.nih.gov/42828502/\">PubMed 42828502</a>)"
   },
   "athlete_feedback": [],
   "macro_log": []
