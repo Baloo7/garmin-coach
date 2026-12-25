@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T02:33:52.493939+01:00",
+  "updated_at": "2026-12-25T09:39:50.923971+01:00",
   "goal_context": {
     "huvudmal": "Fulldistans Ironman (2027-08-15) – måltid under 12:00:00",
     "delmal_6_veckor": {
@@ -964,8 +964,8 @@
   },
   "daily_overview": {
     "date": "2026-12-25",
-    "updated_time": "02:33",
-    "meal_slot": 0,
+    "updated_time": "09:39",
+    "meal_slot": 2,
     "context_mode": "pre_workout",
     "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🟢 Frisk & Körklar",
