@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T22:03:58.768624+01:00",
+  "updated_at": "2026-12-25T02:33:52.493939+01:00",
   "goal_context": {
     "huvudmal": "Fulldistans Ironman (2027-08-15) – måltid under 12:00:00",
     "delmal_6_veckor": {
@@ -56,7 +56,7 @@
       }
     ],
     "delmal_6v": {
-      "nasta_testdatum": "2027-01-28",
+      "nasta_testdatum": "2027-01-29",
       "veckor_till_test": 5,
       "mal_ftp": "233 W",
       "status_ftp": "Efter (225 W mot mål 233 W)",
@@ -90,7 +90,7 @@
     "ftp_date": "2026-12-10",
     "lt_pace": "4:37 min/km",
     "lt_hr": 169,
-    "lt_date": "2026-12-24",
+    "lt_date": "2026-12-25",
     "weight_kg": 82.5,
     "race_date": "2027-08-15",
     "goal_time": "12:00:00",
@@ -104,7 +104,7 @@
     "baserad_pa_ftp_watt": 225,
     "ftp_datum": "2026-12-10",
     "baserad_pa_troskelfart": "4:37 min/km",
-    "troskelfart_datum": "2026-12-24",
+    "troskelfart_datum": "2026-12-25",
     "baserad_pa_lthr": 169,
     "cykel": {
       "Z1": {
@@ -178,20 +178,13 @@
   },
   "pmc_metrics": {
     "current": {
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "load": 0.0,
-      "ctl": 33.4,
-      "atl": 30.0,
-      "tsb": 3.4
+      "ctl": 32.6,
+      "atl": 25.7,
+      "tsb": 6.9
     },
     "series_42d": [
-      {
-        "date": "2026-11-13",
-        "load": 0.0,
-        "ctl": 31.6,
-        "atl": 55.4,
-        "tsb": -23.8
-      },
       {
         "date": "2026-11-14",
         "load": 48.8,
@@ -478,6 +471,13 @@
         "ctl": 33.4,
         "atl": 30.0,
         "tsb": 3.4
+      },
+      {
+        "date": "2026-12-25",
+        "load": 0.0,
+        "ctl": 32.6,
+        "atl": 25.7,
+        "tsb": 6.9
       }
     ]
   },
@@ -963,30 +963,40 @@
     "ai_disclaimer": "AI-coacher (AI-Triathloncoach, AI-Fysioterapeut, AI-Nutritionist): Upplägget bygger på dina tröskelvärden och utgör inte medicinsk rådgivning."
   },
   "daily_overview": {
-    "date": "2026-12-24",
-    "updated_time": "22:03",
-    "meal_slot": 5,
-    "context_mode": "evening",
-    "mode_label": "🌙 Kvällsläge – Förberedelse inför morgondagen",
+    "date": "2026-12-25",
+    "updated_time": "02:33",
+    "meal_slot": 0,
+    "context_mode": "pre_workout",
+    "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🟢 Frisk & Körklar",
     "rule_adjustments": [],
-    "training_short": "Imorgon (Fredag): Lugnt distanspass löpning (60 min) • Rekommenderad sängtid: 22:15",
-    "training_detail": "Syfte: Skadeförebyggande styrka och bålstabilitet\nFokus på basövningar med god kontroll och längre set-vilor.",
+    "training_short": "Lugnt distanspass löpning (60 min) • Z2 (Uthållighet): 5:15-5:55 min/km",
+    "training_detail": "Syfte: Bygga löpteknik och aerob volym\nPratvänligt tempo i z2 genom hela passet.",
     "garmin_workout": {
-      "sport": "STYRKA",
-      "workoutName": "IM-Coach: Styrketräning för bål och ben",
+      "sport": "RUNNING",
+      "workoutName": "IM-Coach: Lugnt distanspass löpning",
       "steps": [
         {
-          "step": "Huvudpass",
-          "duration_min": 45,
-          "target": "Styrka & bål/prehab (ej till utmattning)"
+          "step": "Uppvärmning",
+          "duration_min": 12,
+          "target": "Z1 (>5:55 min/km)"
+        },
+        {
+          "step": "Huvudblock (Z2)",
+          "duration_min": 39,
+          "target": "5:15-5:55 min/km (137-150 bpm)"
+        },
+        {
+          "step": "Nedvarvning",
+          "duration_min": 9,
+          "target": "Z1 (>5:55 min/km)"
         }
       ]
     },
-    "next_meal_title": "Nästa måltid: Middag & Kvällsmål",
-    "next_meal_short": "Kalkonbröst med sötpotatis och sparris (Dagsmål: 429g kolh / 140g prot)",
-    "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Havregrynsgröt med chiafrön och ägg\n• Lunch: Lax med matiga gryn och rotsaker\n• Mellanmål: Grekisk yoghurt med bär\n• Middag: Kalkonbröst med sötpotatis och sparris",
-    "wise_insight": "Lägg fram träningskläder och blanda morgondagens sportdryck ikväll så blir morgonstarten friktionsfri."
+    "next_meal_title": "Nästa måltid: Frukost",
+    "next_meal_short": "Omelett med svamp och spenat (Dagsmål: 429g kolh / 140g prot)",
+    "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Omelett med svamp och spenat\n• Lunch: Kycklingwrap med fullkornstortilla och sallad\n• Mellanmål: Keso med frukt\n• Middag: Ugnstekt lax med quinoa och ärtor",
+    "wise_insight": "Dagens pass (Bygga löpteknik och aerob volym) bygger direkt mot ditt nästa 6-veckors delmål."
   },
   "latest_readiness": {
     "date": "2026-12-23",

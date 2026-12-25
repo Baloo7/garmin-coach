@@ -374,7 +374,7 @@
     "ftp_manual_lock": false,
     "lt_pace": "4:37 min/km",
     "lt_hr": 169,
-    "lt_updated_at": "2026-12-24",
+    "lt_updated_at": "2026-12-25",
     "weight_kg": 82.5,
     "race_date": "2027-08-15",
     "goal_time": "12:00:00",
@@ -395,7 +395,7 @@
     "ftp_date": "2026-12-10",
     "lt_pace": "4:37 min/km",
     "lt_hr": 169,
-    "lt_date": "2026-12-24",
+    "lt_date": "2026-12-25",
     "weight_kg": 82.5,
     "race_date": "2027-08-15",
     "goal_time": "12:00:00",
@@ -409,7 +409,7 @@
     "baserad_pa_ftp_watt": 225,
     "ftp_datum": "2026-12-10",
     "baserad_pa_troskelfart": "4:37 min/km",
-    "troskelfart_datum": "2026-12-24",
+    "troskelfart_datum": "2026-12-25",
     "baserad_pa_lthr": 169,
     "cykel": {
       "Z1": {
@@ -483,20 +483,13 @@
   },
   "pmc_metrics": {
     "current": {
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "load": 0.0,
-      "ctl": 33.4,
-      "atl": 30.0,
-      "tsb": 3.4
+      "ctl": 32.6,
+      "atl": 25.7,
+      "tsb": 6.9
     },
     "series_42d": [
-      {
-        "date": "2026-11-13",
-        "load": 0.0,
-        "ctl": 31.6,
-        "atl": 55.4,
-        "tsb": -23.8
-      },
       {
         "date": "2026-11-14",
         "load": 48.8,
@@ -783,6 +776,13 @@
         "ctl": 33.4,
         "atl": 30.0,
         "tsb": 3.4
+      },
+      {
+        "date": "2026-12-25",
+        "load": 0.0,
+        "ctl": 32.6,
+        "atl": 25.7,
+        "tsb": 6.9
       }
     ]
   },
@@ -1220,30 +1220,40 @@
     "summary_html": "<b>🏛️ AI-Expertrådets Veckoplan (33 veckor kvar till IM)</b>\n<i>Baserad på FTP 225 W (2026-12-10) & tröskelfart 4:37 min/km</i>\n<i>Total volym: 8.1 h (Cykel 4.0h, Löp 2.5h, Sim 0.8h, Styrka 0.8h)</i>\n\n<b>🎯 Veckans Fokus</b>\n• Bygg aerob bas med kontrollerad intensitet\n• Optimera återhämtning efter tung helgbelastning\n• Fokusera på simteknik och bilateral andning\n\n<b>📅 Träningsschema (Mån–Sön)</b>\n• <b>Måndag:</b> Vila & återhämtning (289g kolh / 124g prot)\n• <b>Tisdag:</b> Simteknik och aerob bas (50 min) – Z2: Teknik & aerob uthållighet (ca 2100 m) <i>[429g kolh / 140g prot]</i>\n• <b>Onsdag:</b> Aerob uthållighet på cykel (90 min) – Z2 (Uthållighet): 126-169 W <i>[594g kolh / 157g prot]</i>\n• <b>Torsdag:</b> Styrketräning för bål och ben (45 min) – Styrka & bål/prehab (ej till utmattning) <i>[429g kolh / 140g prot]</i>\n• <b>Fredag:</b> Lugnt distanspass löpning (60 min) – Z2 (Uthållighet): 5:15-5:55 min/km <i>[429g kolh / 140g prot]</i>\n• <b>Lördag:</b> Långpass cykel (150 min) – Z2 (Uthållighet): 126-169 W <i>[594g kolh / 157g prot]</i>\n• <b>Söndag:</b> Långpass löpning (90 min) – Z2 (Uthållighet): 5:15-5:55 min/km <i>[594g kolh / 157g prot]</i>\n\n<b>🔬 Veckans Forskningsinsikt</b>\nEtt dagligt tillskott av kikärtsproteinhydrolysat kan signifikant dämpa träningsinducerad muskelinflammation och markörer för muskelskada (PMID: 42828502). (<a href=\"https://pubmed.ncbi.nlm.nih.gov/42828502/\">PubMed 42828502</a>)"
   },
   "daily_overview": {
-    "date": "2026-12-24",
-    "updated_time": "22:03",
-    "meal_slot": 5,
-    "context_mode": "evening",
-    "mode_label": "🌙 Kvällsläge – Förberedelse inför morgondagen",
+    "date": "2026-12-25",
+    "updated_time": "02:33",
+    "meal_slot": 0,
+    "context_mode": "pre_workout",
+    "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🟢 Frisk & Körklar",
     "rule_adjustments": [],
-    "training_short": "Imorgon (Fredag): Lugnt distanspass löpning (60 min) • Rekommenderad sängtid: 22:15",
-    "training_detail": "Syfte: Skadeförebyggande styrka och bålstabilitet\nFokus på basövningar med god kontroll och längre set-vilor.",
+    "training_short": "Lugnt distanspass löpning (60 min) • Z2 (Uthållighet): 5:15-5:55 min/km",
+    "training_detail": "Syfte: Bygga löpteknik och aerob volym\nPratvänligt tempo i z2 genom hela passet.",
     "garmin_workout": {
-      "sport": "STYRKA",
-      "workoutName": "IM-Coach: Styrketräning för bål och ben",
+      "sport": "RUNNING",
+      "workoutName": "IM-Coach: Lugnt distanspass löpning",
       "steps": [
         {
-          "step": "Huvudpass",
-          "duration_min": 45,
-          "target": "Styrka & bål/prehab (ej till utmattning)"
+          "step": "Uppvärmning",
+          "duration_min": 12,
+          "target": "Z1 (>5:55 min/km)"
+        },
+        {
+          "step": "Huvudblock (Z2)",
+          "duration_min": 39,
+          "target": "5:15-5:55 min/km (137-150 bpm)"
+        },
+        {
+          "step": "Nedvarvning",
+          "duration_min": 9,
+          "target": "Z1 (>5:55 min/km)"
         }
       ]
     },
-    "next_meal_title": "Nästa måltid: Middag & Kvällsmål",
-    "next_meal_short": "Kalkonbröst med sötpotatis och sparris (Dagsmål: 429g kolh / 140g prot)",
-    "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Havregrynsgröt med chiafrön och ägg\n• Lunch: Lax med matiga gryn och rotsaker\n• Mellanmål: Grekisk yoghurt med bär\n• Middag: Kalkonbröst med sötpotatis och sparris",
-    "wise_insight": "Lägg fram träningskläder och blanda morgondagens sportdryck ikväll så blir morgonstarten friktionsfri."
+    "next_meal_title": "Nästa måltid: Frukost",
+    "next_meal_short": "Omelett med svamp och spenat (Dagsmål: 429g kolh / 140g prot)",
+    "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Omelett med svamp och spenat\n• Lunch: Kycklingwrap med fullkornstortilla och sallad\n• Mellanmål: Keso med frukt\n• Middag: Ugnstekt lax med quinoa och ärtor",
+    "wise_insight": "Dagens pass (Bygga löpteknik och aerob volym) bygger direkt mot ditt nästa 6-veckors delmål."
   },
   "latest_readiness": {
     "date": "2026-12-23",
@@ -1272,5 +1282,5 @@
     },
     "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nDagens plan avsåg styrka/bål (45 min), men utfördes som en kort promenad på 36,5 min med en snittpuls på 99 bpm (Z1). Kadensen varierade kraftigt mellan intervallen (61–111 spm), vilket speglar ojämn terräng eller stannande snarare än strukturerad prehab.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger på extrema <b>3.36</b> efter dubbla långpass och fotboll senaste dagarna (över 9 h på 7 dagar). Trots bra HRV (88) och Body Battery (55) är den akuta skaderisken alarmerande hög. Dagens lågintensiva rörelse var korrekt för att flusha ur slaggprodukter, men den totala belastningen kräver omedelbar modereation.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\n<b>Återhämtningsbesked:</b> Absolut vila från träning resten av dagen. Inga extra styrkepass. Prioritera högt proteinintag, vätska och minst 8 timmars sömn i natt för att dämpa systemisk inflammation."
   },
-  "updated_at": "2026-12-24T22:03:58.768624+01:00"
+  "updated_at": "2026-12-25T02:33:52.493939+01:00"
 }
