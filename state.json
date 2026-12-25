@@ -797,7 +797,7 @@
     "lunch_check": "2026-12-19",
     "sunday_council": "2026-12-20",
     "morning_brief": "2026-12-23",
-    "after_work": "2026-12-24"
+    "after_work": "2026-12-25"
   },
   "raw_ai_weekly_plan": {
     "fokus_punkter": [
@@ -1221,8 +1221,8 @@
   },
   "daily_overview": {
     "date": "2026-12-25",
-    "updated_time": "09:39",
-    "meal_slot": 2,
+    "updated_time": "17:17",
+    "meal_slot": 4,
     "context_mode": "pre_workout",
     "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🟢 Frisk & Körklar",
@@ -1250,8 +1250,8 @@
         }
       ]
     },
-    "next_meal_title": "Nästa måltid: Frukost",
-    "next_meal_short": "Omelett med svamp och spenat (Dagsmål: 429g kolh / 140g prot)",
+    "next_meal_title": "Nästa måltid: Middag & Kvällsmål",
+    "next_meal_short": "Ugnstekt lax med quinoa och ärtor (Dagsmål: 429g kolh / 140g prot)",
     "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Omelett med svamp och spenat\n• Lunch: Kycklingwrap med fullkornstortilla och sallad\n• Mellanmål: Keso med frukt\n• Middag: Ugnstekt lax med quinoa och ärtor",
     "wise_insight": "Dagens pass (Bygga löpteknik och aerob volym) bygger direkt mot ditt nästa 6-veckors delmål."
   },
@@ -1282,5 +1282,5 @@
     },
     "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nDagens plan avsåg styrka/bål (45 min), men utfördes som en kort promenad på 36,5 min med en snittpuls på 99 bpm (Z1). Kadensen varierade kraftigt mellan intervallen (61–111 spm), vilket speglar ojämn terräng eller stannande snarare än strukturerad prehab.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger på extrema <b>3.36</b> efter dubbla långpass och fotboll senaste dagarna (över 9 h på 7 dagar). Trots bra HRV (88) och Body Battery (55) är den akuta skaderisken alarmerande hög. Dagens lågintensiva rörelse var korrekt för att flusha ur slaggprodukter, men den totala belastningen kräver omedelbar modereation.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\n<b>Återhämtningsbesked:</b> Absolut vila från träning resten av dagen. Inga extra styrkepass. Prioritera högt proteinintag, vätska och minst 8 timmars sömn i natt för att dämpa systemisk inflammation."
   },
-  "updated_at": "2026-12-25T09:39:50.923971+01:00"
+  "updated_at": "2026-12-25T17:17:28.027688+01:00"
 }
