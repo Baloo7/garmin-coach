@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T17:17:28.027688+01:00",
+  "updated_at": "2026-12-25T22:27:08.739877+01:00",
   "goal_context": {
     "huvudmal": "Fulldistans Ironman (2027-08-15) – måltid under 12:00:00",
     "delmal_6_veckor": {
@@ -179,10 +179,10 @@
   "pmc_metrics": {
     "current": {
       "date": "2026-12-25",
-      "load": 0.0,
-      "ctl": 32.6,
-      "atl": 25.7,
-      "tsb": 6.9
+      "load": 4.2,
+      "ctl": 32.7,
+      "atl": 26.3,
+      "tsb": 6.4
     },
     "series_42d": [
       {
@@ -474,37 +474,14 @@
       },
       {
         "date": "2026-12-25",
-        "load": 0.0,
-        "ctl": 32.6,
-        "atl": 25.7,
-        "tsb": 6.9
+        "load": 4.2,
+        "ctl": 32.7,
+        "atl": 26.3,
+        "tsb": 6.4
       }
     ]
   },
   "workout_logs": [
-    {
-      "activity_id": "25427528734",
-      "name": "Tidaholm Gång",
-      "sport": "walking",
-      "time": "2026-12-17 20:03:37",
-      "duration_min": 23.8,
-      "garmin_load": 3.3,
-      "rpe": null,
-      "srpe_load": null,
-      "comparison": {
-        "matched_day": "Onsdag",
-        "planned_title": "Styrketräning för kroppens bål och ben",
-        "planned_zone": "Z1",
-        "planned_min": 45,
-        "planned_target": "Styrka & bål/prehab (ej till utmattning)",
-        "planned_hr": "-",
-        "actual_min": 23.8,
-        "actual_power": "-",
-        "actual_pace": "-",
-        "actual_hr": "78 bpm"
-      },
-      "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nOnsdagens schemalagda 45-minuters styrkepass genomfördes som två separata block: 34 minuter styrka följt av 23,8 minuters promenad (\"Tidaholm Gång\"). Gångpasset hölls perfekt i Z1 med en snittpuls på 78 bpm. Kadensen låg på låga ~88 spm, vilket är helt normalt för lugn återhämtningsgång. Dagens totala träningsvolym är dock extremt hög med tre pass samma dag (morgoncykel 60 min, kvällsstyrka och kvällsgång).\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nDin ACWR ligger på 1.1, vilket indikerar en kontrollerad belastningsökning, men dagens biometri skriker akut överbelastning. Med ett Body Battery på fatala 26 (efter att ha nått 100) och en maxstress på 99 under dygnet är det centrala nervsystemet hårt pressat. Kombinerat med dubbla pass sent på kvällen (avslut i princip kl 20:30) riskerar detta att störa nattsömnen och försämra det starka HRV-värdet (78). \n\n<b>🥗 Återhämtning & Nästa Steg</b>\n<i>Total vilja från all träning resten av dagen och kvällen.</i> Gå i säng tidigt för att rädda återhämtningen. Prioritera vätska och växtbaserat protein (för att stötta muskelreparationen efter dubbelpassen). Torsdagens planerade aeroba distanspass på cykel eller löpning måste utvärderas noggrant i morgon bitti utifrån dagsfärsk vilopuls och HRV."
-    },
     {
       "activity_id": "25447034165",
       "name": "Styrka",
@@ -665,6 +642,29 @@
         "actual_hr": "99 bpm"
       },
       "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nDagens plan avsåg styrka/bål (45 min), men utfördes som en kort promenad på 36,5 min med en snittpuls på 99 bpm (Z1). Kadensen varierade kraftigt mellan intervallen (61–111 spm), vilket speglar ojämn terräng eller stannande snarare än strukturerad prehab.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger på extrema <b>3.36</b> efter dubbla långpass och fotboll senaste dagarna (över 9 h på 7 dagar). Trots bra HRV (88) och Body Battery (55) är den akuta skaderisken alarmerande hög. Dagens lågintensiva rörelse var korrekt för att flusha ur slaggprodukter, men den totala belastningen kräver omedelbar modereation.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\n<b>Återhämtningsbesked:</b> Absolut vila från träning resten av dagen. Inga extra styrkepass. Prioritera högt proteinintag, vätska och minst 8 timmars sömn i natt för att dämpa systemisk inflammation."
+    },
+    {
+      "activity_id": "25503808465",
+      "name": "Tidaholm Gång",
+      "sport": "walking",
+      "time": "2026-12-25 18:28:36",
+      "duration_min": 22.1,
+      "garmin_load": 4.2,
+      "rpe": null,
+      "srpe_load": null,
+      "comparison": {
+        "matched_day": "Torsdag",
+        "planned_title": "Styrketräning för bål och ben",
+        "planned_zone": "Z1",
+        "planned_min": 45,
+        "planned_target": "Styrka & bål/prehab (ej till utmattning)",
+        "planned_hr": "-",
+        "actual_min": 22.1,
+        "actual_power": "-",
+        "actual_pace": "-",
+        "actual_hr": "83 bpm"
+      },
+      "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nPlanen angav 45 min styrka/bål, men passet blev en 22 min promenad (snittpuls 83 bpm, kadens ~99 spm). Det uppfyller inte styrkeaspekten alls, även om pulsen hölls strikt i Z1. Biomekaniskt är det en lågbelastad transportförflyttning som inte driver den planerade prehab-effekten för ben/bål.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger på 1,34 vilket är i det övre spannet för god kontroll. Body Battery är lågt på 32 och nattens snittstress (samt dagstopp) visar att systemet behöver skonsamhet. Dagens avvikelse från styrka till lätt gång avlastar dock det neuromuskulära systemet efter tunga löppass, vilket håller skaderisken i schack.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nIngen mer träning resten av dagen. Prioritera att få upp Body Battery genom vila, fyll på vätska och följ kolhydrat-/proteinmålet för torsdag (429g/140g) för att optimera glykogeninlagringen inför fredagens lugna distanslöpning."
     }
   ],
   "structured_weekly_plan": {
@@ -964,13 +964,13 @@
   },
   "daily_overview": {
     "date": "2026-12-25",
-    "updated_time": "17:17",
-    "meal_slot": 4,
-    "context_mode": "pre_workout",
-    "mode_label": "⚡ Före pass – Dagens uppladdning",
+    "updated_time": "22:27",
+    "meal_slot": 5,
+    "context_mode": "evening",
+    "mode_label": "🌙 Kvällsläge – Förberedelse inför morgondagen",
     "readiness_badge": "🟢 Frisk & Körklar",
     "rule_adjustments": [],
-    "training_short": "Lugnt distanspass löpning (60 min) • Z2 (Uthållighet): 5:15-5:55 min/km",
+    "training_short": "Imorgon (Lördag): Långpass cykel (150 min) • Rekommenderad sängtid: 21:45",
     "training_detail": "Syfte: Bygga löpteknik och aerob volym\nPratvänligt tempo i z2 genom hela passet.",
     "garmin_workout": {
       "sport": "RUNNING",
@@ -996,19 +996,19 @@
     "next_meal_title": "Nästa måltid: Middag & Kvällsmål",
     "next_meal_short": "Ugnstekt lax med quinoa och ärtor (Dagsmål: 429g kolh / 140g prot)",
     "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Omelett med svamp och spenat\n• Lunch: Kycklingwrap med fullkornstortilla och sallad\n• Mellanmål: Keso med frukt\n• Middag: Ugnstekt lax med quinoa och ärtor",
-    "wise_insight": "Dagens pass (Bygga löpteknik och aerob volym) bygger direkt mot ditt nästa 6-veckors delmål."
+    "wise_insight": "Lägg fram träningskläder och blanda morgondagens sportdryck ikväll så blir morgonstarten friktionsfri."
   },
   "latest_readiness": {
     "date": "2026-12-23",
     "html": "<b>🟢 Frisk & Körklar</b>\n\n<b>🎯 Dagens träning:</b> Aerob uthållighet på cykel (90 min) • Z2 (Uthållighet): 126-169 W\n<b>🍽️ Frukost & bränsle:</b> Smoothie med banan, spenat och proteinpulver (Dagsmål: 594g kolh / 157g prot)\n<b>💡 Dagens kloka insikt:</b> Dagens pass (Utveckla mitokondriell täthet och fettoxidation) bygger direkt mot ditt nästa 6-veckors delmål."
   },
   "latest_post_workout": {
-    "activity_id": "25483455949",
+    "activity_id": "25503808465",
     "name": "Tidaholm Gång",
     "sport": "walking",
-    "time": "2026-12-23 13:43:08",
-    "duration_min": 36.5,
-    "garmin_load": 6.9,
+    "time": "2026-12-25 18:28:36",
+    "duration_min": 22.1,
+    "garmin_load": 4.2,
     "rpe": null,
     "srpe_load": null,
     "comparison": {
@@ -1018,12 +1018,12 @@
       "planned_min": 45,
       "planned_target": "Styrka & bål/prehab (ej till utmattning)",
       "planned_hr": "-",
-      "actual_min": 36.5,
+      "actual_min": 22.1,
       "actual_power": "-",
       "actual_pace": "-",
-      "actual_hr": "99 bpm"
+      "actual_hr": "83 bpm"
     },
-    "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nDagens plan avsåg styrka/bål (45 min), men utfördes som en kort promenad på 36,5 min med en snittpuls på 99 bpm (Z1). Kadensen varierade kraftigt mellan intervallen (61–111 spm), vilket speglar ojämn terräng eller stannande snarare än strukturerad prehab.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger på extrema <b>3.36</b> efter dubbla långpass och fotboll senaste dagarna (över 9 h på 7 dagar). Trots bra HRV (88) och Body Battery (55) är den akuta skaderisken alarmerande hög. Dagens lågintensiva rörelse var korrekt för att flusha ur slaggprodukter, men den totala belastningen kräver omedelbar modereation.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\n<b>Återhämtningsbesked:</b> Absolut vila från träning resten av dagen. Inga extra styrkepass. Prioritera högt proteinintag, vätska och minst 8 timmars sömn i natt för att dämpa systemisk inflammation."
+    "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nPlanen angav 45 min styrka/bål, men passet blev en 22 min promenad (snittpuls 83 bpm, kadens ~99 spm). Det uppfyller inte styrkeaspekten alls, även om pulsen hölls strikt i Z1. Biomekaniskt är det en lågbelastad transportförflyttning som inte driver den planerade prehab-effekten för ben/bål.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger på 1,34 vilket är i det övre spannet för god kontroll. Body Battery är lågt på 32 och nattens snittstress (samt dagstopp) visar att systemet behöver skonsamhet. Dagens avvikelse från styrka till lätt gång avlastar dock det neuromuskulära systemet efter tunga löppass, vilket håller skaderisken i schack.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nIngen mer träning resten av dagen. Prioritera att få upp Body Battery genom vila, fyll på vätska och följ kolhydrat-/proteinmålet för torsdag (429g/140g) för att optimera glykogeninlagringen inför fredagens lugna distanslöpning."
   },
   "weekly_council_plan": {
     "created_at": "2026-12-20T20:28:46.750168+01:00",
