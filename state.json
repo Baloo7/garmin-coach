@@ -375,7 +375,7 @@
     "ftp_manual_lock": false,
     "lt_pace": "4:37 min/km",
     "lt_hr": 169,
-    "lt_updated_at": "2026-12-25",
+    "lt_updated_at": "2026-12-26",
     "weight_kg": 82.5,
     "race_date": "2027-08-15",
     "goal_time": "12:00:00",
@@ -396,7 +396,7 @@
     "ftp_date": "2026-12-10",
     "lt_pace": "4:37 min/km",
     "lt_hr": 169,
-    "lt_date": "2026-12-25",
+    "lt_date": "2026-12-26",
     "weight_kg": 82.5,
     "race_date": "2027-08-15",
     "goal_time": "12:00:00",
@@ -410,7 +410,7 @@
     "baserad_pa_ftp_watt": 225,
     "ftp_datum": "2026-12-10",
     "baserad_pa_troskelfart": "4:37 min/km",
-    "troskelfart_datum": "2026-12-25",
+    "troskelfart_datum": "2026-12-26",
     "baserad_pa_lthr": 169,
     "cykel": {
       "Z1": {
@@ -484,306 +484,306 @@
   },
   "pmc_metrics": {
     "current": {
-      "date": "2026-12-25",
-      "load": 4.2,
-      "ctl": 32.7,
-      "atl": 26.3,
-      "tsb": 6.4
+      "date": "2026-12-26",
+      "load": 0.0,
+      "ctl": 30.6,
+      "atl": 22.5,
+      "tsb": 8.0
     },
     "series_42d": [
       {
-        "date": "2026-11-14",
-        "load": 48.8,
-        "ctl": 32.0,
-        "atl": 54.5,
-        "tsb": -22.5
-      },
-      {
         "date": "2026-11-15",
         "load": 147.0,
-        "ctl": 34.8,
-        "atl": 67.7,
-        "tsb": -32.9
+        "ctl": 31.0,
+        "atl": 67.6,
+        "tsb": -36.6
       },
       {
         "date": "2026-11-16",
         "load": 0.0,
-        "ctl": 33.9,
+        "ctl": 30.3,
         "atl": 58.0,
-        "tsb": -24.1
+        "tsb": -27.7
       },
       {
         "date": "2026-11-17",
         "load": 0.0,
-        "ctl": 33.1,
+        "ctl": 29.6,
         "atl": 49.7,
-        "tsb": -16.6
+        "tsb": -20.1
       },
       {
         "date": "2026-11-18",
         "load": 0.0,
-        "ctl": 32.3,
+        "ctl": 28.9,
         "atl": 42.6,
-        "tsb": -10.3
+        "tsb": -13.7
       },
       {
         "date": "2026-11-19",
         "load": 0.0,
-        "ctl": 31.6,
+        "ctl": 28.2,
         "atl": 36.5,
-        "tsb": -5.0
+        "tsb": -8.3
       },
       {
         "date": "2026-11-20",
         "load": 0.0,
-        "ctl": 30.8,
+        "ctl": 27.5,
         "atl": 31.3,
-        "tsb": -0.5
+        "tsb": -3.8
       },
       {
         "date": "2026-11-21",
         "load": 89.1,
-        "ctl": 32.2,
-        "atl": 39.6,
-        "tsb": -7.4
+        "ctl": 29.0,
+        "atl": 39.5,
+        "tsb": -10.6
       },
       {
         "date": "2026-11-22",
         "load": 206.9,
-        "ctl": 36.4,
+        "ctl": 33.2,
         "atl": 63.5,
-        "tsb": -27.1
+        "tsb": -30.2
       },
       {
         "date": "2026-11-23",
         "load": 0.0,
-        "ctl": 35.5,
+        "ctl": 32.4,
         "atl": 54.4,
-        "tsb": -18.9
+        "tsb": -22.0
       },
       {
         "date": "2026-11-24",
         "load": 19.9,
-        "ctl": 35.1,
+        "ctl": 32.1,
         "atl": 49.5,
-        "tsb": -14.4
+        "tsb": -17.3
       },
       {
         "date": "2026-11-25",
         "load": 117.8,
-        "ctl": 37.1,
+        "ctl": 34.2,
         "atl": 59.2,
-        "tsb": -22.1
+        "tsb": -25.1
       },
       {
         "date": "2026-11-26",
         "load": 31.2,
-        "ctl": 37.0,
+        "ctl": 34.1,
         "atl": 55.2,
-        "tsb": -18.3
+        "tsb": -21.1
       },
       {
         "date": "2026-11-27",
         "load": 0.0,
-        "ctl": 36.1,
+        "ctl": 33.3,
         "atl": 47.3,
-        "tsb": -11.3
+        "tsb": -14.0
       },
       {
         "date": "2026-11-28",
         "load": 6.1,
-        "ctl": 35.4,
+        "ctl": 32.6,
         "atl": 41.4,
-        "tsb": -6.1
+        "tsb": -8.8
       },
       {
         "date": "2026-11-29",
         "load": 142.6,
-        "ctl": 37.9,
+        "ctl": 35.2,
         "atl": 55.9,
-        "tsb": -18.0
+        "tsb": -20.6
       },
       {
         "date": "2026-11-30",
         "load": 96.7,
-        "ctl": 39.3,
+        "ctl": 36.7,
         "atl": 61.7,
-        "tsb": -22.4
+        "tsb": -25.0
       },
       {
         "date": "2026-12-01",
         "load": 0.0,
-        "ctl": 38.4,
+        "ctl": 35.8,
         "atl": 52.9,
-        "tsb": -14.5
+        "tsb": -17.1
       },
       {
         "date": "2026-12-02",
         "load": 104.7,
-        "ctl": 40.0,
+        "ctl": 37.5,
         "atl": 60.3,
-        "tsb": -20.3
+        "tsb": -22.8
       },
       {
         "date": "2026-12-03",
         "load": 0.0,
-        "ctl": 39.0,
+        "ctl": 36.6,
         "atl": 51.7,
-        "tsb": -12.7
+        "tsb": -15.1
       },
       {
         "date": "2026-12-04",
         "load": 0.0,
-        "ctl": 38.1,
+        "ctl": 35.7,
         "atl": 44.3,
-        "tsb": -6.2
+        "tsb": -8.6
       },
       {
         "date": "2026-12-05",
         "load": 0.0,
-        "ctl": 37.2,
+        "ctl": 34.9,
         "atl": 38.0,
-        "tsb": -0.8
+        "tsb": -3.1
       },
       {
         "date": "2026-12-06",
         "load": 0.0,
-        "ctl": 36.3,
+        "ctl": 34.0,
         "atl": 32.5,
-        "tsb": 3.7
+        "tsb": 1.5
       },
       {
         "date": "2026-12-07",
         "load": 0.0,
-        "ctl": 35.4,
+        "ctl": 33.2,
         "atl": 27.9,
-        "tsb": 7.5
+        "tsb": 5.3
       },
       {
         "date": "2026-12-08",
         "load": 96.9,
-        "ctl": 36.9,
+        "ctl": 34.7,
         "atl": 37.7,
-        "tsb": -0.9
+        "tsb": -3.0
       },
       {
         "date": "2026-12-09",
         "load": 0.0,
-        "ctl": 36.0,
+        "ctl": 33.9,
         "atl": 32.4,
-        "tsb": 3.6
+        "tsb": 1.6
       },
       {
         "date": "2026-12-10",
         "load": 49.9,
-        "ctl": 36.3,
+        "ctl": 34.3,
         "atl": 34.9,
-        "tsb": 1.5
+        "tsb": -0.6
       },
       {
         "date": "2026-12-11",
         "load": 13.6,
-        "ctl": 35.8,
+        "ctl": 33.8,
         "atl": 31.8,
-        "tsb": 4.0
+        "tsb": 2.0
       },
       {
         "date": "2026-12-12",
         "load": 0.0,
-        "ctl": 34.9,
+        "ctl": 33.0,
         "atl": 27.3,
-        "tsb": 7.7
+        "tsb": 5.7
       },
       {
         "date": "2026-12-13",
         "load": 0.0,
-        "ctl": 34.1,
+        "ctl": 32.2,
         "atl": 23.4,
-        "tsb": 10.7
+        "tsb": 8.8
       },
       {
         "date": "2026-12-14",
         "load": 29.5,
-        "ctl": 34.0,
+        "ctl": 32.1,
         "atl": 24.3,
-        "tsb": 9.7
+        "tsb": 7.9
       },
       {
         "date": "2026-12-15",
         "load": 0.0,
-        "ctl": 33.2,
+        "ctl": 31.4,
         "atl": 20.8,
-        "tsb": 12.4
+        "tsb": 10.6
       },
       {
         "date": "2026-12-16",
         "load": 0.0,
-        "ctl": 32.4,
+        "ctl": 30.6,
         "atl": 17.8,
-        "tsb": 14.6
+        "tsb": 12.8
       },
       {
         "date": "2026-12-17",
         "load": 118.2,
-        "ctl": 34.4,
+        "ctl": 32.7,
         "atl": 32.2,
-        "tsb": 2.3
+        "tsb": 0.6
       },
       {
         "date": "2026-12-18",
         "load": 0.0,
-        "ctl": 33.6,
+        "ctl": 31.9,
         "atl": 27.6,
-        "tsb": 6.1
+        "tsb": 4.4
       },
       {
         "date": "2026-12-19",
         "load": 4.8,
-        "ctl": 32.9,
+        "ctl": 31.3,
         "atl": 24.3,
-        "tsb": 8.6
+        "tsb": 7.0
       },
       {
         "date": "2026-12-20",
         "load": 97.8,
-        "ctl": 34.5,
+        "ctl": 32.9,
         "atl": 34.8,
-        "tsb": -0.3
+        "tsb": -1.9
       },
       {
         "date": "2026-12-21",
         "load": 0.0,
-        "ctl": 33.7,
+        "ctl": 32.1,
         "atl": 29.8,
-        "tsb": 3.8
+        "tsb": 2.3
       },
       {
         "date": "2026-12-22",
         "load": 0.0,
-        "ctl": 32.9,
+        "ctl": 31.3,
         "atl": 25.6,
-        "tsb": 7.3
+        "tsb": 5.8
       },
       {
         "date": "2026-12-23",
         "load": 91.5,
-        "ctl": 34.3,
+        "ctl": 32.8,
         "atl": 35.0,
-        "tsb": -0.7
+        "tsb": -2.2
       },
       {
         "date": "2026-12-24",
         "load": 0.0,
-        "ctl": 33.4,
+        "ctl": 32.0,
         "atl": 30.0,
-        "tsb": 3.4
+        "tsb": 2.0
       },
       {
         "date": "2026-12-25",
         "load": 4.2,
-        "ctl": 32.7,
+        "ctl": 31.3,
         "atl": 26.3,
-        "tsb": 6.4
+        "tsb": 5.0
+      },
+      {
+        "date": "2026-12-26",
+        "load": 0.0,
+        "ctl": 30.6,
+        "atl": 22.5,
+        "tsb": 8.0
       }
     ]
   },
@@ -1221,40 +1221,40 @@
     "summary_html": "<b>🏛️ AI-Expertrådets Veckoplan (33 veckor kvar till IM)</b>\n<i>Baserad på FTP 225 W (2026-12-10) & tröskelfart 4:37 min/km</i>\n<i>Total volym: 8.1 h (Cykel 4.0h, Löp 2.5h, Sim 0.8h, Styrka 0.8h)</i>\n\n<b>🎯 Veckans Fokus</b>\n• Bygg aerob bas med kontrollerad intensitet\n• Optimera återhämtning efter tung helgbelastning\n• Fokusera på simteknik och bilateral andning\n\n<b>📅 Träningsschema (Mån–Sön)</b>\n• <b>Måndag:</b> Vila & återhämtning (289g kolh / 124g prot)\n• <b>Tisdag:</b> Simteknik och aerob bas (50 min) – Z2: Teknik & aerob uthållighet (ca 2100 m) <i>[429g kolh / 140g prot]</i>\n• <b>Onsdag:</b> Aerob uthållighet på cykel (90 min) – Z2 (Uthållighet): 126-169 W <i>[594g kolh / 157g prot]</i>\n• <b>Torsdag:</b> Styrketräning för bål och ben (45 min) – Styrka & bål/prehab (ej till utmattning) <i>[429g kolh / 140g prot]</i>\n• <b>Fredag:</b> Lugnt distanspass löpning (60 min) – Z2 (Uthållighet): 5:15-5:55 min/km <i>[429g kolh / 140g prot]</i>\n• <b>Lördag:</b> Långpass cykel (150 min) – Z2 (Uthållighet): 126-169 W <i>[594g kolh / 157g prot]</i>\n• <b>Söndag:</b> Långpass löpning (90 min) – Z2 (Uthållighet): 5:15-5:55 min/km <i>[594g kolh / 157g prot]</i>\n\n<b>🔬 Veckans Forskningsinsikt</b>\nEtt dagligt tillskott av kikärtsproteinhydrolysat kan signifikant dämpa träningsinducerad muskelinflammation och markörer för muskelskada (PMID: 42828502). (<a href=\"https://pubmed.ncbi.nlm.nih.gov/42828502/\">PubMed 42828502</a>)"
   },
   "daily_overview": {
-    "date": "2026-12-25",
-    "updated_time": "22:27",
-    "meal_slot": 5,
-    "context_mode": "evening",
-    "mode_label": "🌙 Kvällsläge – Förberedelse inför morgondagen",
+    "date": "2026-12-26",
+    "updated_time": "02:31",
+    "meal_slot": 0,
+    "context_mode": "pre_workout",
+    "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🟢 Frisk & Körklar",
     "rule_adjustments": [],
-    "training_short": "Imorgon (Lördag): Långpass cykel (150 min) • Rekommenderad sängtid: 21:45",
-    "training_detail": "Syfte: Bygga löpteknik och aerob volym\nPratvänligt tempo i z2 genom hela passet.",
+    "training_short": "Långpass cykel (150 min) • Z2 (Uthållighet): 126-169 W",
+    "training_detail": "Syfte: Maximera den aeroba kapaciteten\nLångt och stabilt pass i z2. Fokus på energiintag under passet.",
     "garmin_workout": {
-      "sport": "RUNNING",
-      "workoutName": "IM-Coach: Lugnt distanspass löpning",
+      "sport": "CYCLING",
+      "workoutName": "IM-Coach: Långpass cykel",
       "steps": [
         {
           "step": "Uppvärmning",
-          "duration_min": 12,
-          "target": "Z1 (>5:55 min/km)"
+          "duration_min": 15,
+          "target": "Z1 (<125 W)"
         },
         {
           "step": "Huvudblock (Z2)",
-          "duration_min": 39,
-          "target": "5:15-5:55 min/km (137-150 bpm)"
+          "duration_min": 125,
+          "target": "126-169 W (56-75% FTP)"
         },
         {
           "step": "Nedvarvning",
-          "duration_min": 9,
-          "target": "Z1 (>5:55 min/km)"
+          "duration_min": 10,
+          "target": "Z1 (<125 W)"
         }
       ]
     },
-    "next_meal_title": "Nästa måltid: Middag & Kvällsmål",
-    "next_meal_short": "Ugnstekt lax med quinoa och ärtor (Dagsmål: 429g kolh / 140g prot)",
-    "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Omelett med svamp och spenat\n• Lunch: Kycklingwrap med fullkornstortilla och sallad\n• Mellanmål: Keso med frukt\n• Middag: Ugnstekt lax med quinoa och ärtor",
-    "wise_insight": "Lägg fram träningskläder och blanda morgondagens sportdryck ikväll så blir morgonstarten friktionsfri."
+    "next_meal_title": "Nästa måltid: Frukost",
+    "next_meal_short": "Pannkakor med havregryn och banan, samt ägg (Dagsmål: 594g kolh / 157g prot)",
+    "full_day_nutrition": "Dagens mål: 594 g kolhydrater / 157 g protein\n• Frukost: Pannkakor med havregryn och banan, samt ägg\n• Lunch: Pasta med köttfärssås och grönsaker (intas efter pass)\n• Mellanmål: Proteinbar och en frukt\n• Middag: Flankstek med bakad potatis och sallad",
+    "wise_insight": "Dagens pass (Maximera den aeroba kapaciteten) bygger direkt mot ditt nästa 6-veckors delmål."
   },
   "latest_readiness": {
     "date": "2026-12-23",
@@ -1283,5 +1283,5 @@
     },
     "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nPlanen angav 45 min styrka/bål, men passet blev en 22 min promenad (snittpuls 83 bpm, kadens ~99 spm). Det uppfyller inte styrkeaspekten alls, även om pulsen hölls strikt i Z1. Biomekaniskt är det en lågbelastad transportförflyttning som inte driver den planerade prehab-effekten för ben/bål.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger på 1,34 vilket är i det övre spannet för god kontroll. Body Battery är lågt på 32 och nattens snittstress (samt dagstopp) visar att systemet behöver skonsamhet. Dagens avvikelse från styrka till lätt gång avlastar dock det neuromuskulära systemet efter tunga löppass, vilket håller skaderisken i schack.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nIngen mer träning resten av dagen. Prioritera att få upp Body Battery genom vila, fyll på vätska och följ kolhydrat-/proteinmålet för torsdag (429g/140g) för att optimera glykogeninlagringen inför fredagens lugna distanslöpning."
   },
-  "updated_at": "2026-12-25T22:27:08.739877+01:00"
+  "updated_at": "2026-12-26T02:31:18.568421+01:00"
 }
