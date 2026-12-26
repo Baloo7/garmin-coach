@@ -1222,8 +1222,8 @@
   },
   "daily_overview": {
     "date": "2026-12-26",
-    "updated_time": "02:31",
-    "meal_slot": 0,
+    "updated_time": "09:14",
+    "meal_slot": 2,
     "context_mode": "pre_workout",
     "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🟢 Frisk & Körklar",
@@ -1283,5 +1283,5 @@
     },
     "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nPlanen angav 45 min styrka/bål, men passet blev en 22 min promenad (snittpuls 83 bpm, kadens ~99 spm). Det uppfyller inte styrkeaspekten alls, även om pulsen hölls strikt i Z1. Biomekaniskt är det en lågbelastad transportförflyttning som inte driver den planerade prehab-effekten för ben/bål.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger på 1,34 vilket är i det övre spannet för god kontroll. Body Battery är lågt på 32 och nattens snittstress (samt dagstopp) visar att systemet behöver skonsamhet. Dagens avvikelse från styrka till lätt gång avlastar dock det neuromuskulära systemet efter tunga löppass, vilket håller skaderisken i schack.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nIngen mer träning resten av dagen. Prioritera att få upp Body Battery genom vila, fyll på vätska och följ kolhydrat-/proteinmålet för torsdag (429g/140g) för att optimera glykogeninlagringen inför fredagens lugna distanslöpning."
   },
-  "updated_at": "2026-12-26T02:31:18.568421+01:00"
+  "updated_at": "2026-12-26T09:14:56.205463+01:00"
 }
