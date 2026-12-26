@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T16:05:24.024997+01:00",
+  "updated_at": "2026-12-26T20:34:21.211013+01:00",
   "goal_context": {
     "huvudmal": "Fulldistans Ironman (2027-08-15) – måltid under 12:00:00",
     "delmal_6_veckor": {
@@ -964,13 +964,13 @@
   },
   "daily_overview": {
     "date": "2026-12-26",
-    "updated_time": "16:05",
-    "meal_slot": 4,
-    "context_mode": "pre_workout",
-    "mode_label": "⚡ Före pass – Dagens uppladdning",
+    "updated_time": "20:34",
+    "meal_slot": 5,
+    "context_mode": "evening",
+    "mode_label": "🌙 Kvällsläge – Förberedelse inför morgondagen",
     "readiness_badge": "🟢 Frisk & Körklar",
     "rule_adjustments": [],
-    "training_short": "Långpass cykel (150 min) • Z2 (Uthållighet): 126-169 W",
+    "training_short": "Imorgon (Söndag): Långpass löpning (90 min) • Rekommenderad sängtid: 21:45",
     "training_detail": "Syfte: Maximera den aeroba kapaciteten\nLångt och stabilt pass i z2. Fokus på energiintag under passet.",
     "garmin_workout": {
       "sport": "CYCLING",
@@ -993,10 +993,10 @@
         }
       ]
     },
-    "next_meal_title": "Nästa måltid: Mellanmål / Pre-pass",
-    "next_meal_short": "Proteinbar och en frukt (Dagsmål: 594g kolh / 157g prot)",
+    "next_meal_title": "Nästa måltid: Middag & Kvällsmål",
+    "next_meal_short": "Flankstek med bakad potatis och sallad (Dagsmål: 594g kolh / 157g prot)",
     "full_day_nutrition": "Dagens mål: 594 g kolhydrater / 157 g protein\n• Frukost: Pannkakor med havregryn och banan, samt ägg\n• Lunch: Pasta med köttfärssås och grönsaker (intas efter pass)\n• Mellanmål: Proteinbar och en frukt\n• Middag: Flankstek med bakad potatis och sallad",
-    "wise_insight": "Dagens pass (Maximera den aeroba kapaciteten) bygger direkt mot ditt nästa 6-veckors delmål."
+    "wise_insight": "Lägg fram träningskläder och blanda morgondagens sportdryck ikväll så blir morgonstarten friktionsfri."
   },
   "latest_readiness": {
     "date": "2026-12-23",
