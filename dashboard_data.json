@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T17:49:28.114064+01:00",
+  "updated_at": "2026-12-27T22:16:08.455255+01:00",
   "goal_context": {
     "huvudmal": "Fulldistans Ironman (2027-08-15) – måltid under 12:00:00",
     "delmal_6_veckor": {
@@ -964,13 +964,13 @@
   },
   "daily_overview": {
     "date": "2026-12-27",
-    "updated_time": "17:49",
-    "meal_slot": 4,
-    "context_mode": "pre_workout",
-    "mode_label": "⚡ Före pass – Dagens uppladdning",
+    "updated_time": "22:16",
+    "meal_slot": 5,
+    "context_mode": "evening",
+    "mode_label": "🌙 Kvällsläge – Förberedelse inför morgondagen",
     "readiness_badge": "🟢 Frisk & Körklar",
     "rule_adjustments": [],
-    "training_short": "Långpass löpning (90 min) • Z2 (Uthållighet): 5:15-5:55 min/km",
+    "training_short": "Imorgon (Måndag): Vilodag – sikta på sänggående senast 22:30.",
     "training_detail": "Syfte: Utveckla muskeluthållighet inför långdistans\nLång löpning i lugnt och jämnt z2-tempo.",
     "garmin_workout": {
       "sport": "RUNNING",
@@ -996,7 +996,7 @@
     "next_meal_title": "Nästa måltid: Middag & Kvällsmål",
     "next_meal_short": "Ugnstakad torsk med potatismos och gröna ärtor (Dagsmål: 594g kolh / 157g prot)",
     "full_day_nutrition": "Dagens mål: 594 g kolhydrater / 157 g protein\n• Frukost: Gröt med äpple, kanel och ägg\n• Lunch: Kyckling med ris och wokade grönsaker\n• Mellanmål: Kvarg med nötter och bär\n• Middag: Ugnstakad torsk med potatismos och gröna ärtor",
-    "wise_insight": "Dagens pass (Utveckla muskeluthållighet inför långdistans) bygger direkt mot ditt nästa 6-veckors delmål."
+    "wise_insight": "Lägg fram träningskläder och blanda morgondagens sportdryck ikväll så blir morgonstarten friktionsfri."
   },
   "latest_readiness": {
     "date": "2026-12-23",
