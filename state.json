@@ -1223,7 +1223,7 @@
   },
   "daily_overview": {
     "date": "2026-12-27",
-    "updated_time": "00:25",
+    "updated_time": "03:44",
     "meal_slot": 0,
     "context_mode": "pre_workout",
     "mode_label": "⚡ Före pass – Dagens uppladdning",
@@ -1284,5 +1284,5 @@
     },
     "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nPlanen angav 45 minuter styrka/prehab i Z1. Passet blev istället en promenad på 87 minuter med snittpuls på 75 bpm (Z1). Volymen överskreds med nästan det dubbla, men intensiteten hölls korrekt i återhämtningszonen. Steglängden låg på ~139 cm med en låg kadens, vilket är normalt för rask promenad, men den totala tidsavvikelsen visar på dåisk tidsstyrning gentemot schemat.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger på 1,4 vilket indikerar en snabbt stigande belastning de senaste 7 dagarna (9 pass, 9,1 timmar). HRV är visserligen balanserat (73 ms) och sömnen god (9,2 h, 92 poäng), men den höga träningsfrekvensen med mycket gång och löpning summerar en ackumulerad trötthet. Risken är att återhämtningspassen blir för långa och tär på den totala energin inför IM-uppbyggnaden.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nResten av dagen kräver fullständig vila från all form av träning. Prioritera kolhydratpåfyllning enligt schemat (429g) och säkerställ adekvat proteinintag för att stänga det anabola fönstret. Inga extra aktiviteter tillåts resten av dagen."
   },
-  "updated_at": "2026-12-27T00:25:17.772976+01:00"
+  "updated_at": "2026-12-27T03:44:23.134003+01:00"
 }
