@@ -799,7 +799,7 @@
     "lunch_check": "2026-12-19",
     "sunday_council": "2026-12-20",
     "morning_brief": "2026-12-23",
-    "after_work": "2026-12-26"
+    "after_work": "2026-12-27"
   },
   "raw_ai_weekly_plan": {
     "fokus_punkter": [
@@ -1223,8 +1223,8 @@
   },
   "daily_overview": {
     "date": "2026-12-27",
-    "updated_time": "10:52",
-    "meal_slot": 2,
+    "updated_time": "17:49",
+    "meal_slot": 4,
     "context_mode": "pre_workout",
     "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🟢 Frisk & Körklar",
@@ -1252,8 +1252,8 @@
         }
       ]
     },
-    "next_meal_title": "Nästa måltid: Lunch",
-    "next_meal_short": "Kyckling med ris och wokade grönsaker (Dagsmål: 594g kolh / 157g prot)",
+    "next_meal_title": "Nästa måltid: Middag & Kvällsmål",
+    "next_meal_short": "Ugnstakad torsk med potatismos och gröna ärtor (Dagsmål: 594g kolh / 157g prot)",
     "full_day_nutrition": "Dagens mål: 594 g kolhydrater / 157 g protein\n• Frukost: Gröt med äpple, kanel och ägg\n• Lunch: Kyckling med ris och wokade grönsaker\n• Mellanmål: Kvarg med nötter och bär\n• Middag: Ugnstakad torsk med potatismos och gröna ärtor",
     "wise_insight": "Dagens pass (Utveckla muskeluthållighet inför långdistans) bygger direkt mot ditt nästa 6-veckors delmål."
   },
@@ -1284,5 +1284,5 @@
     },
     "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nPlanen angav 45 minuter styrka/prehab i Z1. Passet blev istället en promenad på 87 minuter med snittpuls på 75 bpm (Z1). Volymen överskreds med nästan det dubbla, men intensiteten hölls korrekt i återhämtningszonen. Steglängden låg på ~139 cm med en låg kadens, vilket är normalt för rask promenad, men den totala tidsavvikelsen visar på dåisk tidsstyrning gentemot schemat.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger på 1,4 vilket indikerar en snabbt stigande belastning de senaste 7 dagarna (9 pass, 9,1 timmar). HRV är visserligen balanserat (73 ms) och sömnen god (9,2 h, 92 poäng), men den höga träningsfrekvensen med mycket gång och löpning summerar en ackumulerad trötthet. Risken är att återhämtningspassen blir för långa och tär på den totala energin inför IM-uppbyggnaden.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nResten av dagen kräver fullständig vila från all form av träning. Prioritera kolhydratpåfyllning enligt schemat (429g) och säkerställ adekvat proteinintag för att stänga det anabola fönstret. Inga extra aktiviteter tillåts resten av dagen."
   },
-  "updated_at": "2026-12-27T10:52:35.777060+01:00"
+  "updated_at": "2026-12-27T17:49:28.114064+01:00"
 }
