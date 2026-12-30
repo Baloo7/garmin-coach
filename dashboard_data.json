@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T00:52:29.544083+01:00",
+  "updated_at": "2026-12-30T06:12:40.982301+01:00",
   "goal_context": {
     "huvudmal": "Fulldistans Ironman (2027-08-15) – måltid under 12:00:00",
     "delmal_6_veckor": {
@@ -680,12 +680,14 @@
       "Optimera återhämtning efter tung helgbelastning",
       "Fokusera på simteknik och bilateral andning"
     ],
-    "rule_adjustments": [],
+    "rule_adjustments": [
+      "Onsdags Aerob uthållighet på cykel (90 min, Z2) kortades till 45 min Z2: Body Battery 18 på morgonen."
+    ],
     "summering": {
-      "total_timmar": 8.1,
+      "total_timmar": 7.3,
       "timmar_per_gren": {
         "sim": 0.8,
-        "cykel": 4.0,
+        "cykel": 3.2,
         "lopning": 2.5,
         "styrka": 0.8
       },
@@ -751,10 +753,10 @@
         "dag": "Onsdag",
         "gren": "cykel",
         "zon": "Z2",
-        "minuter": 90,
-        "titel": "Aerob uthållighet på cykel",
+        "minuter": 45,
+        "titel": "Kort cykel Z2",
         "syfte": "Utveckla mitokondriell täthet och fettoxidation",
-        "detaljer": "Jämn och kontrollerad trampsession i z2.",
+        "detaljer": "Kortare pass i max Z2 p.g.a. låg morgon-Body Battery (18).",
         "maltider": {
           "frukost": "Smoothie med banan, spenat och proteinpulver",
           "lunch": "Kycklingsallad med quinoa och avokado",
@@ -764,26 +766,26 @@
         "target_label": "Z2 (Uthållighet): 126-169 W",
         "hr_label": "",
         "macros": {
-          "protein_g": 157,
-          "kolhydrater_g": 594
+          "protein_g": 140,
+          "kolhydrater_g": 429
         },
         "garmin_workout": {
           "sport": "CYCLING",
-          "workoutName": "IM-Coach: Aerob uthållighet på cykel",
+          "workoutName": "IM-Coach: Kort cykel Z2",
           "steps": [
             {
               "step": "Uppvärmning",
-              "duration_min": 15,
+              "duration_min": 9,
               "target": "Z1 (<125 W)"
             },
             {
               "step": "Huvudblock (Z2)",
-              "duration_min": 65,
+              "duration_min": 29,
               "target": "126-169 W (56-75% FTP)"
             },
             {
               "step": "Nedvarvning",
-              "duration_min": 10,
+              "duration_min": 7,
               "target": "Z1 (<125 W)"
             }
           ]
@@ -964,43 +966,45 @@
   },
   "daily_overview": {
     "date": "2026-12-30",
-    "updated_time": "00:52",
-    "meal_slot": 0,
+    "updated_time": "06:12",
+    "meal_slot": 1,
     "context_mode": "pre_workout",
     "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🟢 Frisk & Körklar",
-    "rule_adjustments": [],
-    "training_short": "Aerob uthållighet på cykel (90 min) • Z2 (Uthållighet): 126-169 W",
-    "training_detail": "Syfte: Utveckla mitokondriell täthet och fettoxidation\nJämn och kontrollerad trampsession i z2.",
+    "rule_adjustments": [
+      "Onsdags Aerob uthållighet på cykel (90 min, Z2) kortades till 45 min Z2: Body Battery 18 på morgonen."
+    ],
+    "training_short": "Kort cykel Z2 (45 min) • Z2 (Uthållighet): 126-169 W",
+    "training_detail": "Syfte: Utveckla mitokondriell täthet och fettoxidation\nKortare pass i max Z2 p.g.a. låg morgon-Body Battery (18).",
     "garmin_workout": {
       "sport": "CYCLING",
-      "workoutName": "IM-Coach: Aerob uthållighet på cykel",
+      "workoutName": "IM-Coach: Kort cykel Z2",
       "steps": [
         {
           "step": "Uppvärmning",
-          "duration_min": 15,
+          "duration_min": 9,
           "target": "Z1 (<125 W)"
         },
         {
           "step": "Huvudblock (Z2)",
-          "duration_min": 65,
+          "duration_min": 29,
           "target": "126-169 W (56-75% FTP)"
         },
         {
           "step": "Nedvarvning",
-          "duration_min": 10,
+          "duration_min": 7,
           "target": "Z1 (<125 W)"
         }
       ]
     },
     "next_meal_title": "Nästa måltid: Frukost",
-    "next_meal_short": "Smoothie med banan, spenat och proteinpulver (Dagsmål: 594g kolh / 157g prot)",
-    "full_day_nutrition": "Dagens mål: 594 g kolhydrater / 157 g protein\n• Frukost: Smoothie med banan, spenat och proteinpulver\n• Lunch: Kycklingsallad med quinoa och avokado\n• Mellanmål: Riskakor med jordnötssmör\n• Middag: Nötköttgryta med ris och grönsaker",
-    "wise_insight": "Dagens pass (Utveckla mitokondriell täthet och fettoxidation) bygger direkt mot ditt nästa 6-veckors delmål."
+    "next_meal_short": "Smoothie med banan, spenat och proteinpulver (Dagsmål: 429g kolh / 140g prot)",
+    "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Smoothie med banan, spenat och proteinpulver\n• Lunch: Kycklingsallad med quinoa och avokado\n• Mellanmål: Riskakor med jordnötssmör\n• Middag: Nötköttgryta med ris och grönsaker",
+    "wise_insight": "Onsdags Aerob uthållighet på cykel (90 min, Z2) kortades till 45 min Z2: Body Battery 18 på morgonen."
   },
   "latest_readiness": {
-    "date": "2026-12-23",
-    "html": "<b>🟢 Frisk & Körklar</b>\n\n<b>🎯 Dagens träning:</b> Aerob uthållighet på cykel (90 min) • Z2 (Uthållighet): 126-169 W\n<b>🍽️ Frukost & bränsle:</b> Smoothie med banan, spenat och proteinpulver (Dagsmål: 594g kolh / 157g prot)\n<b>💡 Dagens kloka insikt:</b> Dagens pass (Utveckla mitokondriell täthet och fettoxidation) bygger direkt mot ditt nästa 6-veckors delmål."
+    "date": "2026-12-30",
+    "html": "<b>🟢 Frisk & Körklar</b>\n<i>Ändring: Onsdags Aerob uthållighet på cykel (90 min, Z2) kortades till 45 min Z2: Body Battery 18 på morgonen.</i>\n\n<b>🎯 Dagens träning:</b> Kort cykel Z2 (45 min) • Z2 (Uthållighet): 126-169 W\n<b>🍽️ Frukost & bränsle:</b> Smoothie med banan, spenat och proteinpulver (Dagsmål: 429g kolh / 140g prot)\n<b>💡 Dagens kloka insikt:</b> Onsdags Aerob uthållighet på cykel (90 min, Z2) kortades till 45 min Z2: Body Battery 18 på morgonen."
   },
   "latest_post_workout": {
     "activity_id": "25541956062",
@@ -1027,7 +1031,7 @@
   },
   "weekly_council_plan": {
     "created_at": "2026-12-20T20:28:46.750168+01:00",
-    "summary_html": "<b>🏛️ AI-Expertrådets Veckoplan (32 veckor kvar till IM)</b>\n<i>Baserad på FTP 225 W (2026-12-10) & tröskelfart 4:37 min/km</i>\n<i>Total volym: 8.1 h (Cykel 4.0h, Löp 2.5h, Sim 0.8h, Styrka 0.8h)</i>\n\n<b>🎯 Veckans Fokus</b>\n• Bygg aerob bas med kontrollerad intensitet\n• Optimera återhämtning efter tung helgbelastning\n• Fokusera på simteknik och bilateral andning\n\n<b>📅 Träningsschema (Mån–Sön)</b>\n• <b>Måndag:</b> Vila & återhämtning (289g kolh / 124g prot)\n• <b>Tisdag:</b> Simteknik och aerob bas (50 min) – Z2: Teknik & aerob uthållighet (ca 2100 m) <i>[429g kolh / 140g prot]</i>\n• <b>Onsdag:</b> Aerob uthållighet på cykel (90 min) – Z2 (Uthållighet): 126-169 W <i>[594g kolh / 157g prot]</i>\n• <b>Torsdag:</b> Styrketräning för bål och ben (45 min) – Styrka & bål/prehab (ej till utmattning) <i>[429g kolh / 140g prot]</i>\n• <b>Fredag:</b> Lugnt distanspass löpning (60 min) – Z2 (Uthållighet): 5:15-5:55 min/km <i>[429g kolh / 140g prot]</i>\n• <b>Lördag:</b> Långpass cykel (150 min) – Z2 (Uthållighet): 126-169 W <i>[594g kolh / 157g prot]</i>\n• <b>Söndag:</b> Långpass löpning (90 min) – Z2 (Uthållighet): 5:15-5:55 min/km <i>[594g kolh / 157g prot]</i>\n\n<b>🔬 Veckans Forskningsinsikt</b>\nEtt dagligt tillskott av kikärtsproteinhydrolysat kan signifikant dämpa träningsinducerad muskelinflammation och markörer för muskelskada (PMID: 42828502). (<a href=\"https://pubmed.ncbi.nlm.nih.gov/42828502/\">PubMed 42828502</a>)"
+    "summary_html": "<b>🏛️ AI-Expertrådets Veckoplan (32 veckor kvar till IM)</b>\n<i>Baserad på FTP 225 W (2026-12-10) & tröskelfart 4:37 min/km</i>\n<i>Total volym: 7.3 h (Cykel 3.2h, Löp 2.5h, Sim 0.8h, Styrka 0.8h)</i>\n\n<b>🛡️ Automatiska regeljusteringar</b>\n• Onsdags Aerob uthållighet på cykel (90 min, Z2) kortades till 45 min Z2: Body Battery 18 på morgonen.\n\n<b>🎯 Veckans Fokus</b>\n• Bygg aerob bas med kontrollerad intensitet\n• Optimera återhämtning efter tung helgbelastning\n• Fokusera på simteknik och bilateral andning\n\n<b>📅 Träningsschema (Mån–Sön)</b>\n• <b>Måndag:</b> Vila & återhämtning (289g kolh / 124g prot)\n• <b>Tisdag:</b> Simteknik och aerob bas (50 min) – Z2: Teknik & aerob uthållighet (ca 2100 m) <i>[429g kolh / 140g prot]</i>\n• <b>Onsdag:</b> Kort cykel Z2 (45 min) – Z2 (Uthållighet): 126-169 W <i>[429g kolh / 140g prot]</i>\n• <b>Torsdag:</b> Styrketräning för bål och ben (45 min) – Styrka & bål/prehab (ej till utmattning) <i>[429g kolh / 140g prot]</i>\n• <b>Fredag:</b> Lugnt distanspass löpning (60 min) – Z2 (Uthållighet): 5:15-5:55 min/km <i>[429g kolh / 140g prot]</i>\n• <b>Lördag:</b> Långpass cykel (150 min) – Z2 (Uthållighet): 126-169 W <i>[594g kolh / 157g prot]</i>\n• <b>Söndag:</b> Långpass löpning (90 min) – Z2 (Uthållighet): 5:15-5:55 min/km <i>[594g kolh / 157g prot]</i>\n\n<b>🔬 Veckans Forskningsinsikt</b>\nEtt dagligt tillskott av kikärtsproteinhydrolysat kan signifikant dämpa träningsinducerad muskelinflammation och markörer för muskelskada (PMID: 42828502). (<a href=\"https://pubmed.ncbi.nlm.nih.gov/42828502/\">PubMed 42828502</a>)"
   },
   "athlete_feedback": [],
   "macro_log": []
