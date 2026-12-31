@@ -1238,10 +1238,10 @@
   },
   "daily_overview": {
     "date": "2026-12-31",
-    "updated_time": "17:39",
-    "meal_slot": 4,
-    "context_mode": "pre_workout",
-    "mode_label": "⚡ Före pass – Dagens uppladdning",
+    "updated_time": "23:29",
+    "meal_slot": 5,
+    "context_mode": "evening",
+    "mode_label": "🌙 Kvällsläge – Förberedelse inför morgondagen",
     "readiness_badge": "🔴 Sjuk / Infektion",
     "rule_adjustments": [
       "Tisdags Simteknik och aerob bas (Z2) blev 40 min Z1: lindrig förkylning vald i appen.",
@@ -1250,7 +1250,7 @@
       "Lördags Långpass cykel (Z2) blev 40 min Z1: lindrig förkylning vald i appen.",
       "Söndags Långpass löpning (Z2) blev 40 min Z1: lindrig förkylning vald i appen."
     ],
-    "training_short": "Styrketräning för bål och ben (45 min) • Styrka & bål/prehab (ej till utmattning)",
+    "training_short": "Imorgon (Fredag): Lätt rörlighet / lopning Z1 (40 min) • Rekommenderad sängtid: 22:15",
     "training_detail": "Syfte: Skadeförebyggande styrka och bålstabilitet\nFokus på basövningar med god kontroll och längre set-vilor.",
     "garmin_workout": {
       "sport": "STYRKA",
@@ -1295,5 +1295,5 @@
     },
     "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nDagens pass avvek helt från planerad styrketräning. Istället genomfördes 60,5 minuters lågintensiv gång (Tidaholm Gång) i absolut Z1 med en snittpuls på 78 bpm. Kadensen låg på extremt låga ~54 spm, vilket indikerar promenad snarare än strukturerat arbete. Eftersom syftet var prehab/bål, ger denna oplanerade substitution ingen neuromuskulär styrkeeffekt.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger på 0,52, vilket visar på en mycket låg belastningskvot efter en period med lägre volym. Med en träningsbelastning på endast 3,5 och grön status (🟢 Frisk & Körklar) finns ingen skaderisk. Den låga pulsen och obefintliga stressen visar att kroppen hanterar belastningen friktionsfritt, men volymen saknar specifik framdrift mot din Ironman-målformulering.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nIngen extra återhämtning krävs efter detta lågintensiva pass. Eftersom torsdagens tänkta styrkepass uteblev bör du flytta det till en separat dag alternativt hålla dig strikt till morgondagens planerade distanspass i Z2. Säkerställ fullt energiintag enligt plan för att hålla glykogendepåerna intakta."
   },
-  "updated_at": "2026-12-31T17:39:36.025416+01:00"
+  "updated_at": "2026-12-31T23:29:34.760269+01:00"
 }

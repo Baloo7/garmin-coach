@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T17:39:36.025416+01:00",
+  "updated_at": "2026-12-31T23:29:34.760269+01:00",
   "goal_context": {
     "huvudmal": "Fulldistans Ironman (2027-08-15) – måltid under 12:00:00",
     "delmal_6_veckor": {
@@ -970,10 +970,10 @@
   },
   "daily_overview": {
     "date": "2026-12-31",
-    "updated_time": "17:39",
-    "meal_slot": 4,
-    "context_mode": "pre_workout",
-    "mode_label": "⚡ Före pass – Dagens uppladdning",
+    "updated_time": "23:29",
+    "meal_slot": 5,
+    "context_mode": "evening",
+    "mode_label": "🌙 Kvällsläge – Förberedelse inför morgondagen",
     "readiness_badge": "🔴 Sjuk / Infektion",
     "rule_adjustments": [
       "Tisdags Simteknik och aerob bas (Z2) blev 40 min Z1: lindrig förkylning vald i appen.",
@@ -982,7 +982,7 @@
       "Lördags Långpass cykel (Z2) blev 40 min Z1: lindrig förkylning vald i appen.",
       "Söndags Långpass löpning (Z2) blev 40 min Z1: lindrig förkylning vald i appen."
     ],
-    "training_short": "Styrketräning för bål och ben (45 min) • Styrka & bål/prehab (ej till utmattning)",
+    "training_short": "Imorgon (Fredag): Lätt rörlighet / lopning Z1 (40 min) • Rekommenderad sängtid: 22:15",
     "training_detail": "Syfte: Skadeförebyggande styrka och bålstabilitet\nFokus på basövningar med god kontroll och längre set-vilor.",
     "garmin_workout": {
       "sport": "STYRKA",
