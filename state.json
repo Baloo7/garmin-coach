@@ -22,8 +22,15 @@
     "25533697677",
     "25541956062"
   ],
-  "last_telegram_update_id": 0,
-  "athlete_feedback": [],
+  "last_telegram_update_id": 215808697,
+  "athlete_feedback": [
+    {
+      "tidpunkt": "2026-12-31 13:53",
+      "kommentar": "Varit sjuk i över en vecka",
+      "strukturerad_data": null,
+      "svar": "Regelmotorn anpassade veckan direkt efter din status."
+    }
+  ],
   "workout_logs": [
     {
       "activity_id": "25396048624",
@@ -791,17 +798,17 @@
     ]
   },
   "health_status": {
-    "level": "green",
-    "label": "🟢 Frisk & Körklar",
-    "note": "",
+    "level": "red",
+    "label": "🔴 Sjuk / Infektion",
+    "note": "Varit sjuk i över en vecka",
     "body_part": "",
-    "updated_at": "2026-12-10 22:58"
+    "updated_at": "2026-12-31 13:53"
   },
   "last_scheduled_runs": {
     "lunch_check": "2026-12-29",
     "sunday_council": "2026-12-20",
     "morning_brief": "2026-12-30",
-    "after_work": "2026-12-27"
+    "after_work": "2026-12-31"
   },
   "raw_ai_weekly_plan": {
     "fokus_punkter": [
@@ -937,13 +944,19 @@
       "Optimera återhämtning efter tung helgbelastning",
       "Fokusera på simteknik och bilateral andning"
     ],
-    "rule_adjustments": [],
+    "rule_adjustments": [
+      "Tisdags Simteknik och aerob bas (Z2) blev 40 min Z1: lindrig förkylning vald i appen.",
+      "Onsdags Aerob uthållighet på cykel (Z2) blev 40 min Z1: lindrig förkylning vald i appen.",
+      "Fredags Lugnt distanspass löpning (Z2) blev 40 min Z1: lindrig förkylning vald i appen.",
+      "Lördags Långpass cykel (Z2) blev 40 min Z1: lindrig förkylning vald i appen.",
+      "Söndags Långpass löpning (Z2) blev 40 min Z1: lindrig förkylning vald i appen."
+    ],
     "summering": {
-      "total_timmar": 8.1,
+      "total_timmar": 4.1,
       "timmar_per_gren": {
-        "sim": 0.8,
-        "cykel": 4.0,
-        "lopning": 2.5,
+        "sim": 0.7,
+        "cykel": 1.3,
+        "lopning": 1.3,
         "styrka": 0.8
       },
       "z1_z2_andel_pct": 100,
@@ -975,31 +988,31 @@
       {
         "dag": "Tisdag",
         "gren": "sim",
-        "zon": "Z2",
-        "minuter": 50,
-        "titel": "Simteknik och aerob bas",
+        "zon": "Z1",
+        "minuter": 40,
+        "titel": "Lätt rörlighet / sim Z1",
         "syfte": "Effektivitet i vattnet och uthållighet",
-        "detaljer": "Uppvärmning 400m + teknikövningar + 1200m lugnt frisim.",
+        "detaljer": "Endast lätt Z1–Z2 vid lindrig snuva tills du väljer Frisk igen.",
         "maltider": {
           "frukost": "Äggröra med rostat bröd och apelsin",
           "lunch": "Köttfärssås med fullkornspasta och sallad",
           "mellanmal": "Kvarg med bär och mandlar",
           "middag": "Torsk med kokt potatis och äggsås"
         },
-        "target_label": "Z2: Teknik & aerob uthållighet (ca 2100 m)",
+        "target_label": "Z1: Teknik & aerob uthållighet (ca 1680 m)",
         "hr_label": "",
         "macros": {
-          "protein_g": 140,
-          "kolhydrater_g": 429
+          "protein_g": 124,
+          "kolhydrater_g": 289
         },
         "garmin_workout": {
           "sport": "SIM",
-          "workoutName": "IM-Coach: Simteknik och aerob bas",
+          "workoutName": "IM-Coach: Lätt rörlighet / sim Z1",
           "steps": [
             {
               "step": "Huvudpass",
-              "duration_min": 50,
-              "target": "Z2: Teknik & aerob uthållighet (ca 2100 m)"
+              "duration_min": 40,
+              "target": "Z1: Teknik & aerob uthållighet (ca 1680 m)"
             }
           ]
         }
@@ -1007,40 +1020,40 @@
       {
         "dag": "Onsdag",
         "gren": "cykel",
-        "zon": "Z2",
-        "minuter": 90,
-        "titel": "Aerob uthållighet på cykel",
+        "zon": "Z1",
+        "minuter": 40,
+        "titel": "Lätt rörlighet / cykel Z1",
         "syfte": "Utveckla mitokondriell täthet och fettoxidation",
-        "detaljer": "Jämn och kontrollerad trampsession i z2.",
+        "detaljer": "Endast lätt Z1–Z2 vid lindrig snuva tills du väljer Frisk igen.",
         "maltider": {
           "frukost": "Smoothie med banan, spenat och proteinpulver",
           "lunch": "Kycklingsallad med quinoa och avokado",
           "mellanmal": "Riskakor med jordnötssmör",
           "middag": "Nötköttgryta med ris och grönsaker"
         },
-        "target_label": "Z2 (Uthållighet): 126-169 W",
+        "target_label": "Z1 (Återhämtning): <125 W",
         "hr_label": "",
         "macros": {
-          "protein_g": 157,
-          "kolhydrater_g": 594
+          "protein_g": 124,
+          "kolhydrater_g": 289
         },
         "garmin_workout": {
           "sport": "CYCLING",
-          "workoutName": "IM-Coach: Aerob uthållighet på cykel",
+          "workoutName": "IM-Coach: Lätt rörlighet / cykel Z1",
           "steps": [
             {
               "step": "Uppvärmning",
-              "duration_min": 15,
+              "duration_min": 8,
               "target": "Z1 (<125 W)"
             },
             {
-              "step": "Huvudblock (Z2)",
-              "duration_min": 65,
-              "target": "126-169 W (56-75% FTP)"
+              "step": "Huvudblock (Z1)",
+              "duration_min": 26,
+              "target": "<125 W (<=55% FTP)"
             },
             {
               "step": "Nedvarvning",
-              "duration_min": 10,
+              "duration_min": 6,
               "target": "Z1 (<125 W)"
             }
           ]
@@ -1081,40 +1094,40 @@
       {
         "dag": "Fredag",
         "gren": "lopning",
-        "zon": "Z2",
-        "minuter": 60,
-        "titel": "Lugnt distanspass löpning",
+        "zon": "Z1",
+        "minuter": 40,
+        "titel": "Lätt rörlighet / lopning Z1",
         "syfte": "Bygga löpteknik och aerob volym",
-        "detaljer": "Pratvänligt tempo i z2 genom hela passet.",
+        "detaljer": "Endast lätt Z1–Z2 vid lindrig snuva tills du väljer Frisk igen.",
         "maltider": {
           "frukost": "Omelett med svamp och spenat",
           "lunch": "Kycklingwrap med fullkornstortilla och sallad",
           "mellanmal": "Keso med frukt",
           "middag": "Ugnstekt lax med quinoa och ärtor"
         },
-        "target_label": "Z2 (Uthållighet): 5:15-5:55 min/km",
-        "hr_label": "137-150 bpm",
+        "target_label": "Z1 (Återhämtning): >5:55 min/km",
+        "hr_label": "<137 bpm",
         "macros": {
-          "protein_g": 140,
-          "kolhydrater_g": 429
+          "protein_g": 124,
+          "kolhydrater_g": 289
         },
         "garmin_workout": {
           "sport": "RUNNING",
-          "workoutName": "IM-Coach: Lugnt distanspass löpning",
+          "workoutName": "IM-Coach: Lätt rörlighet / lopning Z1",
           "steps": [
             {
               "step": "Uppvärmning",
-              "duration_min": 12,
+              "duration_min": 8,
               "target": "Z1 (>5:55 min/km)"
             },
             {
-              "step": "Huvudblock (Z2)",
-              "duration_min": 39,
-              "target": "5:15-5:55 min/km (137-150 bpm)"
+              "step": "Huvudblock (Z1)",
+              "duration_min": 26,
+              "target": ">5:55 min/km (<137 bpm)"
             },
             {
               "step": "Nedvarvning",
-              "duration_min": 9,
+              "duration_min": 6,
               "target": "Z1 (>5:55 min/km)"
             }
           ]
@@ -1123,40 +1136,40 @@
       {
         "dag": "Lördag",
         "gren": "cykel",
-        "zon": "Z2",
-        "minuter": 150,
-        "titel": "Långpass cykel",
+        "zon": "Z1",
+        "minuter": 40,
+        "titel": "Lätt rörlighet / cykel Z1",
         "syfte": "Maximera den aeroba kapaciteten",
-        "detaljer": "Långt och stabilt pass i z2. Fokus på energiintag under passet.",
+        "detaljer": "Endast lätt Z1–Z2 vid lindrig snuva tills du väljer Frisk igen.",
         "maltider": {
           "frukost": "Pannkakor med havregryn och banan, samt ägg",
           "lunch": "Pasta med köttfärssås och grönsaker (intas efter pass)",
           "mellanmal": "Proteinbar och en frukt",
           "middag": "Flankstek med bakad potatis och sallad"
         },
-        "target_label": "Z2 (Uthållighet): 126-169 W",
+        "target_label": "Z1 (Återhämtning): <125 W",
         "hr_label": "",
         "macros": {
-          "protein_g": 157,
-          "kolhydrater_g": 594
+          "protein_g": 124,
+          "kolhydrater_g": 289
         },
         "garmin_workout": {
           "sport": "CYCLING",
-          "workoutName": "IM-Coach: Långpass cykel",
+          "workoutName": "IM-Coach: Lätt rörlighet / cykel Z1",
           "steps": [
             {
               "step": "Uppvärmning",
-              "duration_min": 15,
+              "duration_min": 8,
               "target": "Z1 (<125 W)"
             },
             {
-              "step": "Huvudblock (Z2)",
-              "duration_min": 125,
-              "target": "126-169 W (56-75% FTP)"
+              "step": "Huvudblock (Z1)",
+              "duration_min": 26,
+              "target": "<125 W (<=55% FTP)"
             },
             {
               "step": "Nedvarvning",
-              "duration_min": 10,
+              "duration_min": 6,
               "target": "Z1 (<125 W)"
             }
           ]
@@ -1165,40 +1178,40 @@
       {
         "dag": "Söndag",
         "gren": "lopning",
-        "zon": "Z2",
-        "minuter": 90,
-        "titel": "Långpass löpning",
+        "zon": "Z1",
+        "minuter": 40,
+        "titel": "Lätt rörlighet / lopning Z1",
         "syfte": "Utveckla muskeluthållighet inför långdistans",
-        "detaljer": "Lång löpning i lugnt och jämnt z2-tempo.",
+        "detaljer": "Endast lätt Z1–Z2 vid lindrig snuva tills du väljer Frisk igen.",
         "maltider": {
           "frukost": "Gröt med äpple, kanel och ägg",
           "lunch": "Kyckling med ris och wokade grönsaker",
           "mellanmal": "Kvarg med nötter och bär",
           "middag": "Ugnstakad torsk med potatismos och gröna ärtor"
         },
-        "target_label": "Z2 (Uthållighet): 5:15-5:55 min/km",
-        "hr_label": "137-150 bpm",
+        "target_label": "Z1 (Återhämtning): >5:55 min/km",
+        "hr_label": "<137 bpm",
         "macros": {
-          "protein_g": 157,
-          "kolhydrater_g": 594
+          "protein_g": 124,
+          "kolhydrater_g": 289
         },
         "garmin_workout": {
           "sport": "RUNNING",
-          "workoutName": "IM-Coach: Långpass löpning",
+          "workoutName": "IM-Coach: Lätt rörlighet / lopning Z1",
           "steps": [
             {
               "step": "Uppvärmning",
-              "duration_min": 15,
+              "duration_min": 8,
               "target": "Z1 (>5:55 min/km)"
             },
             {
-              "step": "Huvudblock (Z2)",
-              "duration_min": 65,
-              "target": "5:15-5:55 min/km (137-150 bpm)"
+              "step": "Huvudblock (Z1)",
+              "duration_min": 26,
+              "target": ">5:55 min/km (<137 bpm)"
             },
             {
               "step": "Nedvarvning",
-              "duration_min": 10,
+              "duration_min": 6,
               "target": "Z1 (>5:55 min/km)"
             }
           ]
@@ -1221,16 +1234,22 @@
   },
   "weekly_council_plan": {
     "created_at": "2026-12-20T20:28:46.750168+01:00",
-    "summary_html": "<b>🏛️ AI-Expertrådets Veckoplan (32 veckor kvar till IM)</b>\n<i>Baserad på FTP 225 W (2026-12-10) & tröskelfart 4:37 min/km</i>\n<i>Total volym: 8.1 h (Cykel 4.0h, Löp 2.5h, Sim 0.8h, Styrka 0.8h)</i>\n\n<b>🎯 Veckans Fokus</b>\n• Bygg aerob bas med kontrollerad intensitet\n• Optimera återhämtning efter tung helgbelastning\n• Fokusera på simteknik och bilateral andning\n\n<b>📅 Träningsschema (Mån–Sön)</b>\n• <b>Måndag:</b> Vila & återhämtning (289g kolh / 124g prot)\n• <b>Tisdag:</b> Simteknik och aerob bas (50 min) – Z2: Teknik & aerob uthållighet (ca 2100 m) <i>[429g kolh / 140g prot]</i>\n• <b>Onsdag:</b> Aerob uthållighet på cykel (90 min) – Z2 (Uthållighet): 126-169 W <i>[594g kolh / 157g prot]</i>\n• <b>Torsdag:</b> Styrketräning för bål och ben (45 min) – Styrka & bål/prehab (ej till utmattning) <i>[429g kolh / 140g prot]</i>\n• <b>Fredag:</b> Lugnt distanspass löpning (60 min) – Z2 (Uthållighet): 5:15-5:55 min/km <i>[429g kolh / 140g prot]</i>\n• <b>Lördag:</b> Långpass cykel (150 min) – Z2 (Uthållighet): 126-169 W <i>[594g kolh / 157g prot]</i>\n• <b>Söndag:</b> Långpass löpning (90 min) – Z2 (Uthållighet): 5:15-5:55 min/km <i>[594g kolh / 157g prot]</i>\n\n<b>🔬 Veckans Forskningsinsikt</b>\nEtt dagligt tillskott av kikärtsproteinhydrolysat kan signifikant dämpa träningsinducerad muskelinflammation och markörer för muskelskada (PMID: 42828502). (<a href=\"https://pubmed.ncbi.nlm.nih.gov/42828502/\">PubMed 42828502</a>)"
+    "summary_html": "<b>🏛️ AI-Expertrådets Veckoplan (32 veckor kvar till IM)</b>\n<i>Baserad på FTP 225 W (2026-12-10) & tröskelfart 4:37 min/km</i>\n<i>Total volym: 4.1 h (Cykel 1.3h, Löp 1.3h, Sim 0.7h, Styrka 0.8h)</i>\n\n<b>🛡️ Automatiska regeljusteringar</b>\n• Tisdags Simteknik och aerob bas (Z2) blev 40 min Z1: lindrig förkylning vald i appen.\n• Onsdags Aerob uthållighet på cykel (Z2) blev 40 min Z1: lindrig förkylning vald i appen.\n• Fredags Lugnt distanspass löpning (Z2) blev 40 min Z1: lindrig förkylning vald i appen.\n• Lördags Långpass cykel (Z2) blev 40 min Z1: lindrig förkylning vald i appen.\n• Söndags Långpass löpning (Z2) blev 40 min Z1: lindrig förkylning vald i appen.\n\n<b>🎯 Veckans Fokus</b>\n• Bygg aerob bas med kontrollerad intensitet\n• Optimera återhämtning efter tung helgbelastning\n• Fokusera på simteknik och bilateral andning\n\n<b>📅 Träningsschema (Mån–Sön)</b>\n• <b>Måndag:</b> Vila & återhämtning (289g kolh / 124g prot)\n• <b>Tisdag:</b> Lätt rörlighet / sim Z1 (40 min) – Z1: Teknik & aerob uthållighet (ca 1680 m) <i>[289g kolh / 124g prot]</i>\n• <b>Onsdag:</b> Lätt rörlighet / cykel Z1 (40 min) – Z1 (Återhämtning): <125 W <i>[289g kolh / 124g prot]</i>\n• <b>Torsdag:</b> Styrketräning för bål och ben (45 min) – Styrka & bål/prehab (ej till utmattning) <i>[429g kolh / 140g prot]</i>\n• <b>Fredag:</b> Lätt rörlighet / lopning Z1 (40 min) – Z1 (Återhämtning): >5:55 min/km <i>[289g kolh / 124g prot]</i>\n• <b>Lördag:</b> Lätt rörlighet / cykel Z1 (40 min) – Z1 (Återhämtning): <125 W <i>[289g kolh / 124g prot]</i>\n• <b>Söndag:</b> Lätt rörlighet / lopning Z1 (40 min) – Z1 (Återhämtning): >5:55 min/km <i>[289g kolh / 124g prot]</i>\n\n<b>🔬 Veckans Forskningsinsikt</b>\nEtt dagligt tillskott av kikärtsproteinhydrolysat kan signifikant dämpa träningsinducerad muskelinflammation och markörer för muskelskada (PMID: 42828502). (<a href=\"https://pubmed.ncbi.nlm.nih.gov/42828502/\">PubMed 42828502</a>)"
   },
   "daily_overview": {
     "date": "2026-12-31",
-    "updated_time": "09:23",
-    "meal_slot": 2,
+    "updated_time": "17:39",
+    "meal_slot": 4,
     "context_mode": "pre_workout",
     "mode_label": "⚡ Före pass – Dagens uppladdning",
-    "readiness_badge": "🟢 Frisk & Körklar",
-    "rule_adjustments": [],
+    "readiness_badge": "🔴 Sjuk / Infektion",
+    "rule_adjustments": [
+      "Tisdags Simteknik och aerob bas (Z2) blev 40 min Z1: lindrig förkylning vald i appen.",
+      "Onsdags Aerob uthållighet på cykel (Z2) blev 40 min Z1: lindrig förkylning vald i appen.",
+      "Fredags Lugnt distanspass löpning (Z2) blev 40 min Z1: lindrig förkylning vald i appen.",
+      "Lördags Långpass cykel (Z2) blev 40 min Z1: lindrig förkylning vald i appen.",
+      "Söndags Långpass löpning (Z2) blev 40 min Z1: lindrig förkylning vald i appen."
+    ],
     "training_short": "Styrketräning för bål och ben (45 min) • Styrka & bål/prehab (ej till utmattning)",
     "training_detail": "Syfte: Skadeförebyggande styrka och bålstabilitet\nFokus på basövningar med god kontroll och längre set-vilor.",
     "garmin_workout": {
@@ -1244,10 +1263,10 @@
         }
       ]
     },
-    "next_meal_title": "Nästa måltid: Frukost",
-    "next_meal_short": "Havregrynsgröt med chiafrön och ägg (Dagsmål: 429g kolh / 140g prot)",
+    "next_meal_title": "Nästa måltid: Middag & Kvällsmål",
+    "next_meal_short": "Kalkonbröst med sötpotatis och sparris (Dagsmål: 429g kolh / 140g prot)",
     "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Havregrynsgröt med chiafrön och ägg\n• Lunch: Lax med matiga gryn och rotsaker\n• Mellanmål: Grekisk yoghurt med bär\n• Middag: Kalkonbröst med sötpotatis och sparris",
-    "wise_insight": "Dagens pass (Skadeförebyggande styrka och bålstabilitet) bygger direkt mot ditt nästa 6-veckors delmål."
+    "wise_insight": "Tisdags Simteknik och aerob bas (Z2) blev 40 min Z1: lindrig förkylning vald i appen."
   },
   "latest_readiness": {
     "date": "2026-12-30",
@@ -1276,5 +1295,5 @@
     },
     "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nDagens pass avvek helt från planerad styrketräning. Istället genomfördes 60,5 minuters lågintensiv gång (Tidaholm Gång) i absolut Z1 med en snittpuls på 78 bpm. Kadensen låg på extremt låga ~54 spm, vilket indikerar promenad snarare än strukturerat arbete. Eftersom syftet var prehab/bål, ger denna oplanerade substitution ingen neuromuskulär styrkeeffekt.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger på 0,52, vilket visar på en mycket låg belastningskvot efter en period med lägre volym. Med en träningsbelastning på endast 3,5 och grön status (🟢 Frisk & Körklar) finns ingen skaderisk. Den låga pulsen och obefintliga stressen visar att kroppen hanterar belastningen friktionsfritt, men volymen saknar specifik framdrift mot din Ironman-målformulering.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nIngen extra återhämtning krävs efter detta lågintensiva pass. Eftersom torsdagens tänkta styrkepass uteblev bör du flytta det till en separat dag alternativt hålla dig strikt till morgondagens planerade distanspass i Z2. Säkerställ fullt energiintag enligt plan för att hålla glykogendepåerna intakta."
   },
-  "updated_at": "2026-12-31T09:23:06.397360+01:00"
+  "updated_at": "2026-12-31T17:39:36.025416+01:00"
 }
