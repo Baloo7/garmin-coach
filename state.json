@@ -378,7 +378,7 @@
     "ftp_manual_lock": false,
     "lt_pace": "4:37 min/km",
     "lt_hr": 169,
-    "lt_updated_at": "2026-12-30",
+    "lt_updated_at": "2026-12-31",
     "weight_kg": 82.5,
     "race_date": "2027-08-15",
     "goal_time": "12:00:00",
@@ -399,7 +399,7 @@
     "ftp_date": "2026-12-10",
     "lt_pace": "4:37 min/km",
     "lt_hr": 169,
-    "lt_date": "2026-12-30",
+    "lt_date": "2026-12-31",
     "weight_kg": 82.5,
     "race_date": "2027-08-15",
     "goal_time": "12:00:00",
@@ -413,7 +413,7 @@
     "baserad_pa_ftp_watt": 225,
     "ftp_datum": "2026-12-10",
     "baserad_pa_troskelfart": "4:37 min/km",
-    "troskelfart_datum": "2026-12-30",
+    "troskelfart_datum": "2026-12-31",
     "baserad_pa_lthr": 169,
     "cykel": {
       "Z1": {
@@ -487,20 +487,13 @@
   },
   "pmc_metrics": {
     "current": {
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "load": 0.0,
-      "ctl": 27.5,
-      "atl": 14.1,
-      "tsb": 13.5
+      "ctl": 26.9,
+      "atl": 12.1,
+      "tsb": 14.8
     },
     "series_42d": [
-      {
-        "date": "2026-11-19",
-        "load": 0.0,
-        "ctl": 26.4,
-        "atl": 36.5,
-        "tsb": -10.1
-      },
       {
         "date": "2026-11-20",
         "load": 0.0,
@@ -513,12 +506,12 @@
         "load": 89.1,
         "ctl": 27.3,
         "atl": 39.5,
-        "tsb": -12.2
+        "tsb": -12.3
       },
       {
         "date": "2026-11-22",
         "load": 206.9,
-        "ctl": 31.6,
+        "ctl": 31.5,
         "atl": 63.4,
         "tsb": -31.9
       },
@@ -609,7 +602,7 @@
       {
         "date": "2026-12-05",
         "load": 0.0,
-        "ctl": 33.7,
+        "ctl": 33.6,
         "atl": 38.0,
         "tsb": -4.3
       },
@@ -639,19 +632,19 @@
         "load": 0.0,
         "ctl": 32.8,
         "atl": 32.4,
-        "tsb": 0.5
+        "tsb": 0.4
       },
       {
         "date": "2026-12-10",
         "load": 49.9,
         "ctl": 33.2,
         "atl": 34.9,
-        "tsb": -1.6
+        "tsb": -1.7
       },
       {
         "date": "2026-12-11",
         "load": 13.6,
-        "ctl": 32.8,
+        "ctl": 32.7,
         "atl": 31.8,
         "tsb": 0.9
       },
@@ -695,12 +688,12 @@
         "load": 118.2,
         "ctl": 31.8,
         "atl": 32.2,
-        "tsb": -0.3
+        "tsb": -0.4
       },
       {
         "date": "2026-12-18",
         "load": 0.0,
-        "ctl": 31.1,
+        "ctl": 31.0,
         "atl": 27.6,
         "tsb": 3.5
       },
@@ -787,6 +780,13 @@
         "ctl": 27.5,
         "atl": 14.1,
         "tsb": 13.5
+      },
+      {
+        "date": "2026-12-31",
+        "load": 0.0,
+        "ctl": 26.9,
+        "atl": 12.1,
+        "tsb": 14.8
       }
     ]
   },
@@ -937,7 +937,9 @@
       "Optimera återhämtning efter tung helgbelastning",
       "Fokusera på simteknik och bilateral andning"
     ],
-    "rule_adjustments": [],
+    "rule_adjustments": [
+      "Torsdags Styrketräning för bål och ben (45 min, Z1) kortades till 45 min Z2: Body Battery 24 på morgonen."
+    ],
     "summering": {
       "total_timmar": 8.1,
       "timmar_per_gren": {
@@ -1051,9 +1053,9 @@
         "gren": "styrka",
         "zon": "Z1",
         "minuter": 45,
-        "titel": "Styrketräning för bål och ben",
+        "titel": "Kort styrka Z2",
         "syfte": "Skadeförebyggande styrka och bålstabilitet",
-        "detaljer": "Fokus på basövningar med god kontroll och längre set-vilor.",
+        "detaljer": "Kortare pass i max Z2 p.g.a. låg morgon-Body Battery (24).",
         "maltider": {
           "frukost": "Havregrynsgröt med chiafrön och ägg",
           "lunch": "Lax med matiga gryn och rotsaker",
@@ -1068,7 +1070,7 @@
         },
         "garmin_workout": {
           "sport": "STYRKA",
-          "workoutName": "IM-Coach: Styrketräning för bål och ben",
+          "workoutName": "IM-Coach: Kort styrka Z2",
           "steps": [
             {
               "step": "Huvudpass",
@@ -1221,43 +1223,35 @@
   },
   "weekly_council_plan": {
     "created_at": "2026-12-20T20:28:46.750168+01:00",
-    "summary_html": "<b>🏛️ AI-Expertrådets Veckoplan (32 veckor kvar till IM)</b>\n<i>Baserad på FTP 225 W (2026-12-10) & tröskelfart 4:37 min/km</i>\n<i>Total volym: 8.1 h (Cykel 4.0h, Löp 2.5h, Sim 0.8h, Styrka 0.8h)</i>\n\n<b>🎯 Veckans Fokus</b>\n• Bygg aerob bas med kontrollerad intensitet\n• Optimera återhämtning efter tung helgbelastning\n• Fokusera på simteknik och bilateral andning\n\n<b>📅 Träningsschema (Mån–Sön)</b>\n• <b>Måndag:</b> Vila & återhämtning (289g kolh / 124g prot)\n• <b>Tisdag:</b> Simteknik och aerob bas (50 min) – Z2: Teknik & aerob uthållighet (ca 2100 m) <i>[429g kolh / 140g prot]</i>\n• <b>Onsdag:</b> Aerob uthållighet på cykel (90 min) – Z2 (Uthållighet): 126-169 W <i>[594g kolh / 157g prot]</i>\n• <b>Torsdag:</b> Styrketräning för bål och ben (45 min) – Styrka & bål/prehab (ej till utmattning) <i>[429g kolh / 140g prot]</i>\n• <b>Fredag:</b> Lugnt distanspass löpning (60 min) – Z2 (Uthållighet): 5:15-5:55 min/km <i>[429g kolh / 140g prot]</i>\n• <b>Lördag:</b> Långpass cykel (150 min) – Z2 (Uthållighet): 126-169 W <i>[594g kolh / 157g prot]</i>\n• <b>Söndag:</b> Långpass löpning (90 min) – Z2 (Uthållighet): 5:15-5:55 min/km <i>[594g kolh / 157g prot]</i>\n\n<b>🔬 Veckans Forskningsinsikt</b>\nEtt dagligt tillskott av kikärtsproteinhydrolysat kan signifikant dämpa träningsinducerad muskelinflammation och markörer för muskelskada (PMID: 42828502). (<a href=\"https://pubmed.ncbi.nlm.nih.gov/42828502/\">PubMed 42828502</a>)"
+    "summary_html": "<b>🏛️ AI-Expertrådets Veckoplan (32 veckor kvar till IM)</b>\n<i>Baserad på FTP 225 W (2026-12-10) & tröskelfart 4:37 min/km</i>\n<i>Total volym: 8.1 h (Cykel 4.0h, Löp 2.5h, Sim 0.8h, Styrka 0.8h)</i>\n\n<b>🛡️ Automatiska regeljusteringar</b>\n• Torsdags Styrketräning för bål och ben (45 min, Z1) kortades till 45 min Z2: Body Battery 24 på morgonen.\n\n<b>🎯 Veckans Fokus</b>\n• Bygg aerob bas med kontrollerad intensitet\n• Optimera återhämtning efter tung helgbelastning\n• Fokusera på simteknik och bilateral andning\n\n<b>📅 Träningsschema (Mån–Sön)</b>\n• <b>Måndag:</b> Vila & återhämtning (289g kolh / 124g prot)\n• <b>Tisdag:</b> Simteknik och aerob bas (50 min) – Z2: Teknik & aerob uthållighet (ca 2100 m) <i>[429g kolh / 140g prot]</i>\n• <b>Onsdag:</b> Aerob uthållighet på cykel (90 min) – Z2 (Uthållighet): 126-169 W <i>[594g kolh / 157g prot]</i>\n• <b>Torsdag:</b> Kort styrka Z2 (45 min) – Styrka & bål/prehab (ej till utmattning) <i>[429g kolh / 140g prot]</i>\n• <b>Fredag:</b> Lugnt distanspass löpning (60 min) – Z2 (Uthållighet): 5:15-5:55 min/km <i>[429g kolh / 140g prot]</i>\n• <b>Lördag:</b> Långpass cykel (150 min) – Z2 (Uthållighet): 126-169 W <i>[594g kolh / 157g prot]</i>\n• <b>Söndag:</b> Långpass löpning (90 min) – Z2 (Uthållighet): 5:15-5:55 min/km <i>[594g kolh / 157g prot]</i>\n\n<b>🔬 Veckans Forskningsinsikt</b>\nEtt dagligt tillskott av kikärtsproteinhydrolysat kan signifikant dämpa träningsinducerad muskelinflammation och markörer för muskelskada (PMID: 42828502). (<a href=\"https://pubmed.ncbi.nlm.nih.gov/42828502/\">PubMed 42828502</a>)"
   },
   "daily_overview": {
-    "date": "2026-12-30",
-    "updated_time": "21:23",
-    "meal_slot": 5,
-    "context_mode": "evening",
-    "mode_label": "🌙 Kvällsläge – Förberedelse inför morgondagen",
+    "date": "2026-12-31",
+    "updated_time": "02:14",
+    "meal_slot": 0,
+    "context_mode": "pre_workout",
+    "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🟢 Frisk & Körklar",
-    "rule_adjustments": [],
-    "training_short": "Imorgon (Torsdag): Styrketräning för bål och ben (45 min) • Rekommenderad sängtid: 22:15",
-    "training_detail": "Syfte: Utveckla mitokondriell täthet och fettoxidation\nJämn och kontrollerad trampsession i z2.",
+    "rule_adjustments": [
+      "Torsdags Styrketräning för bål och ben (45 min, Z1) kortades till 45 min Z2: Body Battery 24 på morgonen."
+    ],
+    "training_short": "Kort styrka Z2 (45 min) • Styrka & bål/prehab (ej till utmattning)",
+    "training_detail": "Syfte: Skadeförebyggande styrka och bålstabilitet\nKortare pass i max Z2 p.g.a. låg morgon-Body Battery (24).",
     "garmin_workout": {
-      "sport": "CYCLING",
-      "workoutName": "IM-Coach: Aerob uthållighet på cykel",
+      "sport": "STYRKA",
+      "workoutName": "IM-Coach: Kort styrka Z2",
       "steps": [
         {
-          "step": "Uppvärmning",
-          "duration_min": 15,
-          "target": "Z1 (<125 W)"
-        },
-        {
-          "step": "Huvudblock (Z2)",
-          "duration_min": 65,
-          "target": "126-169 W (56-75% FTP)"
-        },
-        {
-          "step": "Nedvarvning",
-          "duration_min": 10,
-          "target": "Z1 (<125 W)"
+          "step": "Huvudpass",
+          "duration_min": 45,
+          "target": "Styrka & bål/prehab (ej till utmattning)"
         }
       ]
     },
-    "next_meal_title": "Nästa måltid: Middag & Kvällsmål",
-    "next_meal_short": "Nötköttgryta med ris och grönsaker (Dagsmål: 594g kolh / 157g prot)",
-    "full_day_nutrition": "Dagens mål: 594 g kolhydrater / 157 g protein\n• Frukost: Smoothie med banan, spenat och proteinpulver\n• Lunch: Kycklingsallad med quinoa och avokado\n• Mellanmål: Riskakor med jordnötssmör\n• Middag: Nötköttgryta med ris och grönsaker",
-    "wise_insight": "Lägg fram träningskläder och blanda morgondagens sportdryck ikväll så blir morgonstarten friktionsfri."
+    "next_meal_title": "Nästa måltid: Frukost",
+    "next_meal_short": "Havregrynsgröt med chiafrön och ägg (Dagsmål: 429g kolh / 140g prot)",
+    "full_day_nutrition": "Dagens mål: 429 g kolhydrater / 140 g protein\n• Frukost: Havregrynsgröt med chiafrön och ägg\n• Lunch: Lax med matiga gryn och rotsaker\n• Mellanmål: Grekisk yoghurt med bär\n• Middag: Kalkonbröst med sötpotatis och sparris",
+    "wise_insight": "Torsdags Styrketräning för bål och ben (45 min, Z1) kortades till 45 min Z2: Body Battery 24 på morgonen."
   },
   "latest_readiness": {
     "date": "2026-12-30",
@@ -1286,5 +1280,5 @@
     },
     "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nDagens pass avvek helt från planerad styrketräning. Istället genomfördes 60,5 minuters lågintensiv gång (Tidaholm Gång) i absolut Z1 med en snittpuls på 78 bpm. Kadensen låg på extremt låga ~54 spm, vilket indikerar promenad snarare än strukturerat arbete. Eftersom syftet var prehab/bål, ger denna oplanerade substitution ingen neuromuskulär styrkeeffekt.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger på 0,52, vilket visar på en mycket låg belastningskvot efter en period med lägre volym. Med en träningsbelastning på endast 3,5 och grön status (🟢 Frisk & Körklar) finns ingen skaderisk. Den låga pulsen och obefintliga stressen visar att kroppen hanterar belastningen friktionsfritt, men volymen saknar specifik framdrift mot din Ironman-målformulering.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nIngen extra återhämtning krävs efter detta lågintensiva pass. Eftersom torsdagens tänkta styrkepass uteblev bör du flytta det till en separat dag alternativt hålla dig strikt till morgondagens planerade distanspass i Z2. Säkerställ fullt energiintag enligt plan för att hålla glykogendepåerna intakta."
   },
-  "updated_at": "2026-12-30T21:23:20.534693+01:00"
+  "updated_at": "2026-12-31T02:14:31.285202+01:00"
 }
