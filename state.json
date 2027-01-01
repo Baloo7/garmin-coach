@@ -20,7 +20,8 @@
     "25503808465",
     "25510704849",
     "25533697677",
-    "25541956062"
+    "25541956062",
+    "25576497246"
   ],
   "last_telegram_update_id": 215808697,
   "athlete_feedback": [
@@ -32,29 +33,6 @@
     }
   ],
   "workout_logs": [
-    {
-      "activity_id": "25396048624",
-      "name": "Zwift - Volcano Circuit CCW in Watopia",
-      "sport": "virtual_ride",
-      "time": "2026-12-14 19:43:43",
-      "duration_min": 60.5,
-      "garmin_load": 29.5,
-      "rpe": null,
-      "srpe_load": null,
-      "comparison": {
-        "matched_day": "Onsdag",
-        "planned_title": "Styrketräning för kroppens bål och ben",
-        "planned_zone": "Z1",
-        "planned_min": 45,
-        "planned_target": "Styrka & bål/prehab (ej till utmattning)",
-        "planned_hr": "-",
-        "actual_min": 60.5,
-        "actual_power": "130 W (NP 130 W)",
-        "actual_pace": "-",
-        "actual_hr": "121 bpm"
-      },
-      "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nOnsdagens pass (utfört 14/12) avvek från schemat: planerad styrka byttes mot en virtuell cykelrunda på 60,5 min i Z2 (130 W NP, rakt i intervallet 126–169 W). Snittpulsen låg på låga 121 bpm och kadensen hölls på starka 98 rpm, vilket visar på god cirkulatorisk effektivitet och minimal neuromuskulär stress. \n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger nu på <b>1.81</b>, vilket är en röd flagg för för snabb belastningsökning. Även om biometrin visar toppnoteringar (98 i sömnpoäng, HRV 80 ms, Body Battery 100), innebär en ACWR nära 2.0 en markant förhöjd skaderisk vid ytterligare hårdträning.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nDagens återhämtningsbesked: <b>Total vila från högintensiv träning rekommenderas.</b> Prioritera rörlighet och strikt Z1-nivå framåt för att dämpa belastningskvoten. Följ upp med växtbaserat protein för att optimera återhämtningen."
-    },
     {
       "activity_id": "25420749879",
       "name": "Zwift - New Workout",
@@ -376,6 +354,29 @@
         "actual_hr": "78 bpm"
       },
       "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nDagens pass avvek helt från planerad styrketräning. Istället genomfördes 60,5 minuters lågintensiv gång (Tidaholm Gång) i absolut Z1 med en snittpuls på 78 bpm. Kadensen låg på extremt låga ~54 spm, vilket indikerar promenad snarare än strukturerat arbete. Eftersom syftet var prehab/bål, ger denna oplanerade substitution ingen neuromuskulär styrkeeffekt.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger på 0,52, vilket visar på en mycket låg belastningskvot efter en period med lägre volym. Med en träningsbelastning på endast 3,5 och grön status (🟢 Frisk & Körklar) finns ingen skaderisk. Den låga pulsen och obefintliga stressen visar att kroppen hanterar belastningen friktionsfritt, men volymen saknar specifik framdrift mot din Ironman-målformulering.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nIngen extra återhämtning krävs efter detta lågintensiva pass. Eftersom torsdagens tänkta styrkepass uteblev bör du flytta det till en separat dag alternativt hålla dig strikt till morgondagens planerade distanspass i Z2. Säkerställ fullt energiintag enligt plan för att hålla glykogendepåerna intakta."
+    },
+    {
+      "activity_id": "25576497246",
+      "name": "Tidaholm Gång",
+      "sport": "walking",
+      "time": "2027-01-01 11:20:47",
+      "duration_min": 52.9,
+      "garmin_load": 2.7,
+      "rpe": null,
+      "srpe_load": null,
+      "comparison": {
+        "matched_day": "Torsdag",
+        "planned_title": "Styrketräning för bål och ben",
+        "planned_zone": "Z1",
+        "planned_min": 45,
+        "planned_target": "Styrka & bål/prehab (ej till utmattning)",
+        "planned_hr": "-",
+        "actual_min": 52.9,
+        "actual_power": "-",
+        "actual_pace": "-",
+        "actual_hr": "67 bpm"
+      },
+      "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nTidaholm-gången (52.9 min) matchade tidsmässigt planen men registrerades som \"walking\" (typstyrning saknades). Snittpulsen på 67 bpm (max 96) indikerar strikt Z1-intensitet vilket är helt korrekt utifrån din infektion. Biomekaniskt är datan skakig med en extremt låg registrerad kadens (ca 27 spm) och onaturligt lång steglängd (248 cm), vilket avslöjar att Garmin-enheten misstolkat gångrörelsen.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nDu befinner dig i en kritisk riskzon. Status 🔴 (sjuk i över en vecka), obalanserat HRV (51 mot baslinje 66-90), låg sömntid (5.9 h) och ett lågt Body Battery (nu 28, max 54) visar att immunsystemet är hårt pressat. ACWR ligger på låga 0.11 p.g.a. sänkta volymer, men det är irrelevant nu – all energi måste gå till fullständig tillfrisknande. Träna absolut inte hårdare.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nAbsolut vila resten av dagen. Ingen styrka, ingen löpning. Prioritera 8+ timmars sömn, isolera dig från stress och ligga i det högre kolhydratsintervall som planen anvisar (429g) för att stötta glykogendepåerna. Låt infektionen läka ut helt innan ens Z1-promenader återupptas."
     }
   ],
   "macro_log": [],
@@ -495,10 +496,10 @@
   "pmc_metrics": {
     "current": {
       "date": "2027-01-01",
-      "load": 0.0,
-      "ctl": 26.2,
-      "atl": 10.3,
-      "tsb": 15.9
+      "load": 2.7,
+      "ctl": 26.3,
+      "atl": 10.7,
+      "tsb": 15.5
     },
     "series_42d": [
       {
@@ -790,10 +791,10 @@
       },
       {
         "date": "2027-01-01",
-        "load": 0.0,
-        "ctl": 26.2,
-        "atl": 10.3,
-        "tsb": 15.9
+        "load": 2.7,
+        "ctl": 26.3,
+        "atl": 10.7,
+        "tsb": 15.5
       }
     ]
   },
@@ -1238,10 +1239,10 @@
   },
   "daily_overview": {
     "date": "2027-01-01",
-    "updated_time": "12:40",
-    "meal_slot": 3,
-    "context_mode": "pre_workout",
-    "mode_label": "⚡ Före pass – Dagens uppladdning",
+    "updated_time": "20:30",
+    "meal_slot": 5,
+    "context_mode": "evening",
+    "mode_label": "🌙 Kvällsläge – Förberedelse inför morgondagen",
     "readiness_badge": "🔴 Sjuk / Infektion",
     "rule_adjustments": [
       "Tisdags Simteknik och aerob bas (Z2) blev 40 min Z1: lindrig förkylning vald i appen.",
@@ -1250,7 +1251,7 @@
       "Lördags Långpass cykel (Z2) blev 40 min Z1: lindrig förkylning vald i appen.",
       "Söndags Långpass löpning (Z2) blev 40 min Z1: lindrig förkylning vald i appen."
     ],
-    "training_short": "Lätt rörlighet / lopning Z1 (40 min) • Z1 (Återhämtning): >5:55 min/km",
+    "training_short": "Imorgon (Lördag): Lätt rörlighet / cykel Z1 (40 min) • Rekommenderad sängtid: 22:15",
     "training_detail": "Syfte: Bygga löpteknik och aerob volym\nEndast lätt Z1–Z2 vid lindrig snuva tills du väljer Frisk igen.",
     "garmin_workout": {
       "sport": "RUNNING",
@@ -1273,8 +1274,8 @@
         }
       ]
     },
-    "next_meal_title": "Nästa måltid: Lunch",
-    "next_meal_short": "Kycklingwrap med fullkornstortilla och sallad (Dagsmål: 289g kolh / 124g prot)",
+    "next_meal_title": "Nästa måltid: Middag & Kvällsmål",
+    "next_meal_short": "Ugnstekt lax med quinoa och ärtor (Dagsmål: 289g kolh / 124g prot)",
     "full_day_nutrition": "Dagens mål: 289 g kolhydrater / 124 g protein\n• Frukost: Omelett med svamp och spenat\n• Lunch: Kycklingwrap med fullkornstortilla och sallad\n• Mellanmål: Keso med frukt\n• Middag: Ugnstekt lax med quinoa och ärtor",
     "wise_insight": "Tisdags Simteknik och aerob bas (Z2) blev 40 min Z1: lindrig förkylning vald i appen."
   },
@@ -1283,12 +1284,12 @@
     "html": "<b>🟢 Frisk & Körklar</b>\n<i>Ändring: Onsdags Aerob uthållighet på cykel (90 min, Z2) kortades till 45 min Z2: Body Battery 18 på morgonen.</i>\n\n<b>🎯 Dagens träning:</b> Kort cykel Z2 (45 min) • Z2 (Uthållighet): 126-169 W\n<b>🍽️ Frukost & bränsle:</b> Smoothie med banan, spenat och proteinpulver (Dagsmål: 429g kolh / 140g prot)\n<b>💡 Dagens kloka insikt:</b> Onsdags Aerob uthållighet på cykel (90 min, Z2) kortades till 45 min Z2: Body Battery 18 på morgonen."
   },
   "latest_post_workout": {
-    "activity_id": "25541956062",
+    "activity_id": "25576497246",
     "name": "Tidaholm Gång",
     "sport": "walking",
-    "time": "2026-12-29 10:55:36",
-    "duration_min": 60.5,
-    "garmin_load": 3.5,
+    "time": "2027-01-01 11:20:47",
+    "duration_min": 52.9,
+    "garmin_load": 2.7,
     "rpe": null,
     "srpe_load": null,
     "comparison": {
@@ -1298,12 +1299,12 @@
       "planned_min": 45,
       "planned_target": "Styrka & bål/prehab (ej till utmattning)",
       "planned_hr": "-",
-      "actual_min": 60.5,
+      "actual_min": 52.9,
       "actual_power": "-",
       "actual_pace": "-",
-      "actual_hr": "78 bpm"
+      "actual_hr": "67 bpm"
     },
-    "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nDagens pass avvek helt från planerad styrketräning. Istället genomfördes 60,5 minuters lågintensiv gång (Tidaholm Gång) i absolut Z1 med en snittpuls på 78 bpm. Kadensen låg på extremt låga ~54 spm, vilket indikerar promenad snarare än strukturerat arbete. Eftersom syftet var prehab/bål, ger denna oplanerade substitution ingen neuromuskulär styrkeeffekt.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger på 0,52, vilket visar på en mycket låg belastningskvot efter en period med lägre volym. Med en träningsbelastning på endast 3,5 och grön status (🟢 Frisk & Körklar) finns ingen skaderisk. Den låga pulsen och obefintliga stressen visar att kroppen hanterar belastningen friktionsfritt, men volymen saknar specifik framdrift mot din Ironman-målformulering.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nIngen extra återhämtning krävs efter detta lågintensiva pass. Eftersom torsdagens tänkta styrkepass uteblev bör du flytta det till en separat dag alternativt hålla dig strikt till morgondagens planerade distanspass i Z2. Säkerställ fullt energiintag enligt plan för att hålla glykogendepåerna intakta."
+    "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nTidaholm-gången (52.9 min) matchade tidsmässigt planen men registrerades som \"walking\" (typstyrning saknades). Snittpulsen på 67 bpm (max 96) indikerar strikt Z1-intensitet vilket är helt korrekt utifrån din infektion. Biomekaniskt är datan skakig med en extremt låg registrerad kadens (ca 27 spm) och onaturligt lång steglängd (248 cm), vilket avslöjar att Garmin-enheten misstolkat gångrörelsen.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nDu befinner dig i en kritisk riskzon. Status 🔴 (sjuk i över en vecka), obalanserat HRV (51 mot baslinje 66-90), låg sömntid (5.9 h) och ett lågt Body Battery (nu 28, max 54) visar att immunsystemet är hårt pressat. ACWR ligger på låga 0.11 p.g.a. sänkta volymer, men det är irrelevant nu – all energi måste gå till fullständig tillfrisknande. Träna absolut inte hårdare.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nAbsolut vila resten av dagen. Ingen styrka, ingen löpning. Prioritera 8+ timmars sömn, isolera dig från stress och ligga i det högre kolhydratsintervall som planen anvisar (429g) för att stötta glykogendepåerna. Låt infektionen läka ut helt innan ens Z1-promenader återupptas."
   },
-  "updated_at": "2027-01-01T12:40:20.356420+01:00"
+  "updated_at": "2027-01-01T20:30:24.742336+01:00"
 }
