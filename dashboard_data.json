@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T04:07:58.145166+01:00",
+  "updated_at": "2027-01-01T12:40:20.356420+01:00",
   "goal_context": {
     "huvudmal": "Fulldistans Ironman (2027-08-15) – måltid under 12:00:00",
     "delmal_6_veckor": {
@@ -970,8 +970,8 @@
   },
   "daily_overview": {
     "date": "2027-01-01",
-    "updated_time": "04:07",
-    "meal_slot": 1,
+    "updated_time": "12:40",
+    "meal_slot": 3,
     "context_mode": "pre_workout",
     "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🔴 Sjuk / Infektion",
@@ -1005,8 +1005,8 @@
         }
       ]
     },
-    "next_meal_title": "Nästa måltid: Frukost",
-    "next_meal_short": "Omelett med svamp och spenat (Dagsmål: 289g kolh / 124g prot)",
+    "next_meal_title": "Nästa måltid: Lunch",
+    "next_meal_short": "Kycklingwrap med fullkornstortilla och sallad (Dagsmål: 289g kolh / 124g prot)",
     "full_day_nutrition": "Dagens mål: 289 g kolhydrater / 124 g protein\n• Frukost: Omelett med svamp och spenat\n• Lunch: Kycklingwrap med fullkornstortilla och sallad\n• Mellanmål: Keso med frukt\n• Middag: Ugnstekt lax med quinoa och ärtor",
     "wise_insight": "Tisdags Simteknik och aerob bas (Z2) blev 40 min Z1: lindrig förkylning vald i appen."
   },

@@ -805,7 +805,7 @@
     "updated_at": "2026-12-31 13:53"
   },
   "last_scheduled_runs": {
-    "lunch_check": "2026-12-29",
+    "lunch_check": "2027-01-01",
     "sunday_council": "2026-12-20",
     "morning_brief": "2026-12-30",
     "after_work": "2026-12-31"
@@ -1238,8 +1238,8 @@
   },
   "daily_overview": {
     "date": "2027-01-01",
-    "updated_time": "04:07",
-    "meal_slot": 1,
+    "updated_time": "12:40",
+    "meal_slot": 3,
     "context_mode": "pre_workout",
     "mode_label": "⚡ Före pass – Dagens uppladdning",
     "readiness_badge": "🔴 Sjuk / Infektion",
@@ -1273,8 +1273,8 @@
         }
       ]
     },
-    "next_meal_title": "Nästa måltid: Frukost",
-    "next_meal_short": "Omelett med svamp och spenat (Dagsmål: 289g kolh / 124g prot)",
+    "next_meal_title": "Nästa måltid: Lunch",
+    "next_meal_short": "Kycklingwrap med fullkornstortilla och sallad (Dagsmål: 289g kolh / 124g prot)",
     "full_day_nutrition": "Dagens mål: 289 g kolhydrater / 124 g protein\n• Frukost: Omelett med svamp och spenat\n• Lunch: Kycklingwrap med fullkornstortilla och sallad\n• Mellanmål: Keso med frukt\n• Middag: Ugnstekt lax med quinoa och ärtor",
     "wise_insight": "Tisdags Simteknik och aerob bas (Z2) blev 40 min Z1: lindrig förkylning vald i appen."
   },
@@ -1305,5 +1305,5 @@
     },
     "html": "<b>🔍 Kritisk Pass- & Teknikanalys</b>\nDagens pass avvek helt från planerad styrketräning. Istället genomfördes 60,5 minuters lågintensiv gång (Tidaholm Gång) i absolut Z1 med en snittpuls på 78 bpm. Kadensen låg på extremt låga ~54 spm, vilket indikerar promenad snarare än strukturerat arbete. Eftersom syftet var prehab/bål, ger denna oplanerade substitution ingen neuromuskulär styrkeeffekt.\n\n<b>⚠️ Belastning, Stress & Skaderisk</b>\nACWR ligger på 0,52, vilket visar på en mycket låg belastningskvot efter en period med lägre volym. Med en träningsbelastning på endast 3,5 och grön status (🟢 Frisk & Körklar) finns ingen skaderisk. Den låga pulsen och obefintliga stressen visar att kroppen hanterar belastningen friktionsfritt, men volymen saknar specifik framdrift mot din Ironman-målformulering.\n\n<b>🥗 Återhämtning & Nästa Steg</b>\nIngen extra återhämtning krävs efter detta lågintensiva pass. Eftersom torsdagens tänkta styrkepass uteblev bör du flytta det till en separat dag alternativt hålla dig strikt till morgondagens planerade distanspass i Z2. Säkerställ fullt energiintag enligt plan för att hålla glykogendepåerna intakta."
   },
-  "updated_at": "2027-01-01T04:07:58.145166+01:00"
+  "updated_at": "2027-01-01T12:40:20.356420+01:00"
 }
